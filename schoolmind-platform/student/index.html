@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>SchoolMind · Student OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/sm-platform.css">
+</head>
+<body class="sm-platform sm-student">
+
+<nav class="sm-nav">
+  <div class="sm-nav-inner">
+    <a href="index.html" class="sm-nav-brand">
+      <div class="sm-nav-mark">SM</div>
+      <div class="sm-nav-title">Student <span>OS</span></div>
+    </a>
+    <div class="sm-nav-links">
+      <a href="index.html" class="sm-nav-link is-active">Хаб</a>
+      <a href="linear.html" class="sm-nav-link">Workspace</a>
+      <a href="app.html" class="sm-nav-link">Кабинет</a>
+      <a href="mobile.html" class="sm-nav-link">Mobile</a>
+      <a href="../admin/roles.html" class="sm-nav-link">Admin</a>
+    </div>
+    <a href="../index.html" class="sm-nav-home">⌂</a>
+  </div>
+</nav>
+
+<div class="sm-wrap">
+  <header class="sm-hero">
+    <div class="sm-badge"><i></i> learn.engine v3</div>
+    <h1 class="sm-h1">Student OS</h1>
+    <p class="sm-lead">Инженерная среда обучения: задачи, AI Co-Pilot, ЕНТ-прогноз и мобильный контур — один стек, три режима.</p>
+  </header>
+
+  <div class="sm-stats">
+    <div class="sm-stat"><div class="v">4.2</div><div class="l">GPA</div></div>
+    <div class="sm-stat"><div class="v">12</div><div class="l">задач</div></div>
+    <div class="sm-stat"><div class="v">847</div><div class="l">XP</div></div>
+    <div class="sm-stat"><div class="v">94%</div><div class="l">AI uptime</div></div>
+  </div>
+
+  <div class="sm-sec"><h2>→ Режимы</h2><div class="line"></div></div>
+
+  <div class="sm-hub">
+    <a href="linear.html" class="sm-hub-card primary">
+      <span class="sm-hub-tag">primary · linear</span>
+      <div class="sm-hub-title">Workspace</div>
+      <p class="sm-hub-desc">Полная среда: задачи, фильтры, журнал, Co-Pilot, горячие клавиши ⌘K.</p>
+      <span class="sm-hub-go">Запустить →</span>
+    </a>
+    <a href="app.html" class="sm-hub-card">
+      <span class="sm-hub-tag">dashboard</span>
+      <div class="sm-hub-title">Кабинет</div>
+      <p class="sm-hub-desc">Компактный дашборд: карточки, прогресс, AI-наставник.</p>
+      <span class="sm-hub-go">Открыть →</span>
+    </a>
+    <a href="mobile.html" class="sm-hub-card">
+      <span class="sm-hub-tag">pwa · touch</span>
+      <div class="sm-hub-title">Mobile</div>
+      <p class="sm-hub-desc">Мобильный контур для телефона и быстрых сессий.</p>
+      <span class="sm-hub-go">Открыть →</span>
+    </a>
+    <a href="../pages/experience.html" class="sm-hub-card">
+      <span class="sm-hub-tag">demo</span>
+      <div class="sm-hub-title">Day in life</div>
+      <p class="sm-hub-desc">Сценарий ученика за один учебный день.</p>
+      <span class="sm-hub-go">Смотреть →</span>
+    </a>
+    <a href="../pages/3d.html" class="sm-hub-card">
+      <span class="sm-hub-tag">three.js</span>
+      <div class="sm-hub-title">3D Campus</div>
+      <p class="sm-hub-desc">Интерактивная 3D-сцена платформы.</p>
+      <span class="sm-hub-go">Открыть →</span>
+    </a>
+    <a href="../teacher/index.html" class="sm-hub-card">
+      <span class="sm-hub-tag">switch role</span>
+      <div class="sm-hub-title">Teacher OS</div>
+      <p class="sm-hub-desc">Переключиться на кабинет учителя.</p>
+      <span class="sm-hub-go">Перейти →</span>
+    </a>
+  </div>
+
+  <div class="sm-sec"><h2>⚡ Pipeline</h2><div class="line"></div></div>
+
+  <div class="sm-pipe">
+    <div class="sm-pipe-step"><strong>Ingest</strong>Расписание, ДЗ, уведомления<code>sync.schedule()</code></div>
+    <div class="sm-pipe-step"><strong>Learn</strong>Уроки, материалы, чат класса<code>module.study()</code></div>
+    <div class="sm-pipe-step"><strong>AI Guard</strong>Co-Pilot, разбор, подсказки<code>agent.hint(ctx)</code></div>
+    <div class="sm-pipe-step"><strong>Exam</strong>ЕНТ-прогноз, репетиция<code>predict.ent()</code></div>
+  </div>
+
+  <div class="sm-sec"><h2>◈ Core</h2><div class="line"></div></div>
+
+  <div class="sm-feat">
+    <div class="sm-feat-card">
+      <h3>Co-Pilot inline</h3>
+      <p>Контекст задания → подсказка без списывания. Логируется для учителя.</p>
+      <div class="sm-term">&gt; mode: socratic · confidence: 0.91<br>&gt; next: шаг 2 — формула</div>
+    </div>
+    <div class="sm-feat-card">
+      <h3>Pulse metrics</h3>
+      <p>XP, streak, слабые темы — в реальном времени на дашборде.</p>
+    </div>
+    <div class="sm-feat-card">
+      <h3>Zero-latency UX</h3>
+      <p>⌘K, фильтры, split-view — инженерный workflow как в Linear.</p>
+    </div>
+  </div>
+</div>
+
+  <script src="../assets/js/sm-fx.js" defer></script>
+</body>
+</html>

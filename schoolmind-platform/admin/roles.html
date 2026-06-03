@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolMind Control — Роли и админ-панель</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-theme.css">
+    <style>
+        :root {
+            --bg-base: #000000;
+            --bg-surface: rgba(255, 255, 255, 0.02);
+            --bg-surface-hover: rgba(255, 255, 255, 0.04);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: #8a8f98;
+            --text-tertiary: #60646c;
+            
+            --accent-brand: #5e6ad2;
+            --accent-brand-glow: rgba(94, 106, 210, 0.2);
+            --role-junior: #f59e0b;
+            --role-middle: #3b82f6;
+            --role-helper: #10b981;
+            --role-full: #8b5cf6;
+            
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(94, 106, 210, 0.06) 0%, transparent 25%);
+            background-attachment: fixed;
+            padding: 0 1.5rem 5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        ::selection {
+            background: rgba(94, 106, 210, 0.3);
+            color: white;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 5rem;
+            padding-top: 2rem;
+            animation: fade-in-up 0.8s ease-out;
+        }
+
+        .badge-system {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .badge-system:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .badge-system span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-brand);
+            box-shadow: 0 0 10px var(--accent-brand);
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A1A1AA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* Killer Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 6rem;
+            animation: fade-in-up 1s ease-out 0.2s backwards;
+        }
+
+        .feature-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-desc {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        .ai-prompt {
+            margin-top: 1.25rem;
+            background: rgba(94, 106, 210, 0.1);
+            border: 1px solid rgba(94, 106, 210, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace, system-ui;
+            font-size: 0.85rem;
+            color: #a5b4fc;
+        }
+
+        /* General System */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .section-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-subtle), transparent);
+        }
+
+        .system-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .system-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .system-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .level-row {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.9375rem;
+            transition: background 0.2s ease;
+        }
+        .level-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .level-row:first-of-type { padding-top: 0; }
+
+        .level-badge {
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-right: 1.25rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .l1 { background: rgba(245, 158, 11, 0.1); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .l2 { background: rgba(249, 115, 22, 0.1); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.2); }
+        .l3 { background: rgba(239, 68, 68, 0.1); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .l4 { background: rgba(185, 28, 28, 0.2); color: #f87171; border: 1px solid rgba(185, 28, 28, 0.3); }
+
+        .rules-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .rules-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.02);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .rules-list li svg {
+            color: var(--accent-brand);
+            flex-shrink: 0;
+        }
+
+        /* Flow Diagram */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .flow-step {
+            display: flex;
+            align-items: stretch;
+            gap: 1rem;
+        }
+        .flow-role {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            width: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            color: var(--text-tertiary);
+        }
+        .flow-target {
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed var(--border-subtle);
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Roles Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .role-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        
+        .role-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -12px rgba(0,0,0,0.5);
+            background: var(--bg-surface-hover);
+        }
+
+        .role-header {
+            padding: 2.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+        }
+
+        .role-glow {
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 150px;
+            opacity: 0.1;
+            filter: blur(50px);
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .role-card:hover .role-glow {
+            opacity: 0.2;
+        }
+
+        .role-header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .role-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .role-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .role-subtitle {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .role-body {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            flex: 1;
+        }
+
+        .list-section h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .list-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .list-section li {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            line-height: 1.5;
+        }
+
+        .list-section li::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
+        .list-can li::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+        }
+
+        .list-cannot li::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EF4444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E");
+        }
+
+        .list-new {
+            background: rgba(94, 106, 210, 0.05);
+            border: 1px solid rgba(94, 106, 210, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .list-new h4 {
+            color: #a5b4fc;
+        }
+
+        .list-new li {
+            color: #d1d5db;
+        }
+
+        .list-new li::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23818CF8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='16'%3E%3C/line%3E%3Cline x1='8' y1='12' x2='16' y2='12'%3E%3C/line%3E%3C/svg%3E");
+        }
+
+        /* Specific Role Colors */
+        .j-card:hover { border-color: rgba(245, 158, 11, 0.3); }
+        .j-card .role-glow { background: var(--role-junior); }
+        .j-card .role-icon { color: var(--role-junior); }
+
+        .m-card:hover { border-color: rgba(59, 130, 246, 0.3); }
+        .m-card .role-glow { background: var(--role-middle); }
+        .m-card .role-icon { color: var(--role-middle); }
+
+        .h-card:hover { border-color: rgba(16, 185, 129, 0.3); }
+        .h-card .role-glow { background: var(--role-helper); }
+        .h-card .role-icon { color: var(--role-helper); }
+
+        .f-card:hover { border-color: rgba(139, 92, 246, 0.3); }
+        .f-card .role-glow { background: var(--role-full); }
+        .f-card .role-icon { color: var(--role-full); }
+
+        /* Animations */
+        @keyframes fade-in-up {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .system-layout { grid-template-columns: 1fr; }
+            .roles-grid { grid-template-columns: 1fr; }
+            .title { font-size: 2.75rem; }
+        }
+        @media (max-width: 640px) {
+            .title { font-size: 2.25rem; }
+            .subtitle { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body class="admin-unified">
+
+<nav class="admin-nav">
+    <div class="admin-nav-inner">
+        <a href="roles.html" class="admin-nav-brand">
+            <div class="admin-nav-mark">SM</div>
+            <div class="admin-nav-title">Control <span>· Админ</span></div>
+        </a>
+        <div class="admin-nav-links">
+            <a href="roles.html" class="admin-nav-link is-active">Роли</a>
+            <a href="team.html" class="admin-nav-link">Команда</a>
+            <a href="cybershield.html" class="admin-nav-link">CyberShield</a>
+            <a href="strategy.html" class="admin-nav-link">Стратегия</a>
+        </div>
+        <a href="../index.html" class="admin-nav-home">⌂ Главная</a>
+    </div>
+</nav>
+
+<div class="container">
+    <header class="header">
+        <div class="badge-system">
+            <span></span> Система Модерации 2.0
+        </div>
+        <h1 class="title">SchoolMind Control</h1>
+        <p class="subtitle">Центр администрирования: роли, команда, кибербезопасность и финансовая стратегия — в едином дизайне.</p>
+    </header>
+
+    <div class="admin-stats">
+        <div class="admin-stat"><div class="v">4</div><div class="l">роли</div></div>
+        <div class="admin-stat"><div class="v">21</div><div class="l">в команде</div></div>
+        <div class="admin-stat"><div class="v">L1–L4</div><div class="l">уровни</div></div>
+        <div class="admin-stat"><div class="v">98%</div><div class="l">AI Guard</div></div>
+    </div>
+
+    <div class="section-header">
+        <h2>📂 Разделы админки</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="admin-hub">
+        <a href="team.html" class="admin-hub-card">
+            <div class="admin-hub-icon" style="color:#a78bfa">👥</div>
+            <div class="admin-hub-title">Команда модерации</div>
+            <p class="admin-hub-desc">Участники, уровни, найм, audit log, банворды и AI Guard.</p>
+            <span class="admin-hub-arrow">Открыть →</span>
+        </a>
+        <a href="cybershield.html" class="admin-hub-card">
+            <div class="admin-hub-icon" style="color:#56d4a8">🛡️</div>
+            <div class="admin-hub-title">CyberShield</div>
+            <p class="admin-hub-desc">Симулятор атак, AI Guard pipeline, микросервисы и карта защиты.</p>
+            <span class="admin-hub-arrow">Открыть →</span>
+        </a>
+        <a href="strategy.html" class="admin-hub-card">
+            <div class="admin-hub-icon" style="color:#fbbf24">💰</div>
+            <div class="admin-hub-title">Финансовая стратегия</div>
+            <p class="admin-hub-desc">3D-путь роста, SaaS-метрики, cash flow и план до $100M.</p>
+            <span class="admin-hub-arrow">Открыть →</span>
+        </a>
+    </div>
+
+    <!-- Killer Features -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon" style="color: #60a5fa;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3 class="feature-title">История пользователя</h3>
+            <p class="feature-desc">Модератор видит полный контекст: варны, муты и нарушения. Решения становятся объективными.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon" style="color: #a78bfa;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3 class="feature-title">AI-подсказка Guard</h3>
+            <p class="feature-desc">Нейросеть анализирует контекст сообщений в реальном времени и выводит подсказки.</p>
+            <div class="ai-prompt">
+                > вероятность токсичности: 78%<br>
+                > рекомендация: L2 (мут 1h)
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon" style="color: #f87171;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="feature-title">Анти-ошибка</h3>
+            <p class="feature-desc">Жесткий программный контроль. Если модератор не указал причину наказания — действие отменяется.</p>
+        </div>
+    </div>
+
+    <!-- General System -->
+    <div class="section-header">
+        <h2>⚖️ Архитектура и система</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="system-layout">
+        <div class="system-card">
+            <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                Уровни нарушений
+            </h3>
+            <div class="level-row">
+                <span class="level-badge l1">L1</span>
+                <div><strong>Лёгкие:</strong> спам, флуд, капс, оффтоп</div>
+            </div>
+            <div class="level-row">
+                <span class="level-badge l2">L2</span>
+                <div><strong>Средние:</strong> оскорбления, токсичность, провокации</div>
+            </div>
+            <div class="level-row">
+                <span class="level-badge l3">L3</span>
+                <div><strong>Тяжёлые:</strong> буллинг, серьёзные конфликты, рейды</div>
+            </div>
+            <div class="level-row">
+                <span class="level-badge l4">L4</span>
+                <div><strong>Критические:</strong> угрозы, деанон, опасное поведение</div>
+            </div>
+
+            <ul class="rules-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Все действия логируются</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Любое наказание = причина + категория</li>
+            </ul>
+        </div>
+
+        <div class="system-card">
+            <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Поток эскалации (Защита)
+            </h3>
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-role" style="border-color: rgba(245, 158, 11, 0.4); color: #fbbf24;">Junior</div>
+                    <div class="flow-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+                    <div class="flow-target">Отрабатывает нарушения <strong>L1</strong></div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-role" style="border-color: rgba(59, 130, 246, 0.4); color: #60a5fa;">Middle</div>
+                    <div class="flow-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+                    <div class="flow-target">Отрабатывает нарушения <strong>L2 – L3</strong></div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-role" style="border-color: rgba(139, 92, 246, 0.4); color: #a78bfa;">Full Mod</div>
+                    <div class="flow-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+                    <div class="flow-target">Отрабатывает <strong>L4</strong> и апелляции</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; padding: 1rem; background: rgba(239, 68, 68, 0.05); border: 1px dashed rgba(239, 68, 68, 0.2); border-radius: 12px; text-align: center; font-size: 0.9375rem; color: #fca5a5;">
+                При любом сомнении → <strong>автоматическая эскалация вверх</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roles Grid -->
+    <div class="section-header">
+        <h2>🧩 Матрица ролей</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="roles-grid">
+        
+        <!-- Junior -->
+        <div class="role-card j-card">
+            <div class="role-glow"></div>
+            <div class="role-header">
+                <div class="role-header-content">
+                    <div class="role-title-wrap">
+                        <div class="role-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div>
+                            <div class="role-title">Junior Support</div>
+                            <div class="role-subtitle">Уровень 1 • Начальная модерация</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="role-body">
+                <div class="list-section list-can">
+                    <h4>Что может</h4>
+                    <ul>
+                        <li>Мониторинг назначенных чатов</li>
+                        <li>Удаление сообщений с нарушениями</li>
+                        <li>Выдача предупреждений (warn)</li>
+                        <li>Фиксация инцидентов в системе</li>
+                        <li>Первичная проверка новых участников</li>
+                        <li>Эскалация сложных случаев наверх</li>
+                    </ul>
+                </div>
+                <div class="list-section list-cannot">
+                    <h4>Не может</h4>
+                    <ul>
+                        <li>Выдавать муты и баны</li>
+                        <li>Работать вне назначенных чатов</li>
+                        <li>Изменять решения других модераторов</li>
+                        <li>Видеть аудит-логи и принимать спорные решения</li>
+                    </ul>
+                </div>
+                <div class="list-section list-new">
+                    <h4>⚡ Важно (Новое)</h4>
+                    <ul>
+                        <li>Обязан указывать причину каждого варна (из списка)</li>
+                        <li>Лимит: не более X предупреждений в час (анти-абьюз)</li>
+                        <li>Любое сомнение → автоматически эскалация</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle -->
+        <div class="role-card m-card">
+            <div class="role-glow"></div>
+            <div class="role-header">
+                <div class="role-header-content">
+                    <div class="role-title-wrap">
+                        <div class="role-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        </div>
+                        <div>
+                            <div class="role-title">Middle Support</div>
+                            <div class="role-subtitle">Уровень 2A • Управление сменой</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="role-body">
+                <div class="list-section list-can">
+                    <h4>Что может</h4>
+                    <ul>
+                        <li>Управлять младшими саппортами (Junior)</li>
+                        <li>Назначать чаты и зоны ответственности</li>
+                        <li>Выдавать муты (временные ограничения)</li>
+                        <li>Разбирать жалобы от Junior-состава</li>
+                        <li>Включать slow-mode в чатах и закреплять сообщения</li>
+                        <li>Просматривать удалённые сообщения и создавать опросы</li>
+                        <li>Вести отчётность</li>
+                    </ul>
+                </div>
+                <div class="list-section list-cannot">
+                    <h4>Не может</h4>
+                    <ul>
+                        <li>Выдавать перманентные баны</li>
+                        <li>Менять роли участников команды</li>
+                        <li>Видеть глобальные аудит-логи платформы</li>
+                        <li>Принимать финальные решения по апелляциям</li>
+                    </ul>
+                </div>
+                <div class="list-section list-new">
+                    <h4>⚡ Важно (Новое)</h4>
+                    <ul>
+                        <li>Обязан проверять минимум X% решений Junior</li>
+                        <li>Лимит на муты (анти-спам санкций)</li>
+                        <li>Обязан помечать тип нарушения (L1–L3)</li>
+                        <li>KPI: снижение эскалаций вверх</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Helper -->
+        <div class="role-card h-card">
+            <div class="role-glow"></div>
+            <div class="role-header">
+                <div class="role-header-content">
+                    <div class="role-title-wrap">
+                        <div class="role-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        </div>
+                        <div>
+                            <div class="role-title">Helper</div>
+                            <div class="role-subtitle">Уровень 2B • Поддержка комьюнити</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="role-body">
+                <div class="list-section list-can">
+                    <h4>Что может</h4>
+                    <ul>
+                        <li>Общаться с пользователями (прямая поддержка)</li>
+                        <li>Отвечать на вопросы и вести FAQ</li>
+                        <li>Принимать баги и проблемы платформы</li>
+                        <li>Создавать тикеты для тех. отдела</li>
+                        <li>Помогать с доступом (аккаунты, пароли)</li>
+                        <li>Собирать обратную связь от учеников</li>
+                    </ul>
+                </div>
+                <div class="list-section list-cannot">
+                    <h4>Не может</h4>
+                    <ul>
+                        <li>Удалять сообщения в чатах</li>
+                        <li>Выдавать варны, муты или баны</li>
+                        <li>Участвовать в прямой модерации</li>
+                        <li>Принимать решения по нарушениям</li>
+                    </ul>
+                </div>
+                <div class="list-section list-new">
+                    <h4>⚡ Важно (Новое)</h4>
+                    <ul>
+                        <li>Может помечать сообщения как подозрительные (flag)</li>
+                        <li>Передаёт приоритетные кейсы модерации напрямую</li>
+                        <li>Строго оценивается по скорости первого ответа</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Moderator -->
+        <div class="role-card f-card">
+            <div class="role-glow"></div>
+            <div class="role-header">
+                <div class="role-header-content">
+                    <div class="role-title-wrap">
+                        <div class="role-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                        </div>
+                        <div>
+                            <div class="role-title">Full Moderator</div>
+                            <div class="role-subtitle">Уровень 3 • Глобальный контроль</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="role-body">
+                <div class="list-section list-can">
+                    <h4>Что может</h4>
+                    <ul>
+                        <li>Нанимать/увольнять и повышать/понижать роли</li>
+                        <li>Выдавать любые санкции (включая перма-баны)</li>
+                        <li>Принимать финальные решения по апелляциям</li>
+                        <li>Настраивать AI Guard и управлять бан-словами</li>
+                        <li>Просматривать все аудит-логи и анализировать статистику</li>
+                        <li>Управлять всей платформой, публиковать глобальные объявления</li>
+                    </ul>
+                </div>
+                <div class="list-section list-cannot">
+                    <h4>Не может</h4>
+                    <ul>
+                        <li>Игнорировать систему логирования (абсолютно всё фиксируется в логах)</li>
+                    </ul>
+                </div>
+                <div class="list-section list-new">
+                    <h4>⚡ Важно (Новое)</h4>
+                    <ul>
+                        <li>Обязан указывать точную причину каждого бана</li>
+                        <li>Система алертов при подозрительных массовых действиях</li>
+                        <li>Ограничение: нельзя банить без категории нарушения</li>
+                        <li>Контроль: его действия могут проверяться системой</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+  <script src="../assets/js/sm-fx.js" defer></script>
+</body>
+</html>

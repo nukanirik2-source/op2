@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SchoolMind · Учитель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sm-platform.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --bg-0:#000000;
+  --bg-paper:#16140e;
+  --surface:rgba(255,255,255,.035);
+  --surface-2:rgba(255,255,255,.07);
+  --border:rgba(255,236,200,.07);
+  --border-2:rgba(255,236,200,.14);
+  --text:#f4ecd8;
+  --text-warm:#fef3c7;
+  --text-dim:rgba(244,236,216,.6);
+  --text-dimmer:rgba(244,236,216,.34);
+  --amber:#f59e0b;--amber-2:#fbbf24;
+  --burgundy:#dc2626;--terracotta:#ea580c;--olive:#84cc16;--teal:#0d9488;
+  --grad-amber:linear-gradient(135deg,#f59e0b 0%,#dc2626 100%);
+  --grad-warm:linear-gradient(135deg,#fbbf24,#f59e0b 50%,#ea580c);
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+body{
+  min-height:100vh;background:var(--bg-0);color:var(--text);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  letter-spacing:-.005em;
+  padding:0 0 calc(72px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;outline:none;-webkit-appearance:none}
+a{color:inherit;text-decoration:none}
+input{font:inherit;color:inherit;background:none;border:none;outline:none}
+::selection{background:rgba(245,158,11,.4);color:#1a1006}
+
+/* paper texture */
+.paper-fx{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(245,158,11,.18),transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(220,38,38,.14),transparent 60%),
+    var(--bg-0);
+}
+.paper-fx::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");opacity:.05;mix-blend-mode:overlay}
+
+/* head */
+.head{
+  padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;
+  position:sticky;top:0;z-index:10;
+  background:linear-gradient(180deg,var(--bg-0) 70%,transparent);
+  border-bottom:1px solid var(--border-2);
+}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:repeating-linear-gradient(90deg,rgba(245,158,11,.4) 0 16px,transparent 16px 22px);opacity:.5}
+.head-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.brand-mark{
+  width:38px;height:38px;border-radius:7px;
+  background:var(--grad-amber);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:20px;font-weight:900;color:#1a1006;
+  box-shadow:0 4px 14px rgba(245,158,11,.35),inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.head-info{flex:1;min-width:0}
+.head-h{font-family:var(--serif);font-weight:800;font-size:15px;letter-spacing:-.3px;line-height:1}
+.head-h em{font-style:italic;color:var(--amber-2)}
+.head-meta{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.22em;font-weight:700;margin-top:2px}
+.head-icons{display:flex;gap:6px}
+.head-btn{width:34px;height:34px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text-dim);position:relative}
+.head-btn .dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--burgundy);box-shadow:0 0 6px var(--burgundy)}
+
+.mast-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dimmer);font-weight:700;display:flex;align-items:center;gap:8px}
+.mast-meta .live{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:4px;background:rgba(220,38,38,.16);color:#fca5a5}
+.mast-meta .live::before{content:"●";color:var(--burgundy);animation:livePulse 1.4s infinite;font-size:8px}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.4}}
+.mast-h{font-family:var(--serif);font-size:22px;font-weight:900;letter-spacing:-.8px;line-height:1.05;font-variation-settings:"opsz" 96;margin-top:6px}
+.mast-h em{font-style:italic;color:var(--amber-2);font-weight:600}
+
+/* content */
+.content{padding:16px;display:flex;flex-direction:column;gap:14px}
+
+/* KPI hero */
+.kpi-hero{
+  position:relative;padding:18px 20px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(220,38,38,.06));
+  border:1px solid rgba(245,158,11,.22);
+  overflow:hidden;
+}
+.kpi-hero::before{content:"";position:absolute;top:-30%;right:-20%;width:240px;height:240px;background:radial-gradient(circle,rgba(245,158,11,.2),transparent 60%);filter:blur(30px)}
+.kpi-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:4px;background:rgba(245,158,11,.18);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--amber-2);text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1}
+.kpi-eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px var(--amber);animation:livePulse 1.4s infinite}
+.kpi-num{font-family:var(--serif);font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:.95;background:var(--grad-warm);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;position:relative;z-index:1}
+.kpi-num small{-webkit-text-fill-color:var(--text-dim);font-size:18px;font-weight:600;margin-left:4px}
+.kpi-lbl{font-family:var(--serif);font-size:13px;color:var(--text-warm);font-style:italic;margin-bottom:14px;position:relative;z-index:1}
+.kpi-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--text-dim);font-weight:600;position:relative;z-index:1;flex-wrap:wrap;gap:6px}
+.kpi-foot .up{color:var(--olive)}
+
+/* mini KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi-mini{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden}
+.kpi-mini-tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dimmer);font-weight:700;margin-bottom:8px}
+.kpi-mini-num{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1;color:var(--text-warm)}
+.kpi-mini-num small{font-size:11px;color:var(--text-dimmer);font-weight:600;margin-left:3px}
+.kpi-mini-lbl{font-size:10.5px;color:var(--text-dim);font-family:var(--serif);font-style:italic;margin-top:3px}
+.kpi-mini-trend{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--olive);background:rgba(132,204,22,.1);padding:2px 5px;border-radius:4px}
+.kpi-mini-trend.dn{color:#fca5a5;background:rgba(220,38,38,.1)}
+
+/* section h */
+.section-h{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 4px 0;padding-bottom:6px;border-bottom:1px dashed var(--border)}
+.section-h h2{font-family:var(--serif);font-size:17px;font-weight:800;letter-spacing:-.4px}
+.section-h h2 em{font-style:italic;color:var(--amber-2)}
+.section-h .ed-tag{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dimmer);font-weight:700}
+
+/* class card */
+.class-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);align-items:center}
+.class-tag{font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:-.3px;width:36px;text-align:center;color:var(--amber-2)}
+.class-info-l{min-width:0}
+.class-name{font-size:13px;font-weight:600;letter-spacing:-.1px;line-height:1.2}
+.class-meta{font-size:10.5px;color:var(--text-dim);margin-top:2px;font-family:var(--serif);font-style:italic}
+.class-pct{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text-warm);text-align:right}
+.class-pct small{font-family:var(--serif);font-size:9.5px;font-style:italic;font-weight:500;color:var(--text-dimmer);display:block;margin-top:2px}
+.class-row.warn{border-color:rgba(220,38,38,.22);background:rgba(220,38,38,.04)}
+.class-row.warn .class-pct{color:#fca5a5}
+
+/* spotlight */
+.spotlight{padding:20px;border-radius:18px;background:linear-gradient(135deg,rgba(220,38,38,.08),rgba(245,158,11,.04));border:1px solid var(--border);position:relative;overflow:hidden}
+.spotlight::before{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;background:var(--grad-warm)}
+.spot-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.spot-eyebrow::before{content:"❖";color:var(--amber)}
+.spot-h{font-family:var(--serif);font-size:18px;font-weight:800;letter-spacing:-.4px;line-height:1.2;margin-bottom:14px;font-variation-settings:"opsz" 80}
+.spot-h em{font-style:italic;color:var(--amber-2);font-weight:600}
+.spot-students{display:flex;flex-direction:column;gap:6px}
+.spot-student{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,236,200,.04);border:1px solid var(--border)}
+.spot-av{width:28px;height:28px;border-radius:7px;background:var(--grad-warm);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;color:#1a1006;flex-shrink:0}
+.spot-av.alt{background:linear-gradient(135deg,#dc2626,#ea580c)}
+.spot-av.alt2{background:linear-gradient(135deg,#0d9488,#84cc16);color:#0a0805}
+.spot-info{flex:1;min-width:0}
+.spot-name{font-size:12px;font-weight:600;line-height:1.2}
+.spot-pct{font-family:var(--mono);font-size:10px;color:var(--olive);font-weight:700;margin-top:2px}
+.spot-pct.dn{color:#fca5a5}
+
+/* AI box */
+.ai-box{padding:18px;border-radius:18px;background:rgba(255,236,200,.025);border:1px dashed var(--border-2);position:relative;overflow:hidden}
+.ai-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ai-av{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#0d9488,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 14px rgba(13,148,136,.3)}
+.ai-name{font-family:var(--serif);font-weight:700;font-size:13.5px;letter-spacing:-.2px}
+.ai-status{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-top:2px;display:flex;align-items:center;gap:5px}
+.ai-status::before{content:"●";color:var(--olive);font-size:7px}
+.ai-msg{font-size:12.5px;line-height:1.55;color:var(--text-warm);padding:12px 14px;border-radius:9px;background:rgba(0,0,0,.18);border-left:3px solid var(--amber);margin-bottom:10px}
+.ai-msg strong{color:#fff;font-weight:700}
+.ai-msg em{font-style:italic;color:var(--amber-2)}
+.ai-actions{display:flex;flex-wrap:wrap;gap:6px}
+.ai-action{padding:6px 12px;border-radius:5px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);color:var(--text-warm);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;flex:1;min-width:fit-content}
+
+/* schedule */
+.sched-row{display:flex;gap:11px;padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.sched-time{display:flex;flex-direction:column;align-items:center;width:42px;flex-shrink:0;padding-top:1px}
+.sched-num{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1;color:var(--amber-2)}
+.sched-day{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--text-dimmer);font-weight:700;text-transform:uppercase;margin-top:1px}
+.sched-info{flex:1;min-width:0}
+.sched-cat{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dimmer);font-weight:700}
+.sched-title{font-size:12.5px;font-weight:600;line-height:1.3;margin:2px 0}
+.sched-meta{font-size:10.5px;color:var(--text-dim);font-family:var(--serif);font-style:italic}
+.sched-status{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;flex-shrink:0;align-self:center;padding:3px 8px;border-radius:4px}
+.sched-status.done{color:var(--olive);background:rgba(132,204,22,.1)}
+.sched-status.now{color:var(--amber-2);background:rgba(245,158,11,.12)}
+.sched-status.next{color:var(--text-dimmer);background:rgba(255,255,255,.04)}
+
+/* notif */
+.notif-card{padding:12px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--border);display:flex;gap:10px;align-items:flex-start}
+.notif-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;box-shadow:0 0 6px currentColor}
+.notif-dot.ok{background:var(--olive);color:var(--olive)}
+.notif-dot.warn{background:var(--amber);color:var(--amber)}
+.notif-dot.bad{background:var(--burgundy);color:var(--burgundy)}
+.notif-info{flex:1;min-width:0}
+.notif-title{font-size:12.5px;font-weight:600;line-height:1.3;margin-bottom:2px}
+.notif-meta{font-family:var(--mono);font-size:9.5px;color:var(--text-dimmer);letter-spacing:.06em}
+
+.back-link{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dimmer);background:var(--surface);border:1px solid var(--border)}
+
+/* tab bar */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(10,8,5,.88);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-top:1px solid var(--border-2);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  position:fixed;
+}
+.tabbar::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,rgba(245,158,11,.3) 0 12px,transparent 12px 18px);opacity:.5}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:9px;color:var(--text-dimmer);transition:color .2s,background .2s}
+.tab .ic{font-size:18px;line-height:1}
+.tab .lbl{font-family:var(--serif);font-size:10px;font-weight:700;letter-spacing:-.05px}
+.tab.is-active{color:var(--amber-2);background:rgba(245,158,11,.08)}
+.tab.is-active .ic{filter:drop-shadow(0 0 8px rgba(245,158,11,.5))}
+.tab-fab{
+  background:var(--grad-amber);color:#1a1006;
+  border-radius:50%;width:46px;height:46px;
+  margin:-12px auto 0;
+  font-size:22px;font-weight:800;
+  box-shadow:0 6px 16px rgba(245,158,11,.45),inset 0 0 0 2px rgba(255,255,255,.18);
+}
+.tab-fab .lbl{display:none}
+
+/* ─── Linear mobile redesign ─── */
+:root{
+  --bg-0:#08090a;
+  --bg-paper:#101116;
+  --surface:rgba(255,255,255,.035);
+  --surface-2:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.06);
+  --border-2:rgba(255,255,255,.1);
+  --text:#f7f8f8;
+  --text-warm:#f7f8f8;
+  --text-dim:rgba(247,248,248,.62);
+  --text-dimmer:rgba(247,248,248,.38);
+  --amber:#5e6ad2;
+  --amber-2:#8a93e6;
+  --burgundy:#f76268;
+  --terracotta:#fc7eb6;
+  --olive:#56d4a8;
+  --teal:#4ea7fc;
+  --grad-amber:linear-gradient(180deg,#7170ff,#5e6ad2);
+  --grad-warm:linear-gradient(135deg,#7170ff 0%,#5e6ad2 38%,#a874ce 68%,#fc7eb6 100%);
+  --serif:'Inter',sans-serif;
+}
+
+body{
+  background:var(--bg-0);
+  color:var(--text);
+  letter-spacing:-.011em;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom));
+}
+
+.paper-fx{
+  background:
+    radial-gradient(55% 34% at 80% -8%,rgba(113,112,255,.13),transparent 62%),
+    radial-gradient(45% 30% at 12% 8%,rgba(86,212,168,.08),transparent 64%),
+    var(--bg-0);
+}
+.paper-fx::before{
+  opacity:.18;
+  mix-blend-mode:normal;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:72px 72px;
+}
+
+.head{
+  padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;
+  background:rgba(8,9,10,.84);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-bottom:1px solid var(--border);
+}
+.head::after{display:none}
+.head-top{margin-bottom:12px}
+.brand-mark{
+  width:34px;height:34px;border-radius:8px;
+  color:#fff;
+  font-family:var(--sans);
+  font-size:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px -8px rgba(113,112,255,.8);
+}
+.head-h{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:-.02em}
+.head-h em{font-style:normal;color:var(--accent-2,#8a93e6)}
+.head-meta{
+  color:var(--text-dimmer);
+  font-size:9px;
+  letter-spacing:.16em;
+}
+.head-btn{
+  border-radius:8px;
+  background:rgba(255,255,255,.035);
+  border-color:var(--border);
+  color:var(--text-dim);
+  transition:background .16s,border-color .16s,color .16s,transform .16s;
+}
+.head-btn:active{transform:scale(.96)}
+.mast-meta{
+  font-family:var(--mono);
+  color:var(--text-dimmer);
+  font-size:9.5px;
+  letter-spacing:.14em;
+}
+.mast-meta .live{
+  border-radius:999px;
+  background:rgba(86,212,168,.12);
+  color:var(--olive);
+}
+.mast-meta .live::before{color:var(--olive)}
+.mast-h{
+  font-family:var(--sans);
+  font-size:24px;
+  font-weight:750;
+  line-height:1.06;
+  letter-spacing:-.045em;
+  margin-top:8px;
+}
+.mast-h em{
+  font-style:normal;
+  color:#fff;
+  background:linear-gradient(180deg,#fff,rgba(247,248,248,.72));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.content{padding:14px;gap:12px}
+.teacher-quick{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.teacher-action{
+  min-height:58px;
+  padding:10px;
+  border-radius:8px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+  text-align:left;
+  transition:background .16s,border-color .16s,transform .16s;
+}
+.teacher-action:active{transform:scale(.98)}
+.teacher-action b{
+  display:block;
+  font-size:12px;
+  font-weight:650;
+  margin-bottom:2px;
+}
+.teacher-action span{
+  display:block;
+  color:var(--text-dimmer);
+  font-size:10.5px;
+  line-height:1.25;
+}
+
+.kpi-hero{
+  border-radius:9px;
+  padding:18px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014)),
+    radial-gradient(90% 130% at 100% 0%,rgba(113,112,255,.18),transparent 64%);
+  border:1px solid rgba(113,112,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.kpi-hero::before{
+  top:0;right:0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,#7170ff,#fc7eb6,transparent);
+  filter:none;
+}
+.kpi-eyebrow{
+  border-radius:7px;
+  background:rgba(113,112,255,.13);
+  color:var(--amber-2);
+  border:1px solid rgba(113,112,255,.22);
+}
+.kpi-eyebrow i{background:var(--olive);box-shadow:0 0 8px var(--olive)}
+.kpi-num{
+  font-family:var(--sans);
+  font-size:44px;
+  font-weight:780;
+  letter-spacing:-.06em;
+  background:linear-gradient(180deg,#fff,rgba(247,248,248,.72));
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.kpi-num small{-webkit-text-fill-color:var(--text-dimmer)}
+.kpi-lbl{font-family:var(--sans);font-style:normal;color:var(--text-dim)}
+.kpi-foot{color:var(--text-dimmer)}
+
+.kpi-grid{gap:8px}
+.kpi-mini{
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  border-color:var(--border);
+  transition:transform .16s,border-color .16s,background .16s;
+}
+.kpi-mini:active{transform:scale(.98)}
+.kpi-mini-tag{color:var(--text-dimmer);letter-spacing:.1em}
+.kpi-mini-num{
+  font-family:var(--sans);
+  color:var(--text);
+  font-size:24px;
+  letter-spacing:-.04em;
+}
+.kpi-mini-lbl{font-family:var(--sans);font-style:normal;color:var(--text-dim)}
+.kpi-mini-trend{
+  border-radius:999px;
+  background:rgba(86,212,168,.12);
+  color:var(--olive);
+}
+.kpi-mini-trend.dn{background:rgba(247,98,104,.12);color:#ff8a8e}
+
+.section-h{
+  margin:10px 0 0;
+  padding:0;
+  border:0;
+}
+.section-h h2{
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+.section-h h2 em{font-style:normal;color:var(--accent-2,#8a93e6)}
+.section-h .ed-tag{font-size:9px;color:var(--text-dimmer);letter-spacing:.12em}
+
+.class-row,
+.spotlight,
+.ai-box,
+.sched-row,
+.notif-card,
+.back-link{
+  border-radius:8px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+}
+.class-row{
+  grid-template-columns:40px 1fr auto;
+  transition:background .16s,border-color .16s,transform .16s;
+}
+.class-row:active,.sched-row:active,.notif-card:active{transform:scale(.985)}
+.class-row.warn{border-color:rgba(247,98,104,.24);background:rgba(247,98,104,.05)}
+.class-tag{
+  width:32px;height:32px;border-radius:8px;
+  display:grid;place-items:center;
+  background:rgba(113,112,255,.14);
+  color:var(--amber-2);
+  font-family:var(--mono);
+  font-size:11px;
+}
+.class-name{font-size:13px}
+.class-meta{font-family:var(--sans);font-style:normal;color:var(--text-dimmer)}
+.class-pct{font-size:13px;color:var(--text)}
+.class-pct small{font-family:var(--sans);font-style:normal;color:var(--text-dimmer)}
+
+.spotlight{
+  padding:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012)),
+    radial-gradient(95% 120% at 100% 0%,rgba(252,126,182,.12),transparent 66%);
+}
+.spotlight::before{
+  left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#fc7eb6,#7170ff,transparent);
+}
+.spot-eyebrow{color:var(--text-dimmer);letter-spacing:.12em}
+.spot-eyebrow::before{content:"●";color:var(--rose,#f76268)}
+.spot-h{font-family:var(--sans);font-style:normal}
+.spot-h em{font-style:normal;color:var(--amber-2)}
+.spot-student{border-radius:7px;background:rgba(8,9,10,.28);border-color:var(--border)}
+.spot-av,.spot-av.alt,.spot-av.alt2{
+  border-radius:8px;
+  color:#fff;
+  background:var(--grad-warm);
+  font-family:var(--sans);
+}
+.spot-pct{color:var(--olive)}
+
+.ai-box{
+  padding:16px;
+  border-style:solid;
+  background:
+    linear-gradient(180deg,rgba(113,112,255,.08),rgba(255,255,255,.018));
+}
+.ai-av{
+  border-radius:8px;
+  background:var(--grad-warm);
+  box-shadow:0 8px 22px -12px rgba(113,112,255,.9);
+}
+.ai-name{font-family:var(--sans);font-weight:700}
+.ai-status{color:var(--olive)}
+.ai-msg{
+  border-radius:8px;
+  background:rgba(8,9,10,.35);
+  border-left:2px solid var(--amber-2);
+  color:var(--text-2,#d0d2d8);
+}
+.ai-msg em{font-style:normal;color:var(--amber-2)}
+.ai-action{
+  border-radius:7px;
+  background:rgba(255,255,255,.045);
+  border-color:var(--border);
+  color:var(--text);
+  letter-spacing:.02em;
+  text-transform:none;
+}
+.ai-input{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+.ai-input input{
+  width:100%;
+  height:38px;
+  padding:0 12px;
+  border-radius:8px;
+  background:rgba(8,9,10,.34);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+.ai-input input:focus{
+  border-color:rgba(113,112,255,.36);
+  box-shadow:0 0 0 3px rgba(113,112,255,.1);
+}
+
+.sched-row{background:rgba(255,255,255,.03)}
+.sched-num{
+  font-family:var(--mono);
+  color:var(--amber-2);
+  font-size:18px;
+}
+.sched-day{color:var(--text-dimmer)}
+.sched-cat{color:var(--text-dimmer);letter-spacing:.11em}
+.sched-title{font-size:13px}
+.sched-meta{font-family:var(--sans);font-style:normal;color:var(--text-dim)}
+.sched-status{border-radius:999px}
+.sched-status.done{color:var(--olive);background:rgba(86,212,168,.12)}
+.sched-status.now{color:var(--amber-2);background:rgba(113,112,255,.14)}
+.sched-status.next{color:var(--text-dim);background:rgba(255,255,255,.045)}
+
+.notif-card{background:rgba(255,255,255,.03)}
+.notif-title{font-size:12.5px}
+.back-link{
+  color:var(--text-dim);
+  letter-spacing:.1em;
+}
+
+.tabbar{
+  background:rgba(8,9,10,.9);
+  border-top:1px solid var(--border);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 -12px 34px rgba(0,0,0,.28);
+}
+.tabbar::before{display:none}
+.tab{
+  border-radius:8px;
+  color:var(--text-dimmer);
+}
+.tab .lbl{font-family:var(--sans);font-weight:600}
+.tab.is-active{
+  color:var(--text);
+  background:rgba(113,112,255,.12);
+  box-shadow:inset 0 0 0 1px rgba(113,112,255,.2);
+}
+.tab.is-active .ic{filter:none;color:var(--amber-2)}
+.tab-fab{
+  border-radius:12px;
+  background:var(--grad-amber);
+  color:#fff;
+  box-shadow:0 10px 22px -12px rgba(113,112,255,.9),inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+@media(max-width:380px){
+  .teacher-quick{grid-template-columns:1fr}
+  .mast-h{font-size:21px}
+  .kpi-grid{grid-template-columns:1fr}
+}
+
+.tm-view{display:none;flex-direction:column;gap:12px}
+.tm-view.is-active{display:flex;animation:tmView .24s var(--ease)}
+@keyframes tmView{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.tm-panel{
+  padding:14px;
+  border-radius:8px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+}
+.tm-panel-h{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.tm-panel-title{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.tm-panel-meta{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  color:var(--text-dimmer);
+  text-transform:uppercase;
+}
+.tm-segment{
+  display:flex;
+  gap:3px;
+  padding:3px;
+  border-radius:8px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border);
+  overflow-x:auto;
+}
+.tm-segment button{
+  flex-shrink:0;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:12px;
+  color:var(--text-dim);
+}
+.tm-segment button.is-active{background:rgba(255,255,255,.08);color:var(--text)}
+.tm-table{display:flex;flex-direction:column;gap:8px}
+.tm-grade-row{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:10px;
+  align-items:center;
+  padding:11px 12px;
+  border-radius:8px;
+  background:rgba(8,9,10,.28);
+  border:1px solid var(--border);
+}
+.tm-student strong{display:block;font-size:12.5px}
+.tm-student span{display:block;font-size:10.5px;color:var(--text-dimmer);margin-top:2px}
+.tm-grade-pill{
+  min-width:32px;
+  height:28px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  background:rgba(86,212,168,.13);
+  color:var(--olive);
+}
+.tm-grade-pill.warn{background:rgba(247,98,104,.12);color:#ff8a8e}
+.tm-form{display:grid;gap:10px}
+.tm-field{display:grid;gap:6px}
+.tm-field span{font-size:11px;color:var(--text-dimmer);font-weight:600}
+.tm-field input,.tm-field textarea,.tm-field select{
+  width:100%;
+  min-height:38px;
+  padding:10px 11px;
+  border-radius:8px;
+  background:rgba(8,9,10,.34);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+.tm-field textarea{min-height:98px;resize:vertical}
+.tm-field input:focus,.tm-field textarea:focus,.tm-field select:focus{
+  border-color:rgba(113,112,255,.36);
+  box-shadow:0 0 0 3px rgba(113,112,255,.1);
+}
+.tm-primary{
+  height:40px;
+  border-radius:8px;
+  background:var(--grad-amber);
+  color:#fff;
+  font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+.tm-class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tm-class-card{
+  padding:13px;
+  border-radius:8px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+}
+.tm-class-card b{display:block;font-family:var(--mono);font-size:18px;color:var(--accent-2,#8a93e6)}
+.tm-class-card span{display:block;color:var(--text-dim);font-size:11px;margin-top:4px}
+.tm-profile-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12.5px;
+}
+.tm-profile-row:last-child{border-bottom:0}
+.tm-profile-row span{color:var(--text-dimmer)}
+.tm-profile-row b{text-align:right}
+</style>
+</head>
+<body>
+
+<div class="paper-fx"></div>
+
+<header class="head">
+  <div class="head-top">
+    <div class="brand-mark">M</div>
+    <div class="head-info">
+      <div class="head-h">School<em>Mind</em></div>
+      <div class="head-meta">TEACHER · PRO</div>
+    </div>
+    <div class="head-icons">
+      <button class="head-btn">⌕</button>
+      <button class="head-btn">✉<span class="dot"></span></button>
+    </div>
+  </div>
+  <div class="mast-meta">Вторник · 14 апр <span class="live">LIVE</span> 11:42</div>
+  <div class="mast-h">Доброе утро,<br><em>Сауле Бегимовна</em></div>
+</header>
+
+<main class="content">
+  <section class="tm-view is-active" data-tm-view="today">
+
+  <section class="teacher-quick" aria-label="Быстрые действия">
+    <button class="teacher-action" data-teacher-go="journal"><b>Проверка</b><span>12 работ ждут оценки</span></button>
+    <button class="teacher-action" data-teacher-go="profile"><b>Сообщения</b><span>5 ответов родителям</span></button>
+    <button class="teacher-action" data-teacher-go="create"><b>Урок</b><span>следующий через 18 мин</span></button>
+  </section>
+
+  <section class="kpi-hero">
+    <span class="kpi-eyebrow"><i></i> СЕГОДНЯ · В РАБОТЕ</span>
+    <div class="kpi-num">4<small>/6</small></div>
+    <div class="kpi-lbl">уроков проведено · 2 впереди</div>
+    <div class="kpi-foot">
+      <span><span class="up">↑ 12 мин</span> · средняя длительность</span>
+      <span>132 присутствия · 96%</span>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="kpi-mini"><div class="kpi-mini-tag">УСПЕВАЕМОСТЬ · НЕД</div><div class="kpi-mini-num">4.6</div><div class="kpi-mini-lbl">средний балл</div><div class="kpi-mini-trend">↑ 0.3</div></div>
+    <div class="kpi-mini"><div class="kpi-mini-tag">В ЗОНЕ РИСКА</div><div class="kpi-mini-num">7</div><div class="kpi-mini-lbl">учеников</div><div class="kpi-mini-trend dn">↓ от прошл.</div></div>
+    <div class="kpi-mini"><div class="kpi-mini-tag">ОЦЕНОК ВЫСТАВЛ.</div><div class="kpi-mini-num">214</div><div class="kpi-mini-lbl">за неделю</div><div class="kpi-mini-trend">↑ 18%</div></div>
+    <div class="kpi-mini"><div class="kpi-mini-tag">СООБЩЕНИЙ</div><div class="kpi-mini-num">12</div><div class="kpi-mini-lbl">не прочитано</div><div class="kpi-mini-trend dn">+5</div></div>
+  </section>
+
+  <div class="section-h">
+    <h2>Классы в <em>фокусе</em></h2>
+    <span class="ed-tag">VOL · 18 · WK 18</span>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <div class="class-row"><div class="class-tag">11Б</div><div class="class-info-l"><div class="class-name">Алгебра · ЕНТ</div><div class="class-meta">28 учеников · 4.7 средний</div></div><div class="class-pct">92%<small>успев.</small></div></div>
+    <div class="class-row"><div class="class-tag">11А</div><div class="class-info-l"><div class="class-name">Геометрия</div><div class="class-meta">26 учеников · 4.4 средний</div></div><div class="class-pct">84%<small>успев.</small></div></div>
+    <div class="class-row"><div class="class-tag">10Б</div><div class="class-info-l"><div class="class-name">Начала анализа</div><div class="class-meta">30 учеников · 4.1 средний</div></div><div class="class-pct">78%<small>успев.</small></div></div>
+    <div class="class-row warn"><div class="class-tag">10А</div><div class="class-info-l"><div class="class-name">Алгебра</div><div class="class-meta">29 учеников · ⚠ 3 в риске</div></div><div class="class-pct">64%<small>успев.</small></div></div>
+    <div class="class-row"><div class="class-tag">9В</div><div class="class-info-l"><div class="class-name">Математика · база</div><div class="class-meta">31 ученик · 3.9 средний</div></div><div class="class-pct">71%<small>успев.</small></div></div>
+  </section>
+
+  <div class="section-h">
+    <h2>Editor's <em>Pick</em></h2>
+    <span class="ed-tag">НА ЭТОЙ НЕДЕЛЕ</span>
+  </div>
+  <section class="spotlight">
+    <div class="spot-eyebrow">3 ПРОРЫВА · 1 ПАДЕНИЕ</div>
+    <h3 class="spot-h">Алихан совершил <em>прорыв</em> в производных. Бекзат — наоборот.</h3>
+    <div class="spot-students">
+      <div class="spot-student"><div class="spot-av">А</div><div class="spot-info"><div class="spot-name">Алихан К. · 11Б</div><div class="spot-pct">+25% · производные</div></div></div>
+      <div class="spot-student"><div class="spot-av alt2">М</div><div class="spot-info"><div class="spot-name">Мадина Б. · 11Б</div><div class="spot-pct">+18% · стереометрия</div></div></div>
+      <div class="spot-student"><div class="spot-av">Е</div><div class="spot-info"><div class="spot-name">Ерасыл Т. · 11А</div><div class="spot-pct">+12% · логарифмы</div></div></div>
+      <div class="spot-student"><div class="spot-av alt">Б</div><div class="spot-info"><div class="spot-name">Бекзат С. · 10А</div><div class="spot-pct dn">−14% · алгебра</div></div></div>
+    </div>
+  </section>
+
+  <div class="section-h">
+    <h2>Co-Pilot</h2>
+    <span class="ed-tag">АНАЛИТ · АССИСТ</span>
+  </div>
+  <section class="ai-box">
+    <div class="ai-head">
+      <div class="ai-av">⌥</div>
+      <div>
+        <div class="ai-name">Co-Pilot</div>
+        <div class="ai-status">Активен · 4 класса</div>
+      </div>
+    </div>
+    <div class="ai-msg">Заметил <em>паттерн</em>: 7 учеников из 10А путают применение производной к экстремумам. Рекомендую <strong>перенести «графики и экстремумы»</strong> на следующее занятие.</div>
+    <div class="ai-actions">
+      <button class="ai-action">⌬ План</button>
+      <button class="ai-action">▤ Mock-тест</button>
+      <button class="ai-action">✉ Родителям</button>
+    </div>
+    <div class="ai-input">
+      <input type="text" placeholder="Спросить Co-Pilot о классе или уроке...">
+    </div>
+  </section>
+
+  <div class="section-h">
+    <h2>Расписание</h2>
+    <span class="ed-tag">СЕГ · 6 УРОКОВ</span>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <div class="sched-row">
+      <div class="sched-time"><span class="sched-num">09</span><span class="sched-day">:00</span></div>
+      <div class="sched-info"><div class="sched-cat">11Б · АЛГЕБРА</div><div class="sched-title">Производная и экстремумы</div><div class="sched-meta">кабинет 304</div></div>
+      <span class="sched-status done">DONE</span>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time"><span class="sched-num">11</span><span class="sched-day">:00</span></div>
+      <div class="sched-info"><div class="sched-cat">10А · АЛГЕБРА</div><div class="sched-title">Логарифмическая функция</div><div class="sched-meta">кабинет 304</div></div>
+      <span class="sched-status done">DONE</span>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time"><span class="sched-num">13</span><span class="sched-day">:00</span></div>
+      <div class="sched-info"><div class="sched-cat">11А · ГЕОМЕТРИЯ</div><div class="sched-title">Объёмы тел вращения</div><div class="sched-meta">через 18 мин</div></div>
+      <span class="sched-status now">NOW</span>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time"><span class="sched-num">14</span><span class="sched-day">:30</span></div>
+      <div class="sched-info"><div class="sched-cat">10Б · АНАЛИЗ</div><div class="sched-title">Mock-тест: ЕНТ блок 4</div><div class="sched-meta">45 мин</div></div>
+      <span class="sched-status next">NEXT</span>
+    </div>
+  </section>
+
+  <div class="section-h">
+    <h2>Уведомления</h2>
+    <span class="ed-tag">9 НОВЫХ</span>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <div class="notif-card"><span class="notif-dot ok"></span><div class="notif-info"><div class="notif-title">Жанар А. сдала эссе с опозданием</div><div class="notif-meta">12 мин назад</div></div></div>
+    <div class="notif-card"><span class="notif-dot warn"></span><div class="notif-info"><div class="notif-title">Бекзат С. пропустил 3 занятия подряд</div><div class="notif-meta">25 мин назад</div></div></div>
+    <div class="notif-card"><span class="notif-dot ok"></span><div class="notif-info"><div class="notif-title">11Б завершили mock на 89% — рекорд</div><div class="notif-meta">1 ч назад</div></div></div>
+    <div class="notif-card"><span class="notif-dot bad"></span><div class="notif-info"><div class="notif-title">Родитель Бекзата ждёт ответа</div><div class="notif-meta">2 ч назад</div></div></div>
+  </section>
+  </section>
+
+  <section class="tm-view" data-tm-view="journal">
+    <div class="tm-panel">
+      <div class="tm-panel-h">
+        <div class="tm-panel-title">Журнал оценок</div>
+        <span class="tm-panel-meta">11Б · алгебра</span>
+      </div>
+      <div class="tm-segment">
+        <button class="is-active">Сегодня</button>
+        <button>Неделя</button>
+        <button>Риск</button>
+        <button>ЕНТ</button>
+      </div>
+    </div>
+
+    <div class="tm-panel">
+      <div class="tm-panel-h">
+        <div class="tm-panel-title">Работы на проверку</div>
+        <span class="tm-panel-meta">12 новых</span>
+      </div>
+      <div class="tm-table">
+        <div class="tm-grade-row"><div class="tm-student"><strong>Алихан К.</strong><span>производная · шаг 3 требует комментария</span></div><span class="tm-grade-pill">4</span><button class="ai-action">Оценить</button></div>
+        <div class="tm-grade-row"><div class="tm-student"><strong>Мадина Б.</strong><span>стереометрия · сильное решение</span></div><span class="tm-grade-pill">5</span><button class="ai-action">Оценить</button></div>
+        <div class="tm-grade-row"><div class="tm-student"><strong>Бекзат С.</strong><span>алгебра · не сдано 2 задания</span></div><span class="tm-grade-pill warn">!</span><button class="ai-action">Связаться</button></div>
+        <div class="tm-grade-row"><div class="tm-student"><strong>Ерасыл Т.</strong><span>логарифмы · проверить оформление</span></div><span class="tm-grade-pill">4</span><button class="ai-action">Оценить</button></div>
+      </div>
+    </div>
+
+    <section class="ai-box">
+      <div class="ai-head"><div class="ai-av">⌬</div><div><div class="ai-name">Co-Pilot</div><div class="ai-status">Готовит комментарии</div></div></div>
+      <div class="ai-msg">Можно быстро выставить оценки и сгенерировать индивидуальные комментарии по ошибкам. Для Бекзата лучше отправить мягкое сообщение родителю и назначить короткий catch-up.</div>
+      <div class="ai-actions"><button class="ai-action">Сводка</button><button class="ai-action">Комментарии</button><button class="ai-action">Родителям</button></div>
+    </section>
+  </section>
+
+  <section class="tm-view" data-tm-view="create">
+    <div class="tm-panel">
+      <div class="tm-panel-h">
+        <div class="tm-panel-title">Создать задание</div>
+        <span class="tm-panel-meta">быстро</span>
+      </div>
+      <div class="tm-form">
+        <label class="tm-field"><span>Класс</span><select><option>11Б · Алгебра</option><option>11А · Геометрия</option><option>10А · Алгебра</option></select></label>
+        <label class="tm-field"><span>Тема</span><input value="Производная и экстремумы"></label>
+        <label class="tm-field"><span>Формат</span><select><option>Мини-тест · 5 вопросов</option><option>Домашняя работа</option><option>Разбор ошибок</option></select></label>
+        <label class="tm-field"><span>Комментарий</span><textarea>Сделать акцент на знаке второй производной и объяснении каждого шага.</textarea></label>
+        <button class="tm-primary" id="tmCreateTask">Создать черновик</button>
+      </div>
+    </div>
+
+    <div class="tm-panel">
+      <div class="tm-panel-h"><div class="tm-panel-title">Шаблоны</div><span class="tm-panel-meta">AI</span></div>
+      <div class="tm-table">
+        <button class="class-row"><div class="class-tag">T</div><div class="class-info-l"><div class="class-name">ЕНТ mock на 15 минут</div><div class="class-meta">авто-проверка · 5 заданий</div></div><div class="class-pct">AI</div></button>
+        <button class="class-row"><div class="class-tag">R</div><div class="class-info-l"><div class="class-name">Разбор слабой темы</div><div class="class-meta">объяснение + 3 задачи</div></div><div class="class-pct">AI</div></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-view" data-tm-view="classes">
+    <div class="tm-class-grid">
+      <div class="tm-class-card"><b>11Б</b><span>28 учеников · 92% успеваемость</span></div>
+      <div class="tm-class-card"><b>11А</b><span>26 учеников · 84% успеваемость</span></div>
+      <div class="tm-class-card"><b>10А</b><span>29 учеников · 3 в риске</span></div>
+      <div class="tm-class-card"><b>10Б</b><span>30 учеников · mock сегодня</span></div>
+    </div>
+
+    <div class="tm-panel">
+      <div class="tm-panel-h"><div class="tm-panel-title">Ученики в фокусе</div><span class="tm-panel-meta">5</span></div>
+      <div class="tm-table">
+        <div class="tm-grade-row"><div class="tm-student"><strong>Бекзат С.</strong><span>3 пропуска · алгебра −14%</span></div><span class="tm-grade-pill warn">risk</span><button class="ai-action">План</button></div>
+        <div class="tm-grade-row"><div class="tm-student"><strong>Алихан К.</strong><span>рост +25% · можно дать сложнее</span></div><span class="tm-grade-pill">up</span><button class="ai-action">Задание</button></div>
+        <div class="tm-grade-row"><div class="tm-student"><strong>Жанар А.</strong><span>эссе с опозданием · нужна обратная связь</span></div><span class="tm-grade-pill warn">msg</span><button class="ai-action">Текст</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-view" data-tm-view="profile">
+    <div class="tm-panel">
+      <div class="tm-panel-h"><div class="tm-panel-title">Профиль учителя</div><span class="tm-panel-meta">PRO</span></div>
+      <div class="tm-profile-row"><span>Имя</span><b>Сауле Бегимовна</b></div>
+      <div class="tm-profile-row"><span>Предметы</span><b>Алгебра · Геометрия</b></div>
+      <div class="tm-profile-row"><span>Классы</span><b>4 активных</b></div>
+      <div class="tm-profile-row"><span>Ответы родителям</span><b>5 ждут</b></div>
+      <div class="tm-profile-row"><span>AI-автоматизация</span><b>включена</b></div>
+    </div>
+
+    <div class="tm-panel">
+      <div class="tm-panel-h"><div class="tm-panel-title">Сообщения</div><span class="tm-panel-meta">inbox</span></div>
+      <div class="tm-table">
+        <div class="notif-card"><span class="notif-dot bad"></span><div class="notif-info"><div class="notif-title">Родитель Бекзата ждёт ответа</div><div class="notif-meta">2 ч назад</div></div></div>
+        <div class="notif-card"><span class="notif-dot warn"></span><div class="notif-info"><div class="notif-title">Администрация просит отчёт по 10А</div><div class="notif-meta">сегодня</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <a class="back-link" href="index.html" target="_top">← Teacher OS</a>
+</main>
+
+<nav class="tabbar">
+  <button class="tab is-active" data-tm-tab="today"><span class="ic">◐</span><span class="lbl">Сегодня</span></button>
+  <button class="tab" data-tm-tab="journal"><span class="ic">▦</span><span class="lbl">Журнал</span></button>
+  <button class="tab tab-fab" data-tm-tab="create"><span class="ic">+</span><span class="lbl">Создать</span></button>
+  <button class="tab" data-tm-tab="classes"><span class="ic">◊</span><span class="lbl">Классы</span></button>
+  <button class="tab" data-tm-tab="profile"><span class="ic">⚙</span><span class="lbl">Я</span></button>
+</nav>
+
+<script>
+function setTeacherView(view){
+  document.querySelectorAll('[data-tm-view]').forEach(v=>v.classList.toggle('is-active', v.dataset.tmView===view));
+  document.querySelectorAll('[data-tm-tab]').forEach(t=>t.classList.toggle('is-active', t.dataset.tmTab===view));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-tm-tab]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const view = b.dataset.tmTab;
+    setTeacherView(view);
+    toast(b.querySelector('.lbl').textContent);
+  });
+});
+document.querySelectorAll('[data-teacher-go]').forEach(b=>{
+  b.addEventListener('click', e=>{
+    e.stopPropagation();
+    setTeacherView(b.dataset.teacherGo);
+    toast(b.querySelector('b')?.textContent || 'Открыто');
+  });
+});
+document.querySelectorAll('.tm-segment button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    toast(b.textContent.trim());
+  });
+});
+document.getElementById('tmCreateTask')?.addEventListener('click',()=>toast('Черновик задания создан'));
+document.querySelectorAll('.teacher-action,.class-row,.spot-student,.sched-row,.notif-card,.ai-action,.head-btn').forEach(el=>{
+  el.addEventListener('click',()=>{
+    if(el.dataset.teacherGo) return;
+    const txt = el.querySelector('b,.class-name,.spot-name,.sched-title,.notif-title')?.textContent || el.textContent.trim();
+    toast(txt);
+  });
+});
+
+function toast(msg){
+  let t = document.getElementById('tm-toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'tm-toast';
+    t.style.cssText = 'position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);padding:9px 16px;border-radius:8px;background:rgba(8,9,10,.94);border:1px solid rgba(113,112,255,.28);color:#f7f8f8;font-family:JetBrains Mono,monospace;font-size:11px;font-weight:600;letter-spacing:.04em;z-index:9999;backdrop-filter:blur(20px);box-shadow:0 12px 40px rgba(0,0,0,.45);opacity:0;transition:all .3s cubic-bezier(.22,1,.36,1);pointer-events:none;max-width:80vw;text-align:center';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  requestAnimationFrame(()=>{ t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)'; });
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; }, 1800);
+}
+document.querySelectorAll('.teacher-action,.class-row,.notif-card,.sched-row,.ai-action,.head-btn').forEach(el=>{
+  el.addEventListener('touchstart',()=>el.style.transform='scale(.98)',{passive:true});
+  el.addEventListener('touchend',()=>el.style.transform='',{passive:true});
+});
+</script>
+
+<!-- ═══ SchoolMind AI · Teacher Mobile ═══ -->
+<script src="../assets/js/ai.js"></script>
+<script>
+(function(){
+  const history = [];
+  function input(){ return document.querySelector('.ai-input input, .ai-box input, input[placeholder*="Co-Pilot"], input[placeholder*="ИИ"]'); }
+  function box(){ return document.querySelector('.ai-box, .ai-panel'); }
+  function ensureLog(){
+    let log = document.querySelector('.ai-log');
+    if(log) return log;
+    const b = box(); if(!b) return null;
+    log = document.createElement('div');
+    log.className='ai-log';
+    log.style.cssText='display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;padding:10px 0;margin-top:10px;border-top:1px dashed rgba(255,255,255,.08)';
+    b.appendChild(log);
+    return log;
+  }
+  function append(role, text){
+    const l = ensureLog(); if(!l) return;
+    const d = document.createElement('div');
+    d.style.cssText='padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.5;'+
+      (role==='user'
+        ? 'background:rgba(113,112,255,.16);color:#f7f8f8;align-self:flex-end;max-width:85%;margin-left:auto;border:1px solid rgba(113,112,255,.22)'
+        : 'background:rgba(255,255,255,.035);color:#d0d2d8;border:1px solid rgba(255,255,255,.08);max-width:92%');
+    d.innerHTML = text.replace(/\*\*(.+?)\*\*/g,'<strong style="color:#8a93e6">$1</strong>').replace(/\n/g,'<br>');
+    l.appendChild(d); l.scrollTop = l.scrollHeight;
+  }
+  async function send(text){
+    if(!text || !text.trim()) return;
+    append('user', text);
+    history.push({ role:'user', content:text });
+    const t = document.createElement('div');
+    t.style.cssText='padding:7px 12px;color:rgba(247,248,248,.42);font-size:11px;font-style:italic';
+    t.textContent='⌬ Co-Pilot…';
+    ensureLog()?.appendChild(t);
+    const res = await window.SCHOOLMIND_AI.chat({
+      messages: history.slice(-10),
+      system: window.SCHOOLMIND_AI.teacherPrompt,
+      max_tokens: 700
+    });
+    t.remove();
+    const ans = window.SCHOOLMIND_AI.text(res);
+    append('ai', ans || '...');
+    if(ans) history.push({ role:'assistant', content:ans });
+  }
+
+  const quick = {
+    'план':'Составь план занятия по производной для 11А (45 мин). Кратко.',
+    'тест':'Создай 5 заданий формата ЕНТ по производной с ответами и решениями.',
+    'родител':'Напиши сообщение родителям ученика, пропустившего 3 занятия. Деликатно.',
+    'отчёт':'Краткий отчёт по 10А за неделю: пробелы и рекомендации.',
+    'отчет':'Краткий отчёт по 10А за неделю: пробелы и рекомендации.'
+  };
+
+  document.querySelectorAll('.ai-action').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const t = btn.textContent.toLowerCase();
+      const k = Object.keys(quick).find(key => t.includes(key));
+      if(k){ e.preventDefault(); e.stopPropagation(); send(quick[k]); }
+    }, true);
+  });
+
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Enter' && document.activeElement===input()){
+      const v = input().value; input().value=''; send(v);
+    }
+  });
+  window.TeacherCopilot = { send, history };
+})();
+</script>
+  <script src="../assets/js/sm-fx.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090a">
+<title>SchoolMind · Admin · Команда модерации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin-theme.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+
+:root{
+  --bg:#08090a;--bg-1:#0c0d10;--bg-2:#101116;--bg-3:#16181d;--bg-4:#1d1f25;
+  --line:rgba(255,255,255,.06);--line-2:rgba(255,255,255,.09);--line-3:rgba(255,255,255,.14);
+  --text:#f7f8f8;--text-2:#d0d2d8;--text-3:rgba(247,248,248,.62);--text-4:rgba(247,248,248,.42);--text-5:rgba(247,248,248,.22);
+  --accent:#5e6ad2;--accent-2:#8a93e6;--accent-3:#4753b8;--accent-bright:#7170ff;
+  --accent-soft:rgba(94,106,210,.10);--accent-soft-2:rgba(94,106,210,.18);--accent-glow:rgba(113,112,255,.32);
+  --blue:#4ea7fc;--blue-2:#7cc1ff;--pink:#fc7eb6;--pink-2:#ff9ec9;
+  --gold:#e9b341;--gold-2:#f5c976;--rose:#f76268;--rose-2:#ff8a8e;--plum:#9c88f5;
+  --mint:#56d4a8;--mint-2:#7dddbb;--orange:#fd7e3b;
+  --grad:linear-gradient(135deg,#7170ff 0%,#5e6ad2 32%,#a874ce 60%,#fc7eb6 100%);
+  --grad-button:linear-gradient(180deg,#7170ff 0%,#5762c9 100%);
+  --grad-button-hover:linear-gradient(180deg,#8689ff 0%,#6470d6 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+html,body{height:100%}
+body.admin-unified.team-app{color:var(--text);font-family:'Inter',-apple-system,sans-serif;font-feature-settings:'cv11','ss01','ss03','tnum' 1;-webkit-font-smoothing:antialiased;letter-spacing:-.011em;font-size:13.5px;line-height:1.5;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;outline:none;-webkit-appearance:none}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font:inherit;color:inherit;background:none;border:none;outline:none}
+::selection{background:var(--accent-glow);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.10);border-radius:50px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(138,147,230,.36);background-clip:padding-box;border:2px solid transparent}
+
+.bg-fx{display:none}
+.bg-noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.022;background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.5'/></svg>")}
+
+.app{display:grid;grid-template-columns:240px 1fr 380px;grid-template-rows:48px 1fr;height:calc(100vh - 56px);background:var(--bg-surface)}
+@media(max-width:1280px){.app{grid-template-columns:220px 1fr 340px}}
+@media(max-width:1080px){.app{grid-template-columns:220px 1fr}.detail{display:none}}
+@media(max-width:768px){.app{grid-template-columns:1fr}.aside{display:none}}
+
+.top{grid-column:1 / -1;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:5;gap:12px}
+.top-l{display:flex;align-items:center;gap:8px;width:228px;flex-shrink:0}
+@media(max-width:1280px){.top-l{width:208px}}
+.brand-mark{width:24px;height:24px;border-radius:6px;background:linear-gradient(180deg,#7170ff,#5e6ad2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;color:#fff;letter-spacing:-.4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.4),0 4px 14px -4px var(--accent-glow)}
+.brand-name{font-weight:600;font-size:13.5px;letter-spacing:-.012em}
+.brand-arrow{margin-left:4px;color:var(--text-4);font-size:11px}
+.top-c{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-3);font-weight:500}
+.crumb-sep{color:var(--text-5);font-size:11px}
+.crumb-here{color:var(--text)}
+.top-search{flex:1;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--text-4);transition:all .15s;cursor:text}
+.top-search:hover{background:rgba(255,255,255,.05);border-color:var(--line-2)}
+.top-search input{flex:1;background:none;border:none;outline:none;font-size:12.5px;color:var(--text)}
+.top-search input::placeholder{color:var(--text-4)}
+.top-search kbd{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-4);background:rgba(255,255,255,.05);padding:1px 5px;border-radius:3px;border:1px solid var(--line)}
+.top-r{display:flex;align-items:center;gap:6px}
+.icon-btn{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:13px;transition:all .15s;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--plum),var(--accent));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+
+.aside{border-right:1px solid var(--line);background:var(--bg);padding:6px 8px;display:flex;flex-direction:column;overflow-y:auto}
+.aside-section{padding:10px 4px 4px}
+.aside-section-h{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;font-size:11px;font-weight:600;color:var(--text-4)}
+.aside-section-h .add{width:18px;height:18px;border-radius:4px;display:none;align-items:center;justify-content:center;font-size:14px;color:var(--text-4);cursor:pointer}
+.aside-section-h:hover .add{display:flex}
+.nav-item{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:5px;font-size:13px;font-weight:500;color:var(--text-3);cursor:pointer;transition:all .12s;text-align:left;width:100%}
+.nav-item .ic{width:16px;flex-shrink:0;font-size:14px;color:var(--text-4);font-style:normal;text-align:center}
+.nav-item .lbl{flex:1;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item .badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:1px 6px;border-radius:50px;background:rgba(255,255,255,.06);color:var(--text-3)}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item:hover .ic{color:var(--text-3)}
+.nav-item.is-active{background:rgba(94,106,210,.16);color:var(--text)}
+.nav-item.is-active .ic{color:var(--accent-2)}
+.nav-item.is-active .badge{background:rgba(113,112,255,.18);color:var(--accent-2)}
+.workspace{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;margin-bottom:6px;cursor:pointer;transition:background .15s}
+.workspace:hover{background:rgba(255,255,255,.03)}
+.workspace-mark{width:22px;height:22px;border-radius:5px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.4)}
+.workspace-info{flex:1;min-width:0}
+.workspace-name{font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workspace-plan{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-4);letter-spacing:.04em;margin-top:1px}
+.workspace .arrow{color:var(--text-4);font-size:11px}
+
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--bg)}
+.main-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;min-height:42px}
+.main-bar-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.main-bar-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tab-bar{display:flex;gap:2px;background:rgba(255,255,255,.025);padding:2px;border-radius:6px;border:1px solid var(--line)}
+.tab-bar .tab{padding:4px 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--text-3);cursor:pointer;transition:all .15s}
+.tab-bar .tab:hover{color:var(--text)}
+.tab-bar .tab.is-active{background:rgba(255,255,255,.08);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.filter-btn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:6px;font-size:12px;font-weight:500;color:var(--text-3);border:1px solid var(--line);background:rgba(255,255,255,.02);transition:all .15s;cursor:pointer}
+.filter-btn:hover{color:var(--text);background:rgba(255,255,255,.04);border-color:var(--line-2)}
+.filter-btn .ic{font-size:11px;color:var(--text-4)}
+.filter-btn b{color:var(--text-2);font-weight:500;margin-left:2px}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:6px;background:var(--grad-button);color:#fff;font-weight:500;font-size:12px;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.4),0 4px 14px -4px var(--accent-glow);transition:all .15s;cursor:pointer}
+.btn-primary:hover{transform:translateY(-1px);background:var(--grad-button-hover);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 22px -6px var(--accent-glow)}
+.btn-danger{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:6px;background:linear-gradient(180deg,#f76268,#d34a50);color:#fff;font-weight:500;font-size:12px;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 4px 14px -4px rgba(247,98,104,.45);cursor:pointer;transition:all .15s}
+.btn-danger:hover{transform:translateY(-1px)}
+.main-scroll{flex:1;overflow-y:auto}
+
+[data-view]{display:none;height:100%;overflow:hidden}
+[data-view].is-active{display:flex;flex-direction:column;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* KPI strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:600px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+.kpi-cell{padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:background .15s}
+.kpi-cell:hover{background:rgba(255,255,255,.018)}
+.kpi-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-4)}
+.kpi-num{font-size:24px;font-weight:600;letter-spacing:-.022em;line-height:1;color:var(--text);font-feature-settings:'tnum' 1}
+.kpi-num small{font-size:.55em;color:var(--text-4);font-weight:500}
+.kpi-num em{font-style:normal;color:var(--accent-2)}
+.kpi-meta{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.kpi-meta .up{color:var(--mint-2)}
+.kpi-meta .dn{color:var(--rose)}
+
+/* PAGE WRAPPERS */
+.page{padding:24px 28px 40px;max-width:1080px;width:100%;margin:0 auto}
+.page-h2{font-size:20px;font-weight:600;letter-spacing:-.018em;line-height:1.1;margin-bottom:6px}
+.page-h2 em{font-style:normal;color:var(--accent-2)}
+.page-sub{font-size:13.5px;color:var(--text-3);margin-bottom:24px}
+.section-h{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-4);margin:24px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.section-h .meta{font-family:'JetBrains Mono',monospace;color:var(--text-4);font-weight:500;text-transform:none;letter-spacing:.04em}
+
+/* ROLE CARDS */
+.role-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.role-card{
+  border-radius:12px;
+  background:var(--bg-1);
+  border:1px solid var(--rc-bd);
+  overflow:hidden;
+  transition:all .2s;
+}
+.role-card:hover{border-color:var(--rc-bd-h,var(--rc-bd))}
+.role-card.full{--rc-bd:rgba(113,112,255,.32);--rc-bd-h:rgba(113,112,255,.5);--rc-c:#7170ff;--rc-c-2:#a5acf0;--rc-soft:rgba(113,112,255,.10);--rc-grad:linear-gradient(180deg,rgba(113,112,255,.10),transparent 70%)}
+.role-card.middle{--rc-bd:rgba(78,167,252,.32);--rc-bd-h:rgba(78,167,252,.5);--rc-c:#4ea7fc;--rc-c-2:#7cc1ff;--rc-soft:rgba(78,167,252,.10);--rc-grad:linear-gradient(180deg,rgba(78,167,252,.10),transparent 70%)}
+.role-card.helper{--rc-bd:rgba(86,212,168,.32);--rc-bd-h:rgba(86,212,168,.5);--rc-c:#56d4a8;--rc-c-2:#7dddbb;--rc-soft:rgba(86,212,168,.10);--rc-grad:linear-gradient(180deg,rgba(86,212,168,.10),transparent 70%)}
+.role-card.junior{--rc-bd:rgba(233,179,65,.32);--rc-bd-h:rgba(233,179,65,.5);--rc-c:#e9b341;--rc-c-2:#f5c976;--rc-soft:rgba(233,179,65,.10);--rc-grad:linear-gradient(180deg,rgba(233,179,65,.10),transparent 70%)}
+
+.role-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 20px;
+  background:var(--rc-grad);
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.role-head::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--rc-c),transparent);opacity:.4}
+.rh-l{display:flex;align-items:center;gap:14px}
+.rh-icon{
+  width:38px;height:38px;border-radius:9px;
+  background:linear-gradient(180deg,var(--rc-c),var(--rc-bd));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:#fff;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.4),0 4px 14px -4px var(--rc-soft);
+}
+.rh-info{display:flex;flex-direction:column;gap:2px}
+.rh-title{font-size:15px;font-weight:600;letter-spacing:-.012em;line-height:1.2}
+.rh-sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--rc-c-2);letter-spacing:.06em;font-weight:500}
+.rh-r{display:flex;align-items:center;gap:8px}
+.rh-badge{
+  padding:3px 10px;border-radius:50px;
+  background:var(--rc-soft);
+  border:1px solid var(--rc-bd);
+  color:var(--rc-c-2);
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+}
+.rh-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-4);letter-spacing:.04em;font-weight:500}
+.rh-count b{color:var(--text-2);font-weight:600}
+
+.role-body{padding:14px 20px 18px}
+
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--text-4);
+  margin:8px 0 10px;display:flex;align-items:center;gap:8px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.section-label:first-child{margin-top:0}
+
+.tasks-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+@media(max-width:680px){.tasks-grid{grid-template-columns:1fr}}
+.task{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:9px 11px;border-radius:7px;
+  background:rgba(255,255,255,.02);border:1px solid var(--line);
+  transition:all .15s;
+  cursor:default;
+}
+.task:hover{background:rgba(255,255,255,.04);border-color:var(--line-2)}
+.task-icon{
+  width:20px;height:20px;border-radius:5px;
+  background:var(--rc-soft);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+  color:var(--rc-c);
+}
+.task-icon::before{content:'✓';font-size:11px;font-weight:700}
+.task.restrict{opacity:.6}
+.task.restrict .task-icon{background:rgba(247,98,104,.12);color:var(--rose)}
+.task.restrict .task-icon::before{content:'✕';color:var(--rose)}
+.task-text{flex:1;min-width:0}
+.task-text strong{display:block;font-size:12.5px;font-weight:500;color:var(--text);letter-spacing:-.005em;margin-bottom:2px}
+.task-text span{display:block;font-size:11.5px;color:var(--text-3);line-height:1.45}
+
+/* Two-column for middle+helper */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:980px){.two-col{grid-template-columns:1fr}}
+
+.divider-row{display:flex;align-items:center;gap:10px;margin:14px 0}
+.div-line{flex:1;height:1px;background:var(--line)}
+.div-pill{
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-4);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  border-radius:50px;padding:3px 11px;white-space:nowrap;letter-spacing:.04em;
+}
+
+/* MEMBERS LIST */
+.members{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.member{
+  display:grid;grid-template-columns:auto 1fr auto auto auto;gap:12px;align-items:center;
+  padding:8px 12px;border-radius:7px;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);
+  cursor:pointer;
+  transition:all .15s;
+}
+.member:hover{background:rgba(255,255,255,.04);border-color:var(--line-2);transform:translateX(2px)}
+.member.is-selected{background:var(--rc-soft);border-color:var(--rc-bd-h)}
+.member-av{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--av1,var(--rc-c)),var(--av2,var(--rc-bd)));
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  position:relative;
+}
+.member-av::after{content:'';position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:var(--mint);border:2px solid var(--bg-1)}
+.member-av.offline::after{background:var(--text-5)}
+.member-av.away::after{background:var(--gold)}
+.member-info{min-width:0}
+.member-name{font-size:13px;font-weight:500;color:var(--text);letter-spacing:-.005em;display:flex;align-items:center;gap:6px}
+.member-handle{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-4);letter-spacing:.04em}
+.member-stat{display:flex;flex-direction:column;align-items:flex-end;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-3);letter-spacing:.04em}
+.member-stat b{color:var(--text-2);font-weight:500}
+.member-tags{display:flex;gap:4px}
+.member-tag{
+  padding:1.5px 7px;border-radius:50px;
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;
+  letter-spacing:.04em;
+  background:var(--rc-soft);color:var(--rc-c-2);
+  border:1px solid var(--rc-bd);
+}
+.member-act{display:flex;gap:4px}
+.member-act .icon-btn{width:24px;height:24px}
+
+/* DETAIL PANEL */
+.detail{border-left:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.detail-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);letter-spacing:.04em;min-height:42px}
+.detail-bar-l{display:flex;align-items:center;gap:6px}
+.detail-bar-l .ic{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:var(--text-4);transition:all .15s;cursor:pointer}
+.detail-bar-l .ic:hover{background:rgba(255,255,255,.05);color:var(--text-2)}
+.detail-bar-r{display:flex;align-items:center;gap:4px}
+.detail-body{flex:1;overflow-y:auto;padding:18px 22px 24px}
+
+.det-h{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.det-av{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent-bright),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.det-h-info{flex:1;min-width:0}
+.det-h-info h2{font-size:17px;font-weight:600;letter-spacing:-.012em;line-height:1.2;margin-bottom:3px}
+.det-h-info .h{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-4);letter-spacing:.04em}
+.det-h-info .pill{margin-top:6px;display:inline-block}
+
+.detail-meta{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:12.5px}
+.detail-meta dt{color:var(--text-4);font-weight:500}
+.detail-meta dd{color:var(--text-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pill.full{background:rgba(113,112,255,.16);color:#a5acf0;border:1px solid rgba(113,112,255,.32)}
+.pill.middle{background:rgba(78,167,252,.16);color:#7cc1ff;border:1px solid rgba(78,167,252,.32)}
+.pill.helper{background:rgba(86,212,168,.16);color:#7dddbb;border:1px solid rgba(86,212,168,.32)}
+.pill.junior{background:rgba(233,179,65,.16);color:#f5c976;border:1px solid rgba(233,179,65,.32)}
+.pill.online{background:rgba(86,212,168,.12);color:#7dddbb;border:1px solid rgba(86,212,168,.22)}
+.pill.online::before{content:'';width:5px;height:5px;border-radius:50%;background:#56d4a8}
+.pill.offline{background:rgba(247,248,248,.04);color:var(--text-4);border:1px solid var(--line)}
+.pill.offline::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--text-5)}
+.pill.away{background:rgba(233,179,65,.12);color:#f5c976;border:1px solid rgba(233,179,65,.22)}
+.pill.away::before{content:'';width:5px;height:5px;border-radius:50%;background:#e9b341}
+
+.detail-section-h{font-size:11px;font-weight:600;color:var(--text-4);margin-bottom:8px;letter-spacing:.04em}
+
+.perm-list{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.perm{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;font-size:12.5px;color:var(--text-2);background:rgba(255,255,255,.02);border:1px solid var(--line)}
+.perm.dis{opacity:.5}
+.perm-ic{width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;background:rgba(86,212,168,.16);color:var(--mint-2)}
+.perm.dis .perm-ic{background:rgba(247,98,104,.16);color:var(--rose-2)}
+.perm-ic::before{content:'✓'}
+.perm.dis .perm-ic::before{content:'✕'}
+
+.det-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px}
+.det-stat{padding:11px 12px;border-radius:8px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.det-stat-tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-4);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.det-stat-num{font-size:18px;font-weight:600;letter-spacing:-.012em;color:var(--text);font-feature-settings:'tnum' 1}
+.det-stat-num em{font-style:normal;color:var(--accent-2)}
+
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}
+@media(max-width:480px){.action-row{grid-template-columns:1fr}}
+.action-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:500;color:var(--text-2);background:rgba(255,255,255,.03);border:1px solid var(--line-2);transition:all .15s;cursor:pointer}
+.action-btn:hover{color:var(--text);background:rgba(255,255,255,.05);border-color:var(--line-3)}
+.action-btn.up{color:var(--mint-2);border-color:rgba(86,212,168,.32);background:rgba(86,212,168,.06)}
+.action-btn.up:hover{background:rgba(86,212,168,.12)}
+.action-btn.down{color:var(--gold-2);border-color:rgba(233,179,65,.32);background:rgba(233,179,65,.06)}
+.action-btn.down:hover{background:rgba(233,179,65,.12)}
+.action-btn.fire{color:var(--rose-2);border-color:rgba(247,98,104,.32);background:rgba(247,98,104,.06)}
+.action-btn.fire:hover{background:rgba(247,98,104,.12)}
+
+/* AUDIT log */
+.audit{display:flex;flex-direction:column}
+.audit-row{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-3)}
+.audit-row .ts{color:var(--text-4);letter-spacing:.04em;width:64px}
+.audit-row .lvl{display:inline-flex;align-items:center;justify-content:center;padding:0 6px;height:16px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.audit-row .lvl.info{background:rgba(78,167,252,.12);color:var(--blue-2)}
+.audit-row .lvl.warn{background:rgba(233,179,65,.12);color:var(--gold-2)}
+.audit-row .lvl.err{background:rgba(247,98,104,.12);color:var(--rose-2)}
+.audit-row .lvl.ok{background:rgba(86,212,168,.12);color:var(--mint-2)}
+.audit-row .msg{color:var(--text-2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Inter',sans-serif}
+.audit-row .msg b{color:var(--text);font-weight:600}
+.audit-row .msg .acc{color:var(--accent-2)}
+.audit-row .actor{color:var(--text-4);font-size:11px}
+
+/* HIRING queue */
+.hire-row{
+  display:grid;grid-template-columns:auto 1fr auto auto auto;gap:14px;align-items:center;
+  padding:11px 14px;border-radius:8px;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);
+  margin-bottom:8px;cursor:pointer;transition:all .15s;
+}
+.hire-row:hover{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.hire-info{min-width:0}
+.hire-name{font-size:13px;font-weight:500;color:var(--text);letter-spacing:-.005em}
+.hire-meta{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-4);letter-spacing:.04em;margin-top:2px}
+.hire-applied{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-3);letter-spacing:.04em;text-align:right}
+.hire-act{display:flex;gap:4px}
+
+/* BANWORDS */
+.tag-input{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:8px;background:rgba(255,255,255,.025);border:1px solid var(--line-2);min-height:48px;transition:border-color .15s;cursor:text}
+.tag-input:focus-within{border-color:var(--accent)}
+.tag-input input{flex:1;min-width:120px;background:none;border:none;outline:none;color:var(--text);font-size:12.5px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:50px;background:rgba(247,98,104,.12);border:1px solid rgba(247,98,104,.32);color:var(--rose-2);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.04em}
+.tag .x{color:var(--text-4);cursor:pointer;font-size:11px;line-height:1}
+.tag .x:hover{color:var(--text)}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;padding:11px 18px;border-radius:8px;background:var(--bg-3);border:1px solid var(--line-2);color:var(--text);font-size:12.5px;font-weight:500;z-index:9999;box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;transform:translateY(8px);transition:all .25s var(--ease);pointer-events:none;max-width:380px;display:flex;align-items:center;gap:8px}
+#toast.show{opacity:1;transform:translateY(0)}
+#toast .ic{width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+#toast.ok .ic{background:rgba(86,212,168,.16);color:var(--mint-2)}
+#toast.warn .ic{background:rgba(233,179,65,.16);color:var(--gold-2)}
+#toast.err .ic{background:rgba(247,98,104,.16);color:var(--rose-2)}
+
+@media(max-width:768px){.top-search{display:none}.crumb{font-size:12px}}
+</style>
+</head>
+<body class="admin-unified team-app">
+
+<nav class="admin-nav">
+  <div class="admin-nav-inner">
+    <a href="roles.html" class="admin-nav-brand">
+      <div class="admin-nav-mark">SM</div>
+      <div class="admin-nav-title">Control <span>· Команда</span></div>
+    </a>
+    <div class="admin-nav-links">
+      <a href="roles.html" class="admin-nav-link">Роли</a>
+      <a href="team.html" class="admin-nav-link is-active">Команда</a>
+      <a href="cybershield.html" class="admin-nav-link">CyberShield</a>
+      <a href="strategy.html" class="admin-nav-link">Стратегия</a>
+    </div>
+    <a href="../index.html" class="admin-nav-home">⌂ Главная</a>
+  </div>
+</nav>
+
+<div class="bg-noise"></div>
+
+<div class="app">
+
+  <!-- TOPBAR -->
+  <div class="top">
+    <div class="top-l">
+      <a href="roles.html" style="display:flex;align-items:center;gap:8px;color:inherit">
+        <div class="brand-mark">SM</div>
+        <span class="brand-name">Команда</span>
+        <span class="brand-arrow">▾</span>
+      </a>
+    </div>
+    <div class="top-c">
+      <div class="crumb">
+        <span>Admin</span>
+        <span class="crumb-sep">›</span>
+        <span>Команда</span>
+        <span class="crumb-sep">›</span>
+        <span class="crumb-here" id="crumbHere">Обзор</span>
+      </div>
+    </div>
+    <div class="top-search">
+      <span style="font-size:12px;color:var(--text-4)">⌕</span>
+      <input type="text" placeholder="Найти участника, роль или действие…" id="topSearch">
+      <kbd>⌘K</kbd>
+    </div>
+    <div class="top-r">
+      <button class="icon-btn">⊙</button>
+      <button class="icon-btn">?</button>
+      <div class="av">М</div>
+    </div>
+  </div>
+
+  <!-- ASIDE -->
+  <aside class="aside">
+    <div class="workspace">
+      <div class="workspace-mark">М</div>
+      <div class="workspace-info">
+        <div class="workspace-name">Команда модерации</div>
+        <div class="workspace-plan">FULL MOD · ROOT ACCESS</div>
+      </div>
+      <span class="arrow">▾</span>
+    </div>
+
+    <div class="aside-section" style="padding-top:0">
+      <button class="nav-item is-active" data-tab="overview"><span class="ic">▤</span><span class="lbl">Обзор</span></button>
+      <button class="nav-item" data-tab="members"><span class="ic">◊</span><span class="lbl">Все участники</span><span class="badge">21</span></button>
+      <button class="nav-item" data-tab="permissions"><span class="ic">⛁</span><span class="lbl">Матрица прав</span></button>
+      <button class="nav-item" data-tab="incidents"><span class="ic">⚠</span><span class="lbl">Инциденты</span><span class="badge" style="background:rgba(247,98,104,.16);color:#ff8a8e">5</span></button>
+    </div>
+
+    <div class="aside-section">
+      <div class="aside-section-h"><span>Уровни</span></div>
+      <button class="nav-item" data-tab="lvl-full"><span class="ic" style="color:#a5acf0">●</span><span class="lbl">Full Moderator</span><span class="badge">1</span></button>
+      <button class="nav-item" data-tab="lvl-middle"><span class="ic" style="color:#7cc1ff">●</span><span class="lbl">Middle Support</span><span class="badge">3</span></button>
+      <button class="nav-item" data-tab="lvl-helper"><span class="ic" style="color:#7dddbb">●</span><span class="lbl">Helper</span><span class="badge">5</span></button>
+      <button class="nav-item" data-tab="lvl-junior"><span class="ic" style="color:#f5c976">●</span><span class="lbl">Junior Support</span><span class="badge">12</span></button>
+    </div>
+
+    <div class="aside-section">
+      <div class="aside-section-h"><span>Управление</span></div>
+      <button class="nav-item" data-tab="hiring"><span class="ic">⊕</span><span class="lbl">Очередь найма</span><span class="badge">7</span></button>
+      <button class="nav-item" data-tab="audit"><span class="ic">▦</span><span class="lbl">Audit log</span></button>
+      <button class="nav-item" data-tab="banwords"><span class="ic">∅</span><span class="lbl">Банворд-лист</span><span class="badge">142</span></button>
+      <button class="nav-item" data-tab="ai-guard"><span class="ic">⌬</span><span class="lbl">AI Guard</span></button>
+    </div>
+
+    <div class="aside-section" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">
+      <a class="nav-item" href="roles.html"><span class="ic">⛁</span><span class="lbl">Роли и права</span></a>
+      <a class="nav-item" href="strategy.html"><span class="ic">$</span><span class="lbl">Финансы</span></a>
+      <a class="nav-item" href="cybershield.html"><span class="ic">⛨</span><span class="lbl">Cyber Shield</span></a>
+      <a class="nav-item" href="../index.html"><span class="ic">←</span><span class="lbl">На главную</span></a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ═══ OVERVIEW ═══ -->
+    <div data-view="overview" class="is-active">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active">Все роли</button>
+            <button class="tab">Online · 14</button>
+            <button class="tab">Offline · 7</button>
+          </div>
+          <button class="filter-btn"><span class="ic">▽</span>Фильтр</button>
+        </div>
+        <div class="main-bar-r">
+          <button class="filter-btn">Команда: <b>21</b></button>
+          <button class="btn-primary"><span style="font-weight:600">+</span>Нанять</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell"><div class="kpi-tag">всего в команде</div><div class="kpi-num">21</div><div class="kpi-meta"><span class="up">↑ +3</span> за месяц</div></div>
+        <div class="kpi-cell"><div class="kpi-tag">online сейчас</div><div class="kpi-num"><em>14</em></div><div class="kpi-meta">из 21 · 67%</div></div>
+        <div class="kpi-cell"><div class="kpi-tag">инцидентов сегодня</div><div class="kpi-num">38</div><div class="kpi-meta">обработано · <span class="up">↓ −12%</span></div></div>
+        <div class="kpi-cell"><div class="kpi-tag">апелляций</div><div class="kpi-num">5</div><div class="kpi-meta">ждут разбора</div></div>
+      </div>
+
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Команда <em>модерации</em></h2>
+          <p class="page-sub">4 роли · 3 уровня · круглосуточное покрытие. Каждый уровень имеет чёткие полномочия и зону ответственности.</p>
+
+          <div class="role-grid">
+
+            <!-- FULL MODERATOR -->
+            <div class="role-card full" data-role="full">
+              <div class="role-head">
+                <div class="rh-l">
+                  <div class="rh-icon">⛨</div>
+                  <div class="rh-info">
+                    <div class="rh-title">Полноценный модератор</div>
+                    <div class="rh-sub">FULL MODERATOR · УРОВЕНЬ 3</div>
+                  </div>
+                </div>
+                <div class="rh-r">
+                  <span class="rh-count"><b>1</b> человек</span>
+                  <span class="rh-badge">Высший</span>
+                </div>
+              </div>
+              <div class="role-body">
+
+                <div class="section-label">Управление командой</div>
+                <div class="tasks-grid">
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Найм саппортов</strong><span>Принимает в команду новых участников</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Повышение и понижение</strong><span>Изменяет уровень любого члена команды</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Выдача прав доступа</strong><span>Настраивает разрешения для каждой роли</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Увольнение из команды</strong><span>Полное отзывание прав и выход саппорта</span></div></div>
+                </div>
+
+                <div class="section-label">Безопасность и аудит</div>
+                <div class="tasks-grid">
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Просмотр аудит-логов</strong><span>Полная история всех действий на платформе</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Настройка AI Guard</strong><span>Правила автофильтрации нежелательного контента</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Мониторинг инцидентов</strong><span>Дашборд угроз и нарушений в реальном времени</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Редактирование банворд-листа</strong><span>Добавляет и удаляет запрещённые слова/фразы</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Экстренная блокировка</strong><span>Мгновенное отключение любого аккаунта</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Финальное решение апелляций</strong><span>Последняя инстанция по спорным блокировкам</span></div></div>
+                </div>
+
+                <div class="section-label">Чаты и платформа</div>
+                <div class="tasks-grid">
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Доступ ко всем чатам</strong><span>Глобальный, региональные, личные переписки</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Создание новых чатов</strong><span>Открывает региональные и тематические каналы</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Управление объявлениями</strong><span>Публикует системные уведомления всей платформе</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Статистика и отчёты</strong><span>Полная аналитика активности по всем каналам</span></div></div>
+                </div>
+
+                <div class="section-label">Команда уровня</div>
+                <div class="members">
+                  <button class="member" data-member="m1" data-role="full">
+                    <span class="member-av">М</span>
+                    <div class="member-info">
+                      <div class="member-name">Мадина Кенжебаева <span class="pill online">online</span></div>
+                      <div class="member-handle">@madina_k · root@schoolmind.kz</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">root</span></div>
+                    <div class="member-stat"><b>3 года</b><span>в команде с 2023</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider-row">
+              <div class="div-line"></div>
+              <div class="div-pill">одинаковый уровень · разный фокус</div>
+              <div class="div-line"></div>
+            </div>
+
+            <!-- MIDDLE + HELPER -->
+            <div class="two-col">
+
+              <!-- MIDDLE -->
+              <div class="role-card middle" data-role="middle">
+                <div class="role-head">
+                  <div class="rh-l">
+                    <div class="rh-icon">▦</div>
+                    <div class="rh-info">
+                      <div class="rh-title">Средний саппорт</div>
+                      <div class="rh-sub">УРОВЕНЬ 2A</div>
+                    </div>
+                  </div>
+                  <div class="rh-r">
+                    <span class="rh-count"><b>3</b> человека</span>
+                  </div>
+                </div>
+                <div class="role-body">
+                  <div class="section-label">Управление</div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Назначение чатов</strong><span>Раздаёт задачи младшим саппортам</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Региональные чаты</strong><span>Ведёт каналы по городам и школам</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Временные баны и муты</strong><span>Санкции до решения модератора</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Разбор жалоб</strong><span>Эскалация от младших саппортов</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Медленный режим</strong><span>Ограничение частоты сообщений</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Закрепление сообщений</strong><span>Пины важных объявлений</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Просмотр удалённых</strong><span>История удалений в своих чатах</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Создание опросов</strong><span>Голосования для учеников</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Теги и метки</strong><span>Категоризация инцидентов</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Отчёт о работе</strong><span>Еженедельный отчёт модератору</span></div></div>
+                  </div>
+
+                  <div class="section-label" style="margin-top:14px">Команда уровня</div>
+                  <div class="members">
+                    <button class="member" data-member="m2" data-role="middle">
+                      <span class="member-av">Д</span>
+                      <div class="member-info">
+                        <div class="member-name">Дамир Касенов <span class="pill online">online</span></div>
+                        <div class="member-handle">@damir_k · Алматы</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">smm</span></div>
+                      <div class="member-stat"><b>1.2 года</b><span>с янв 2025</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                    <button class="member" data-member="m3" data-role="middle">
+                      <span class="member-av away" style="--av1:#fc7eb6;--av2:#f76268">А</span>
+                      <div class="member-info">
+                        <div class="member-name">Айгерим Назарбаева <span class="pill away">away</span></div>
+                        <div class="member-handle">@aigerim_n · Астана</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">smm</span></div>
+                      <div class="member-stat"><b>11 мес</b><span>с мая 2025</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                    <button class="member" data-member="m4" data-role="middle">
+                      <span class="member-av offline" style="--av1:#9c88f5;--av2:#7170ff">Е</span>
+                      <div class="member-info">
+                        <div class="member-name">Ермек Сулейменов <span class="pill offline">offline</span></div>
+                        <div class="member-handle">@ermek_s · Шымкент</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">smm</span></div>
+                      <div class="member-stat"><b>8 мес</b><span>с авг 2025</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HELPER -->
+              <div class="role-card helper" data-role="helper">
+                <div class="role-head">
+                  <div class="rh-l">
+                    <div class="rh-icon">⊕</div>
+                    <div class="rh-info">
+                      <div class="rh-title">Хелпер</div>
+                      <div class="rh-sub">УРОВЕНЬ 2Б</div>
+                    </div>
+                  </div>
+                  <div class="rh-r">
+                    <span class="rh-count"><b>5</b> человек</span>
+                  </div>
+                </div>
+                <div class="role-body">
+                  <div class="section-label">Поддержка</div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Прямое общение</strong><span>Чат с учениками и учителями 24/7</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Ответы на вопросы</strong><span>По функциям платформы и учёбе</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Приём багов</strong><span>Фиксирует ошибки от пользователей</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Создание тикетов</strong><span>Передаёт проблемы тех. команде</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Помощь с доступом</strong><span>Восстановление аккаунта, сброс пароля</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Ведение FAQ</strong><span>Пополняет базу знаний новыми ответами</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Онбординг новых</strong><span>Вводит учеников в работу с платформой</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Мониторинг тех. сбоев</strong><span>Следит за стабильностью платформы</span></div></div>
+                    <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Сбор обратной связи</strong><span>Передаёт пожелания пользователей команде</span></div></div>
+                    <div class="task restrict"><div class="task-icon"></div><div class="task-text"><strong>Без права банов</strong><span>Только тех. помощь, не модерация</span></div></div>
+                  </div>
+
+                  <div class="section-label" style="margin-top:14px">Команда уровня</div>
+                  <div class="members">
+                    <button class="member" data-member="h1" data-role="helper">
+                      <span class="member-av" style="--av1:#56d4a8;--av2:#4ea7fc">Ж</span>
+                      <div class="member-info">
+                        <div class="member-name">Жанар Ахметова <span class="pill online">online</span></div>
+                        <div class="member-handle">@zhanar_a · 24/7</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">FAQ</span></div>
+                      <div class="member-stat"><b>2 года</b><span>с фев 2024</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                    <button class="member" data-member="h2" data-role="helper">
+                      <span class="member-av" style="--av1:#56d4a8;--av2:#7170ff">М</span>
+                      <div class="member-info">
+                        <div class="member-name">Мадина Турсынова <span class="pill online">online</span></div>
+                        <div class="member-handle">@madina_t · ноч.смена</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">tech</span></div>
+                      <div class="member-stat"><b>1 год</b><span>с апр 2025</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                    <button class="member" data-member="h3" data-role="helper">
+                      <span class="member-av away" style="--av1:#56d4a8;--av2:#fc7eb6">А</span>
+                      <div class="member-info">
+                        <div class="member-name">Айдана Бекенова <span class="pill away">away</span></div>
+                        <div class="member-handle">@aidana_b · вечер</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">FAQ</span></div>
+                      <div class="member-stat"><b>7 мес</b><span>с сен 2025</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                    <button class="member" data-member="h4" data-role="helper">
+                      <span class="member-av" style="--av1:#56d4a8;--av2:#e9b341">Н</span>
+                      <div class="member-info">
+                        <div class="member-name">Нурлан Жакупов <span class="pill online">online</span></div>
+                        <div class="member-handle">@nurlan_zh · день</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">tech</span></div>
+                      <div class="member-stat"><b>5 мес</b><span>с ноя 2025</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                    <button class="member" data-member="h5" data-role="helper">
+                      <span class="member-av offline" style="--av1:#56d4a8;--av2:#9c88f5">Д</span>
+                      <div class="member-info">
+                        <div class="member-name">Динара Сулейменова <span class="pill offline">offline</span></div>
+                        <div class="member-handle">@dinara_s · утро</div>
+                      </div>
+                      <div class="member-tags"><span class="member-tag">FAQ</span></div>
+                      <div class="member-stat"><b>3 мес</b><span>с янв 2026</span></div>
+                      <div class="member-act"><span class="icon-btn">⋯</span></div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- JUNIOR -->
+            <div class="role-card junior" data-role="junior">
+              <div class="role-head">
+                <div class="rh-l">
+                  <div class="rh-icon">▲</div>
+                  <div class="rh-info">
+                    <div class="rh-title">Младший саппорт</div>
+                    <div class="rh-sub">JUNIOR SUPPORT · УРОВЕНЬ 1</div>
+                  </div>
+                </div>
+                <div class="rh-r">
+                  <span class="rh-count"><b>12</b> человек</span>
+                  <span class="rh-badge">Начальный</span>
+                </div>
+              </div>
+              <div class="role-body">
+
+                <div class="section-label">Что может</div>
+                <div class="tasks-grid">
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Мониторинг назначенных чатов</strong><span>Только те, что выдал средний саппорт</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Выдача предупреждений</strong><span>Официальный варн с фиксацией в системе</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Удаление сообщений</strong><span>Нарушающих правила платформы</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Журнал инцидентов</strong><span>Ведёт записи о каждом нарушении</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Эскалация к среднему</strong><span>Передаёт сложные случаи наверх</span></div></div>
+                  <div class="task"><div class="task-icon"></div><div class="task-text"><strong>Проверка новых участников</strong><span>Приветствие и первичный контроль</span></div></div>
+                </div>
+
+                <div class="section-label">Ограничения</div>
+                <div class="tasks-grid">
+                  <div class="task restrict"><div class="task-icon"></div><div class="task-text"><strong>Без права на баны</strong><span>Только эскалация к среднему</span></div></div>
+                  <div class="task restrict"><div class="task-icon"></div><div class="task-text"><strong>Без региональных чатов</strong><span>Только назначенные малые каналы</span></div></div>
+                  <div class="task restrict"><div class="task-icon"></div><div class="task-text"><strong>Без аудит-логов</strong><span>История действий недоступна</span></div></div>
+                  <div class="task restrict"><div class="task-icon"></div><div class="task-text"><strong>Без самодеятельности</strong><span>Строго по регламенту среднего</span></div></div>
+                </div>
+
+                <div class="section-label">Команда уровня · показано 6 из 12</div>
+                <div class="members" id="juniorList">
+                  <button class="member" data-member="j1" data-role="junior">
+                    <span class="member-av" style="--av1:#e9b341;--av2:#fd7e3b">Б</span>
+                    <div class="member-info">
+                      <div class="member-name">Бекзат Сейтенов <span class="pill online">online</span></div>
+                      <div class="member-handle">@bekzat_s · 1 чат</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">trainee</span></div>
+                    <div class="member-stat"><b>2 нед</b><span>с 14 апр</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                  <button class="member" data-member="j2" data-role="junior">
+                    <span class="member-av" style="--av1:#e9b341;--av2:#56d4a8">А</span>
+                    <div class="member-info">
+                      <div class="member-name">Ансар Молдабеков <span class="pill online">online</span></div>
+                      <div class="member-handle">@ansar_m · 2 чата</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">active</span></div>
+                    <div class="member-stat"><b>3 мес</b><span>с янв 2026</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                  <button class="member" data-member="j3" data-role="junior">
+                    <span class="member-av away" style="--av1:#e9b341;--av2:#7170ff">Е</span>
+                    <div class="member-info">
+                      <div class="member-name">Ерлан Касенов <span class="pill away">away</span></div>
+                      <div class="member-handle">@erlan_k · 1 чат</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">trainee</span></div>
+                    <div class="member-stat"><b>1 мес</b><span>с мар 2026</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                  <button class="member" data-member="j4" data-role="junior">
+                    <span class="member-av" style="--av1:#e9b341;--av2:#fc7eb6">А</span>
+                    <div class="member-info">
+                      <div class="member-name">Алихан Серикулы <span class="pill online">online</span></div>
+                      <div class="member-handle">@alihan_s · 3 чата</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">active</span></div>
+                    <div class="member-stat"><b>5 мес</b><span>с ноя 2025</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                  <button class="member" data-member="j5" data-role="junior">
+                    <span class="member-av offline" style="--av1:#e9b341;--av2:#9c88f5">М</span>
+                    <div class="member-info">
+                      <div class="member-name">Мадияр Турганов <span class="pill offline">offline</span></div>
+                      <div class="member-handle">@madiyar_t · 1 чат</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">trainee</span></div>
+                    <div class="member-stat"><b>3 нед</b><span>с 7 апр</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                  <button class="member" data-member="j6" data-role="junior">
+                    <span class="member-av" style="--av1:#e9b341;--av2:#4ea7fc">К</span>
+                    <div class="member-info">
+                      <div class="member-name">Камила Жангирова <span class="pill online">online</span></div>
+                      <div class="member-handle">@kamila_zh · 2 чата</div>
+                    </div>
+                    <div class="member-tags"><span class="member-tag">active</span></div>
+                    <div class="member-stat"><b>2 мес</b><span>с фев 2026</span></div>
+                    <div class="member-act"><span class="icon-btn">⋯</span></div>
+                  </button>
+                </div>
+                <button class="filter-btn" style="margin-top:10px;width:100%" onclick="alert('Показать ещё 6 джунов · в production будет реальная подгрузка')">Показать ещё 6 →</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Stats row at bottom -->
+          <div class="kpi-strip" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:24px">
+            <div class="kpi-cell"><div class="kpi-tag">ролей в команде</div><div class="kpi-num">4</div><div class="kpi-meta">3 уровня иерархии</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">задач по ролям</div><div class="kpi-num">30+</div><div class="kpi-meta">чёткие границы</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">покрытие</div><div class="kpi-num">24<small>/7</small></div><div class="kpi-meta">все часовые пояса</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">самодеятельности</div><div class="kpi-num">0<small>%</small></div><div class="kpi-meta">у джунов · регламент</div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MEMBERS LIST ═══ -->
+    <div data-view="members">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active" data-flt="all">Все · 21</button>
+            <button class="tab" data-flt="online">Online · 14</button>
+            <button class="tab" data-flt="away">Away · 3</button>
+            <button class="tab" data-flt="offline">Offline · 4</button>
+          </div>
+          <button class="filter-btn"><span class="ic">▽</span>Роль: <b>все</b></button>
+        </div>
+        <div class="main-bar-r">
+          <button class="filter-btn"><span class="ic">⇅</span>Сортировать</button>
+          <button class="btn-primary"><span style="font-weight:600">+</span>Нанять</button>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Все <em>участники</em></h2>
+          <p class="page-sub">Полный список команды модерации · 21 человек · 14 online сейчас.</p>
+          <div class="members" id="allMembers">
+            <!-- Будет заполнено JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PERMISSIONS MATRIX ═══ -->
+    <div data-view="permissions">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <button class="filter-btn"><span class="ic">▽</span>Категория: <b>все</b></button>
+        </div>
+        <div class="main-bar-r">
+          <button class="btn-primary">Сохранить изменения</button>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Матрица <em>прав</em></h2>
+          <p class="page-sub">Кто что может на платформе. Изменения применяются после нажатия «Сохранить».</p>
+
+          <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;background:var(--bg-1);border:1px solid var(--line);border-radius:10px;overflow:hidden">
+            <thead>
+              <tr style="background:rgba(255,255,255,.012)">
+                <th style="text-align:left;padding:11px 14px;font-family:JetBrains Mono;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-4);border-bottom:1px solid var(--line)">Действие</th>
+                <th style="text-align:center;padding:11px 14px;font-family:JetBrains Mono;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#a5acf0;border-bottom:1px solid var(--line);width:90px">Full</th>
+                <th style="text-align:center;padding:11px 14px;font-family:JetBrains Mono;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#7cc1ff;border-bottom:1px solid var(--line);width:90px">Middle</th>
+                <th style="text-align:center;padding:11px 14px;font-family:JetBrains Mono;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#7dddbb;border-bottom:1px solid var(--line);width:90px">Helper</th>
+                <th style="text-align:center;padding:11px 14px;font-family:JetBrains Mono;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#f5c976;border-bottom:1px solid var(--line);width:90px">Junior</th>
+              </tr>
+            </thead>
+            <tbody id="permTable">
+              <!-- Заполняется JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ INCIDENTS ═══ -->
+    <div data-view="incidents">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active">Активные · 5</button>
+            <button class="tab">Закрытые · 142</button>
+            <button class="tab">Эскалация · 2</button>
+          </div>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Открытые <em>инциденты</em></h2>
+          <p class="page-sub">5 инцидентов в работе · ожидают решения модератора или эскалации.</p>
+
+          <div class="audit" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-1);margin-top:12px">
+            <div class="audit-row"><span class="ts">14:42</span><span class="lvl err">crit</span><span class="msg"><b>Brute-force</b> attempt admin@school48 · IP <span class="acc">185.244.x.x</span> · 247 попыток</span><span class="actor">→ Мадина К.</span></div>
+            <div class="audit-row"><span class="ts">13:18</span><span class="lvl warn">high</span><span class="msg"><b>DLP flag</b> bulk export журнала 11Б · автор: учитель Ермек К.</span><span class="actor">→ Дамир К.</span></div>
+            <div class="audit-row"><span class="ts">11:42</span><span class="lvl warn">med</span><span class="msg"><b>Spam</b> в чате 11А · 3 учётки за 5 мин · автоблок 1 час</span><span class="actor">→ Жанар А.</span></div>
+            <div class="audit-row"><span class="ts">10:55</span><span class="lvl info">low</span><span class="msg"><b>Жалоба</b> от Айгерим Н. · оскорбление в ЛС · ожидает разбора</span><span class="actor">→ Айгерим Н.</span></div>
+            <div class="audit-row"><span class="ts">09:14</span><span class="lvl warn">med</span><span class="msg"><b>2FA</b> не настроена · 4 учётки админов школ · напомнить</span><span class="actor">→ Мадина К.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ AUDIT LOG ═══ -->
+    <div data-view="audit">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active" data-cat="all">Все события</button>
+            <button class="tab" data-cat="role">Роли</button>
+            <button class="tab" data-cat="access">Доступы</button>
+            <button class="tab" data-cat="ban">Баны</button>
+          </div>
+          <button class="filter-btn"><span class="ic">▽</span>Период: <b>сегодня</b></button>
+        </div>
+        <div class="main-bar-r">
+          <button class="filter-btn" id="auditExport">Экспорт CSV</button>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Audit <em>log</em></h2>
+          <p class="page-sub">Полная история действий команды · ретенция 365 дней · соответствует SOC 2.</p>
+
+          <!-- ═══ MODERATION QUICK CONSOLE (assets/js/sm-moderation.js) ═══ -->
+          <style>
+            .mod-console .mod-input{background:var(--bg-2);border:1px solid var(--line-2,var(--line));color:var(--text);font:inherit;font-size:12.5px;padding:7px 10px;border-radius:7px;outline:none;transition:border-color .15s}
+            .mod-console .mod-input:focus{border-color:var(--accent)}
+            .mod-console select.mod-input{cursor:pointer}
+            .mod-console .mod-btn{background:var(--accent);color:#fff;border:none;font:inherit;font-weight:600;font-size:12.5px;padding:7px 16px;border-radius:7px;cursor:pointer;transition:filter .15s,transform .05s}
+            .mod-console .mod-btn:hover{filter:brightness(1.1)}
+            .mod-console .mod-btn:active{transform:translateY(1px)}
+            .mod-console .mod-btn:disabled{opacity:.45;cursor:not-allowed}
+          </style>
+          <div id="modConsole" class="mod-console" style="margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg-1);padding:14px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <strong style="font-size:13px;color:var(--text)">⚡ Записать действие</strong>
+              <span style="font-size:11px;color:var(--text-4)">действую как</span>
+              <select id="modRole" class="mod-input">
+                <option value="full">Full Moderator (L3)</option>
+                <option value="middle">Middle Support (L2A)</option>
+                <option value="helper">Helper (L2B)</option>
+                <option value="junior">Junior Support (L1)</option>
+              </select>
+              <span id="modPerms" style="font-size:10.5px;color:var(--text-4);font-family:'JetBrains Mono',monospace"></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="modAction" class="mod-input"></select>
+              <input id="modTarget" class="mod-input" type="text" placeholder="@логин или #чат" style="flex:1;min-width:140px">
+              <input id="modReason" class="mod-input" type="text" placeholder="причина (необязательно)" style="flex:2;min-width:160px">
+              <button id="modSubmit" class="mod-btn">Записать →</button>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+              <input id="modFilter" class="mod-input" type="text" placeholder="🔍 фильтр по тексту…" style="flex:1">
+              <span id="modCount" style="font-size:11px;color:var(--text-4);white-space:nowrap"></span>
+            </div>
+          </div>
+
+          <div class="audit" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-1);margin-top:12px" id="auditLog">
+            <div class="audit-row"><span class="ts">14:42:18</span><span class="lvl info">info</span><span class="msg"><b>Дамир К.</b> назначил chat <span class="acc">#11Б-обсуждение</span> · junior <b>Бекзат С.</b></span><span class="actor">middle</span></div>
+            <div class="audit-row"><span class="ts">14:38:42</span><span class="lvl ok">ok</span><span class="msg"><b>Мадина К.</b> повысила <span class="acc">@aidana_b</span> · helper → middle</span><span class="actor">full mod</span></div>
+            <div class="audit-row"><span class="ts">14:32:11</span><span class="lvl warn">warn</span><span class="msg"><b>Жанар А.</b> выдала временный мут <span class="acc">@user_4128</span> · 1 час · спам</span><span class="actor">helper</span></div>
+            <div class="audit-row"><span class="ts">14:24:08</span><span class="lvl info">info</span><span class="msg"><b>Бекзат С.</b> удалил сообщение в <span class="acc">#10А-чат</span> · банворд</span><span class="actor">junior</span></div>
+            <div class="audit-row"><span class="ts">14:18:55</span><span class="lvl ok">ok</span><span class="msg"><b>Мадина К.</b> добавила слово в банворд-лист · правило <span class="acc">profanity_kz</span></span><span class="actor">full mod</span></div>
+            <div class="audit-row"><span class="ts">14:12:34</span><span class="lvl info">info</span><span class="msg"><b>Дамир К.</b> закрепил сообщение в <span class="acc">#announces</span></span><span class="actor">middle</span></div>
+            <div class="audit-row"><span class="ts">13:58:21</span><span class="lvl warn">warn</span><span class="msg"><b>Айгерим Н.</b> эскалировала жалобу #4128 · «оскорбление в ЛС»</span><span class="actor">junior → middle</span></div>
+            <div class="audit-row"><span class="ts">13:42:06</span><span class="lvl ok">ok</span><span class="msg"><b>Мадина К.</b> приняла джуна · <span class="acc">@kamila_zh</span> назначен mentor: Дамир К.</span><span class="actor">full mod</span></div>
+            <div class="audit-row"><span class="ts">13:24:50</span><span class="lvl err">err</span><span class="msg"><b>Авто-блок</b> учётка <span class="acc">spam-account-2128</span> · 8 нарушений за час</span><span class="actor">AI guard</span></div>
+            <div class="audit-row"><span class="ts">13:18:33</span><span class="lvl info">info</span><span class="msg"><b>Жанар А.</b> ответила на 14 тикетов · средн. время 3.2 мин</span><span class="actor">helper</span></div>
+            <div class="audit-row"><span class="ts">12:55:18</span><span class="lvl warn">warn</span><span class="msg"><b>Айдана Б.</b> опоздала на смену · уведомлён mentor</span><span class="actor">helper</span></div>
+            <div class="audit-row"><span class="ts">12:42:11</span><span class="lvl info">info</span><span class="msg"><b>Дамир К.</b> создал опрос в <span class="acc">#11А-чат</span> · «mock-тест в субботу?»</span><span class="actor">middle</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ HIRING QUEUE ═══ -->
+    <div data-view="hiring">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active">Кандидаты · 7</button>
+            <button class="tab">На собеседовании · 3</button>
+            <button class="tab">Принято · 12</button>
+            <button class="tab">Отклонено · 38</button>
+          </div>
+        </div>
+        <div class="main-bar-r">
+          <button class="btn-primary"><span style="font-weight:600">+</span>Добавить кандидата</button>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Очередь <em>найма</em></h2>
+          <p class="page-sub">7 кандидатов ждут решения · в среднем приём занимает 2 рабочих дня.</p>
+
+          <div style="margin-top:12px">
+            <div class="hire-row" data-cand="c1">
+              <div class="member-av" style="--av1:#7170ff;--av2:#5e6ad2">К</div>
+              <div class="hire-info">
+                <div class="hire-name">Куаныш Абдрахманов</div>
+                <div class="hire-meta">@kuanysh_a · претендует: junior support · опыт: 1 год Discord-модерации</div>
+              </div>
+              <div class="hire-applied"><b>2 ч назад</b><br>27 апр 2026</div>
+              <span class="pill junior">junior</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+
+            <div class="hire-row" data-cand="c2">
+              <div class="member-av" style="--av1:#fc7eb6;--av2:#a874ce">Г</div>
+              <div class="hire-info">
+                <div class="hire-name">Гульнара Ержанова</div>
+                <div class="hire-meta">@gulnara_e · претендует: helper · работала в техподдержке Каспий</div>
+              </div>
+              <div class="hire-applied"><b>1 день</b><br>26 апр 2026</div>
+              <span class="pill helper">helper</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+
+            <div class="hire-row" data-cand="c3">
+              <div class="member-av" style="--av1:#56d4a8;--av2:#4ea7fc">Р</div>
+              <div class="hire-info">
+                <div class="hire-name">Руслан Исмаилов</div>
+                <div class="hire-meta">@ruslan_i · претендует: middle support · 3 года в модерации Telegram</div>
+              </div>
+              <div class="hire-applied"><b>2 дня</b><br>25 апр 2026</div>
+              <span class="pill middle">middle</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+
+            <div class="hire-row" data-cand="c4">
+              <div class="member-av" style="--av1:#e9b341;--av2:#fd7e3b">Е</div>
+              <div class="hire-info">
+                <div class="hire-name">Ерасыл Кенжебаев</div>
+                <div class="hire-meta">@erasyl_k · претендует: junior support · ученик 11Б · школа №48</div>
+              </div>
+              <div class="hire-applied"><b>3 дня</b><br>24 апр 2026</div>
+              <span class="pill junior">junior</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+
+            <div class="hire-row" data-cand="c5">
+              <div class="member-av" style="--av1:#9c88f5;--av2:#7170ff">Б</div>
+              <div class="hire-info">
+                <div class="hire-name">Балжан Ашимова</div>
+                <div class="hire-meta">@balzhan_a · претендует: helper · педагогическое образование</div>
+              </div>
+              <div class="hire-applied"><b>4 дня</b><br>23 апр 2026</div>
+              <span class="pill helper">helper</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+
+            <div class="hire-row" data-cand="c6">
+              <div class="member-av" style="--av1:#e9b341;--av2:#56d4a8">Т</div>
+              <div class="hire-info">
+                <div class="hire-name">Тимур Кенжетаев</div>
+                <div class="hire-meta">@timur_k · претендует: junior support · опыт волонтёрства</div>
+              </div>
+              <div class="hire-applied"><b>5 дней</b><br>22 апр 2026</div>
+              <span class="pill junior">junior</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+
+            <div class="hire-row" data-cand="c7">
+              <div class="member-av" style="--av1:#fc7eb6;--av2:#f76268">А</div>
+              <div class="hire-info">
+                <div class="hire-name">Асель Нурланкызы</div>
+                <div class="hire-meta">@asel_n · претендует: helper · студент НИШ 2-курс</div>
+              </div>
+              <div class="hire-applied"><b>1 нед</b><br>20 апр 2026</div>
+              <span class="pill helper">helper</span>
+              <div class="hire-act">
+                <button class="action-btn up">✓ Принять</button>
+                <button class="action-btn fire">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ BANWORDS ═══ -->
+    <div data-view="banwords">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active">Все · 142</button>
+            <button class="tab">Профанити · 78</button>
+            <button class="tab">Спам · 32</button>
+            <button class="tab">Phishing · 32</button>
+          </div>
+        </div>
+        <div class="main-bar-r">
+          <button class="filter-btn">Импорт CSV</button>
+          <button class="btn-primary">Сохранить</button>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">Банворд-<em>лист</em></h2>
+          <p class="page-sub">Список запрещённых слов и фраз · авто-удаление сообщений с этими токенами · регулярные выражения поддерживаются.</p>
+
+          <div class="section-h">Активные · профанити (RU + KZ)</div>
+          <div class="tag-input" id="banList">
+            <span class="tag" data-w="bad1">слово_1<span class="x">×</span></span>
+            <span class="tag" data-w="bad2">слово_2<span class="x">×</span></span>
+            <span class="tag" data-w="bad3">слово_3<span class="x">×</span></span>
+            <span class="tag" data-w="bad4">оскорб._4<span class="x">×</span></span>
+            <span class="tag" data-w="bad5">мат_5<span class="x">×</span></span>
+            <span class="tag" data-w="bad6">спам.url</span>
+            <span class="tag" data-w="bad7" style="background:rgba(78,167,252,.12);border-color:rgba(78,167,252,.32);color:var(--blue-2)">re:^.*бесплатн.*$<span class="x">×</span></span>
+            <span class="tag" data-w="bad8" style="background:rgba(78,167,252,.12);border-color:rgba(78,167,252,.32);color:var(--blue-2)">re:t\.me/[a-z]+<span class="x">×</span></span>
+            <input type="text" placeholder="+ добавить слово или regex…" id="banAdd">
+          </div>
+
+          <div class="section-h">Статистика срабатываний (24ч)</div>
+          <div class="kpi-strip" style="border:1px solid var(--line);border-radius:10px;overflow:hidden">
+            <div class="kpi-cell"><div class="kpi-tag">всего совпадений</div><div class="kpi-num">1<small>,</small>284</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">авто-удалено</div><div class="kpi-num">1<small>,</small>240</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">false positive</div><div class="kpi-num">12</div><div class="kpi-meta">учтено в AI Guard</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">забанено учёток</div><div class="kpi-num">8</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ AI GUARD ═══ -->
+    <div data-view="ai-guard">
+      <div class="main-bar">
+        <div class="main-bar-l">
+          <div class="tab-bar">
+            <button class="tab is-active">Правила</button>
+            <button class="tab">Логи</button>
+            <button class="tab">Тесты</button>
+          </div>
+        </div>
+        <div class="main-bar-r">
+          <button class="btn-primary">Применить</button>
+        </div>
+      </div>
+      <div class="main-scroll">
+        <div class="page">
+          <h2 class="page-h2">AI <em>Guard</em></h2>
+          <p class="page-sub">Автофильтрация на базе Claude · модерирует сообщения до того, как их увидит модератор · обучен на казахстанском контексте.</p>
+
+          <div class="section-h">Активные правила</div>
+          <div class="kpi-strip" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px">
+            <div class="kpi-cell"><div class="kpi-tag">правил включено</div><div class="kpi-num">14</div><div class="kpi-meta">из 22 доступных</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">сообщений в день</div><div class="kpi-num">≈48k</div><div class="kpi-meta">фильтр + модерация</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">точность</div><div class="kpi-num">98<small>%</small></div><div class="kpi-meta"><span class="up">↑ +2pp</span> мес.</div></div>
+            <div class="kpi-cell"><div class="kpi-tag">latency</div><div class="kpi-num">142<small>ms</small></div><div class="kpi-meta">p99</div></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="member" style="grid-template-columns:auto 1fr auto auto"><div class="member-av" style="--av1:#7170ff;--av2:#5e6ad2;font-size:13px">⌬</div><div class="member-info"><div class="member-name">Профанити (RU + KZ)</div><div class="member-handle">claude-3.5-sonnet · prompt v4</div></div><span class="pill online">включено</span><label class="filter-btn">Изменить</label></div>
+            <div class="member" style="grid-template-columns:auto 1fr auto auto"><div class="member-av" style="--av1:#7170ff;--av2:#5e6ad2;font-size:13px">⌬</div><div class="member-info"><div class="member-name">Spam · повторяющиеся ссылки</div><div class="member-handle">heuristic + LLM verify</div></div><span class="pill online">включено</span><label class="filter-btn">Изменить</label></div>
+            <div class="member" style="grid-template-columns:auto 1fr auto auto"><div class="member-av" style="--av1:#7170ff;--av2:#5e6ad2;font-size:13px">⌬</div><div class="member-info"><div class="member-name">Phishing · клоны доменов</div><div class="member-handle">domain-similarity + claude</div></div><span class="pill online">включено</span><label class="filter-btn">Изменить</label></div>
+            <div class="member" style="grid-template-columns:auto 1fr auto auto"><div class="member-av" style="--av1:#7170ff;--av2:#5e6ad2;font-size:13px">⌬</div><div class="member-info"><div class="member-name">Bullying · детект травли</div><div class="member-handle">prompt v3 · казахстанский контекст</div></div><span class="pill online">включено</span><label class="filter-btn">Изменить</label></div>
+            <div class="member" style="grid-template-columns:auto 1fr auto auto"><div class="member-av offline" style="--av1:#7170ff;--av2:#5e6ad2;font-size:13px">⌬</div><div class="member-info"><div class="member-name">PII · распознавание паспортов/телефонов</div><div class="member-handle">regex + LLM · готовится</div></div><span class="pill offline">черновик</span><label class="filter-btn">Изменить</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ROLE-FILTERED VIEWS ═══ -->
+    <div data-view="lvl-full"><div class="main-scroll"><div class="page"><h2 class="page-h2">Full <em>Moderator</em> · 1 человек</h2><p class="page-sub">Высший уровень команды · root-доступ ко всем системам.</p><div class="members" id="lvlFullList"></div></div></div></div>
+    <div data-view="lvl-middle"><div class="main-scroll"><div class="page"><h2 class="page-h2">Middle <em>Support</em> · 3 человека</h2><p class="page-sub">Средний уровень · ведут региональные чаты, выдают временные баны.</p><div class="members" id="lvlMiddleList"></div></div></div></div>
+    <div data-view="lvl-helper"><div class="main-scroll"><div class="page"><h2 class="page-h2"><em>Helper</em> · 5 человек</h2><p class="page-sub">Уровень техподдержки · только помощь, без права банов.</p><div class="members" id="lvlHelperList"></div></div></div></div>
+    <div data-view="lvl-junior"><div class="main-scroll"><div class="page"><h2 class="page-h2">Junior <em>Support</em> · 12 человек</h2><p class="page-sub">Начальный уровень · работают в назначенных чатах под наблюдением middle.</p><div class="members" id="lvlJuniorList"></div></div></div></div>
+
+  </main>
+
+  <!-- DETAIL PANEL -->
+  <aside class="detail">
+    <div class="detail-bar">
+      <div class="detail-bar-l">
+        <span class="ic">←</span><span class="ic">→</span>
+        <span style="color:var(--text-3);font-weight:500" id="detId">m1</span>
+      </div>
+      <div class="detail-bar-r">
+        <span class="ic">⎘</span><span class="ic">⎋</span><span class="ic">⋯</span>
+      </div>
+    </div>
+    <div class="detail-body" id="detailBody">
+      <!-- Заполняется JS при клике -->
+    </div>
+  </aside>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $$=(s,r=document)=>r.querySelectorAll(s);
+const $=(s,r=document)=>r.querySelector(s);
+
+/* ═══ MOCK DATABASE ═══ */
+const MEMBERS={
+  m1:{name:'Мадина Кенжебаева',handle:'@madina_k',role:'full',roleName:'Full Moderator',email:'root@schoolmind.kz',status:'online',joined:'2023-04-15',joinedHuman:'3 года назад',mentor:null,city:'Алматы',shift:'24/7',stats:{actions:48230,bans:142,resolved:84}},
+  m2:{name:'Дамир Касенов',handle:'@damir_k',role:'middle',roleName:'Middle Support · 2A',email:'damir@schoolmind.kz',status:'online',joined:'2025-01-10',joinedHuman:'1.2 года назад',mentor:'Мадина К.',city:'Алматы',shift:'день',stats:{actions:8420,bans:34,resolved:218}},
+  m3:{name:'Айгерим Назарбаева',handle:'@aigerim_n',role:'middle',roleName:'Middle Support · 2A',email:'aigerim@schoolmind.kz',status:'away',joined:'2025-05-08',joinedHuman:'11 мес назад',mentor:'Мадина К.',city:'Астана',shift:'утро',stats:{actions:5180,bans:18,resolved:142}},
+  m4:{name:'Ермек Сулейменов',handle:'@ermek_s',role:'middle',roleName:'Middle Support · 2A',email:'ermek@schoolmind.kz',status:'offline',joined:'2025-08-22',joinedHuman:'8 мес назад',mentor:'Мадина К.',city:'Шымкент',shift:'вечер',stats:{actions:3240,bans:12,resolved:88}},
+  h1:{name:'Жанар Ахметова',handle:'@zhanar_a',role:'helper',roleName:'Helper · 2Б',email:'zhanar@schoolmind.kz',status:'online',joined:'2024-02-14',joinedHuman:'2 года назад',mentor:'Мадина К.',city:'Алматы',shift:'24/7',stats:{actions:18420,bans:0,resolved:1820}},
+  h2:{name:'Мадина Турсынова',handle:'@madina_t',role:'helper',roleName:'Helper · 2Б',email:'madina_t@schoolmind.kz',status:'online',joined:'2025-04-10',joinedHuman:'1 год назад',mentor:'Жанар А.',city:'Астана',shift:'ночь',stats:{actions:9420,bans:0,resolved:842}},
+  h3:{name:'Айдана Бекенова',handle:'@aidana_b',role:'helper',roleName:'Helper · 2Б',email:'aidana@schoolmind.kz',status:'away',joined:'2025-09-18',joinedHuman:'7 мес назад',mentor:'Жанар А.',city:'Алматы',shift:'вечер',stats:{actions:4820,bans:0,resolved:412}},
+  h4:{name:'Нурлан Жакупов',handle:'@nurlan_zh',role:'helper',roleName:'Helper · 2Б',email:'nurlan@schoolmind.kz',status:'online',joined:'2025-11-04',joinedHuman:'5 мес назад',mentor:'Жанар А.',city:'Караганда',shift:'день',stats:{actions:3140,bans:0,resolved:284}},
+  h5:{name:'Динара Сулейменова',handle:'@dinara_s',role:'helper',roleName:'Helper · 2Б',email:'dinara@schoolmind.kz',status:'offline',joined:'2026-01-22',joinedHuman:'3 мес назад',mentor:'Жанар А.',city:'Алматы',shift:'утро',stats:{actions:1820,bans:0,resolved:142}},
+  j1:{name:'Бекзат Сейтенов',handle:'@bekzat_s',role:'junior',roleName:'Junior Support · 1',email:'bekzat@schoolmind.kz',status:'online',joined:'2026-04-14',joinedHuman:'2 нед назад',mentor:'Дамир К.',city:'Алматы',shift:'вечер',stats:{actions:142,bans:0,resolved:18}},
+  j2:{name:'Ансар Молдабеков',handle:'@ansar_m',role:'junior',roleName:'Junior Support · 1',email:'ansar@schoolmind.kz',status:'online',joined:'2026-01-12',joinedHuman:'3 мес назад',mentor:'Дамир К.',city:'Алматы',shift:'день',stats:{actions:842,bans:0,resolved:88}},
+  j3:{name:'Ерлан Касенов',handle:'@erlan_k',role:'junior',roleName:'Junior Support · 1',email:'erlan@schoolmind.kz',status:'away',joined:'2026-03-18',joinedHuman:'1 мес назад',mentor:'Айгерим Н.',city:'Астана',shift:'вечер',stats:{actions:312,bans:0,resolved:34}},
+  j4:{name:'Алихан Серикулы',handle:'@alihan_s',role:'junior',roleName:'Junior Support · 1',email:'alihan@schoolmind.kz',status:'online',joined:'2025-11-08',joinedHuman:'5 мес назад',mentor:'Дамир К.',city:'Алматы',shift:'вечер',stats:{actions:1420,bans:0,resolved:142}},
+  j5:{name:'Мадияр Турганов',handle:'@madiyar_t',role:'junior',roleName:'Junior Support · 1',email:'madiyar@schoolmind.kz',status:'offline',joined:'2026-04-07',joinedHuman:'3 нед назад',mentor:'Ермек С.',city:'Шымкент',shift:'утро',stats:{actions:84,bans:0,resolved:8}},
+  j6:{name:'Камила Жангирова',handle:'@kamila_zh',role:'junior',roleName:'Junior Support · 1',email:'kamila@schoolmind.kz',status:'online',joined:'2026-02-15',joinedHuman:'2 мес назад',mentor:'Дамир К.',city:'Алматы',shift:'день',stats:{actions:482,bans:0,resolved:48}},
+  j7:{name:'Адиль Габдуллин',handle:'@adil_g',role:'junior',roleName:'Junior Support · 1',email:'adil@schoolmind.kz',status:'online',joined:'2026-01-05',joinedHuman:'3.5 мес назад',mentor:'Ермек С.',city:'Шымкент',shift:'день',stats:{actions:728,bans:0,resolved:74}},
+  j8:{name:'Дария Бакытжанова',handle:'@dariya_b',role:'junior',roleName:'Junior Support · 1',email:'dariya@schoolmind.kz',status:'online',joined:'2025-12-18',joinedHuman:'4 мес назад',mentor:'Айгерим Н.',city:'Астана',shift:'утро',stats:{actions:912,bans:0,resolved:92}},
+  j9:{name:'Айбек Айтмухаметов',handle:'@aibek_a',role:'junior',roleName:'Junior Support · 1',email:'aibek@schoolmind.kz',status:'offline',joined:'2026-02-22',joinedHuman:'2 мес назад',mentor:'Дамир К.',city:'Алматы',shift:'ночь',stats:{actions:412,bans:0,resolved:42}},
+  j10:{name:'Аружан Серик',handle:'@aruzhan_s',role:'junior',roleName:'Junior Support · 1',email:'aruzhan@schoolmind.kz',status:'online',joined:'2026-03-04',joinedHuman:'1.7 мес назад',mentor:'Ермек С.',city:'Шымкент',shift:'вечер',stats:{actions:284,bans:0,resolved:28}},
+  j11:{name:'Самат Касымов',handle:'@samat_k',role:'junior',roleName:'Junior Support · 1',email:'samat@schoolmind.kz',status:'online',joined:'2026-02-08',joinedHuman:'2.5 мес назад',mentor:'Айгерим Н.',city:'Астана',shift:'день',stats:{actions:548,bans:0,resolved:54}},
+  j12:{name:'Лаура Жанабекова',handle:'@laura_zh',role:'junior',roleName:'Junior Support · 1',email:'laura@schoolmind.kz',status:'away',joined:'2026-03-22',joinedHuman:'1 мес назад',mentor:'Дамир К.',city:'Алматы',shift:'вечер',stats:{actions:184,bans:0,resolved:18}}
+};
+
+const PERMISSIONS=[
+  ['Найм участников',['full']],
+  ['Повышение/понижение',['full']],
+  ['Увольнение',['full']],
+  ['Просмотр audit-логов',['full']],
+  ['Настройка AI Guard',['full']],
+  ['Редактирование банворд-листа',['full']],
+  ['Экстренная блокировка',['full']],
+  ['Финальное решение апелляций',['full']],
+  ['Создание новых чатов',['full']],
+  ['Доступ ко всем чатам',['full']],
+  ['Управление объявлениями',['full']],
+  ['Назначение чатов другим',['full','middle']],
+  ['Региональные чаты',['full','middle']],
+  ['Временные баны и муты',['full','middle']],
+  ['Разбор жалоб (эскалация)',['full','middle']],
+  ['Медленный режим',['full','middle']],
+  ['Закрепление сообщений',['full','middle']],
+  ['Просмотр удалённых',['full','middle']],
+  ['Создание опросов',['full','middle']],
+  ['Отчёт о работе',['full','middle']],
+  ['Прямое общение с учениками',['full','middle','helper']],
+  ['Ответы на FAQ',['full','middle','helper']],
+  ['Приём багов',['full','middle','helper']],
+  ['Создание тикетов',['full','middle','helper']],
+  ['Помощь с восстановлением доступа',['full','middle','helper']],
+  ['Ведение FAQ',['full','middle','helper']],
+  ['Онбординг новых пользователей',['full','middle','helper']],
+  ['Выдача предупреждений (warn)',['full','middle','junior']],
+  ['Удаление сообщений',['full','middle','junior']],
+  ['Журнал инцидентов',['full','middle','junior']],
+  ['Эскалация наверх',['full','middle','helper','junior']],
+  ['Проверка новых участников',['full','middle','junior']]
+];
+
+const ROLE_LABELS={full:'Full Moderator',middle:'Middle Support',helper:'Helper',junior:'Junior Support'};
+
+/* ═══ TOAST ═══ */
+function toast(msg,type='ok'){
+  const t=$('#toast');
+  t.className='show '+type;
+  t.innerHTML=`<span class="ic">${type==='ok'?'✓':type==='warn'?'!':'✕'}</span><span>${msg}</span>`;
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ═══ NAV / SPA ═══ */
+const VIEW_TITLES={overview:'Обзор',members:'Все участники',permissions:'Матрица прав',incidents:'Инциденты',audit:'Audit log',hiring:'Очередь найма',banwords:'Банворд-лист','ai-guard':'AI Guard','lvl-full':'Full Moderator','lvl-middle':'Middle Support','lvl-helper':'Helper','lvl-junior':'Junior Support'};
+
+function setView(t){
+  $$('[data-view]').forEach(v=>v.classList.toggle('is-active',v.dataset.view===t));
+  $$('.nav-item[data-tab]').forEach(b=>b.classList.toggle('is-active',b.dataset.tab===t));
+  const c=$('#crumbHere');if(c)c.textContent=VIEW_TITLES[t]||t;
+
+  if(t==='members')renderAllMembers();
+  if(t==='permissions')renderPermissions();
+  if(t==='lvl-full')renderLvlList('full','#lvlFullList');
+  if(t==='lvl-middle')renderLvlList('middle','#lvlMiddleList');
+  if(t==='lvl-helper')renderLvlList('helper','#lvlHelperList');
+  if(t==='lvl-junior')renderLvlList('junior','#lvlJuniorList');
+}
+$$('.nav-item[data-tab]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.tab)));
+
+/* ═══ RENDER ALL MEMBERS ═══ */
+function renderAllMembers(){
+  const c=$('#allMembers');if(!c)return;
+  const html=Object.entries(MEMBERS).map(([id,m])=>{
+    return memberRow(id,m);
+  }).join('');
+  c.innerHTML=html;
+  bindMemberRows(c);
+}
+
+function renderLvlList(role,sel){
+  const c=$(sel);if(!c)return;
+  const html=Object.entries(MEMBERS).filter(([_,m])=>m.role===role).map(([id,m])=>memberRow(id,m)).join('');
+  c.innerHTML=html;
+  bindMemberRows(c);
+}
+
+function memberRow(id,m){
+  const initial=m.name.charAt(0);
+  const grad={full:['#7170ff','#5e6ad2'],middle:['#4ea7fc','#7170ff'],helper:['#56d4a8','#4ea7fc'],junior:['#e9b341','#fd7e3b']}[m.role];
+  return `<button class="member" data-member="${id}" data-role="${m.role}">
+    <span class="member-av ${m.status==='online'?'':m.status}" style="--av1:${grad[0]};--av2:${grad[1]}">${initial}</span>
+    <div class="member-info">
+      <div class="member-name">${m.name} <span class="pill ${m.status}">${m.status}</span></div>
+      <div class="member-handle">${m.handle} · ${m.city} · ${m.shift}</div>
+    </div>
+    <span class="pill ${m.role}" style="margin:0">${ROLE_LABELS[m.role]}</span>
+    <div class="member-stat"><b>${m.joinedHuman}</b><span>${m.stats.actions} действий</span></div>
+    <div class="member-act"><span class="icon-btn">⋯</span></div>
+  </button>`;
+}
+
+function bindMemberRows(scope){
+  scope.querySelectorAll('.member').forEach(r=>{
+    r.addEventListener('click',()=>{
+      const id=r.dataset.member;
+      $$('.member').forEach(x=>x.classList.remove('is-selected'));
+      $$(`[data-member="${id}"]`).forEach(x=>x.classList.add('is-selected'));
+      renderDetail(id);
+    });
+  });
+}
+
+/* ═══ DETAIL PANEL ═══ */
+function renderDetail(id){
+  const m=MEMBERS[id];if(!m)return;
+  const initial=m.name.charAt(0);
+  const grad={full:['#7170ff','#5e6ad2'],middle:['#4ea7fc','#7170ff'],helper:['#56d4a8','#4ea7fc'],junior:['#e9b341','#fd7e3b']}[m.role];
+
+  const allowedPerms=PERMISSIONS.filter(([_,roles])=>roles.includes(m.role));
+  const deniedPerms=PERMISSIONS.filter(([_,roles])=>!roles.includes(m.role));
+
+  $('#detId').textContent=id.toUpperCase();
+
+  $('#detailBody').innerHTML=`
+    <div class="det-h">
+      <div class="det-av" style="background:linear-gradient(135deg,${grad[0]},${grad[1]})">${initial}</div>
+      <div class="det-h-info">
+        <h2>${m.name}</h2>
+        <div class="h">${m.handle} · ${m.email}</div>
+        <span class="pill ${m.role}">${m.roleName}</span>
+        <span class="pill ${m.status}" style="margin-left:6px">${m.status}</span>
+      </div>
+    </div>
+
+    <dl class="detail-meta">
+      <dt>Город</dt><dd>${m.city}</dd>
+      <dt>Смена</dt><dd>${m.shift}</dd>
+      <dt>Mentor</dt><dd>${m.mentor||'—'}</dd>
+      <dt>В команде</dt><dd>${m.joinedHuman}</dd>
+      <dt>Email</dt><dd><code style="font-family:'JetBrains Mono',monospace;font-size:11.5px;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;color:var(--accent-2)">${m.email}</code></dd>
+    </dl>
+
+    <div class="detail-section-h">Статистика</div>
+    <div class="det-stats">
+      <div class="det-stat"><div class="det-stat-tag">всего действий</div><div class="det-stat-num"><em>${m.stats.actions.toLocaleString('ru-RU')}</em></div></div>
+      <div class="det-stat"><div class="det-stat-tag">баны выданы</div><div class="det-stat-num">${m.stats.bans}</div></div>
+      <div class="det-stat"><div class="det-stat-tag">тикеты решены</div><div class="det-stat-num">${m.stats.resolved}</div></div>
+      <div class="det-stat"><div class="det-stat-tag">время на платформе</div><div class="det-stat-num">${m.joinedHuman.split(' ')[0]}<small style="font-size:.6em;color:var(--text-4);font-weight:500;letter-spacing:-.005em"> ${m.joinedHuman.split(' ').slice(1).join(' ')}</small></div></div>
+    </div>
+
+    <div class="detail-section-h">Разрешено · ${allowedPerms.length}</div>
+    <div class="perm-list">
+      ${allowedPerms.slice(0,8).map(([p])=>`<div class="perm"><div class="perm-ic"></div><span>${p}</span></div>`).join('')}
+      ${allowedPerms.length>8?`<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-4);padding:4px 10px">+ ещё ${allowedPerms.length-8} разрешений</div>`:''}
+    </div>
+
+    ${deniedPerms.length?`<div class="detail-section-h">Запрещено · ${deniedPerms.length}</div>
+    <div class="perm-list">
+      ${deniedPerms.slice(0,5).map(([p])=>`<div class="perm dis"><div class="perm-ic"></div><span>${p}</span></div>`).join('')}
+      ${deniedPerms.length>5?`<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-4);padding:4px 10px">+ ещё ${deniedPerms.length-5} ограничений</div>`:''}
+    </div>`:''}
+
+    <div class="detail-section-h">Действия</div>
+    <div class="action-row">
+      ${m.role!=='full'?`<button class="action-btn up" data-act="promote" data-id="${id}">↑ Повысить</button>`:'<button class="action-btn" disabled style="opacity:.4">— уже наверху</button>'}
+      ${m.role!=='junior'?`<button class="action-btn down" data-act="demote" data-id="${id}">↓ Понизить</button>`:'<button class="action-btn" disabled style="opacity:.4">— уже внизу</button>'}
+      <button class="action-btn" data-act="message" data-id="${id}">✉ Написать</button>
+      ${m.role!=='full'?`<button class="action-btn fire" data-act="fire" data-id="${id}">✕ Уволить</button>`:'<button class="action-btn" disabled style="opacity:.4">— защищён</button>'}
+    </div>
+
+    <div class="detail-section-h">Активность · сегодня</div>
+    <div class="audit" style="border:1px solid var(--line);border-radius:8px;overflow:hidden">
+      <div class="audit-row" style="border-bottom:0"><span class="ts">14:18</span><span class="lvl info">info</span><span class="msg">${m.role==='full'?'Повысила Айдану Б. до middle':m.role==='middle'?'Назначил Бекзата С. в #11Б-чат':m.role==='helper'?'Ответила на 14 тикетов':'Удалил сообщение в #10А'}</span><span class="actor">${m.role}</span></div>
+      <div class="audit-row" style="border-bottom:0"><span class="ts">12:42</span><span class="lvl ok">ok</span><span class="msg">${m.role==='junior'?'Эскалация жалобы #4128':'Закрыл инцидент SEC-4117'}</span><span class="actor">${m.role}</span></div>
+    </div>
+
+    <div class="input-bar" style="margin-top:14px;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line-2)">
+      <input type="text" placeholder="Сообщение участнику…" style="flex:1;background:none;border:none;outline:none;font-size:12.5px;color:var(--text)">
+      <span style="width:22px;height:22px;border-radius:5px;background:var(--accent-soft);color:var(--accent-2);display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer">↑</span>
+    </div>
+  `;
+
+  // bind action buttons
+  $$('#detailBody [data-act]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const act=b.dataset.act,uid=b.dataset.id,u=MEMBERS[uid];
+      if(act==='promote'){
+        const order=['junior','helper','middle','full'];
+        const idx=order.indexOf(u.role);
+        if(idx<order.length-1){
+          u.role=order[idx+1];u.roleName=ROLE_LABELS[u.role];
+          toast(`${u.name} повышен(а) до ${ROLE_LABELS[u.role]}`,'ok');
+          renderDetail(uid);refreshAll();
+        }
+      }else if(act==='demote'){
+        const order=['junior','helper','middle','full'];
+        const idx=order.indexOf(u.role);
+        if(idx>0){
+          u.role=order[idx-1];u.roleName=ROLE_LABELS[u.role];
+          toast(`${u.name} понижен(а) до ${ROLE_LABELS[u.role]}`,'warn');
+          renderDetail(uid);refreshAll();
+        }
+      }else if(act==='fire'){
+        if(confirm(`Уволить ${u.name}? Действие необратимо.`)){
+          delete MEMBERS[uid];
+          toast(`${u.name} уволен(а) из команды`,'err');
+          $('#detailBody').innerHTML='<div style="text-align:center;color:var(--text-4);padding:40px 20px;font-size:13px">Выберите участника команды слева</div>';
+          refreshAll();
+        }
+      }else if(act==='message'){
+        toast(`Открыт чат с ${u.name}`,'ok');
+      }
+    });
+  });
+}
+
+function refreshAll(){
+  const view=$('[data-view].is-active')?.dataset.view;
+  if(view==='members')renderAllMembers();
+  else if(view==='lvl-full')renderLvlList('full','#lvlFullList');
+  else if(view==='lvl-middle')renderLvlList('middle','#lvlMiddleList');
+  else if(view==='lvl-helper')renderLvlList('helper','#lvlHelperList');
+  else if(view==='lvl-junior')renderLvlList('junior','#lvlJuniorList');
+}
+
+/* ═══ PERMISSIONS MATRIX ═══ */
+function renderPermissions(){
+  const c=$('#permTable');if(!c||c.children.length)return;
+  c.innerHTML=PERMISSIONS.map(([name,roles])=>{
+    return `<tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:10px 14px;color:var(--text-2);font-weight:500">${name}</td>
+      <td style="text-align:center;padding:10px 14px">${roles.includes('full')?'<span style="color:var(--mint-2);font-weight:700">✓</span>':'<span style="color:var(--text-5)">—</span>'}</td>
+      <td style="text-align:center;padding:10px 14px">${roles.includes('middle')?'<span style="color:var(--mint-2);font-weight:700">✓</span>':'<span style="color:var(--text-5)">—</span>'}</td>
+      <td style="text-align:center;padding:10px 14px">${roles.includes('helper')?'<span style="color:var(--mint-2);font-weight:700">✓</span>':'<span style="color:var(--text-5)">—</span>'}</td>
+      <td style="text-align:center;padding:10px 14px">${roles.includes('junior')?'<span style="color:var(--mint-2);font-weight:700">✓</span>':'<span style="color:var(--text-5)">—</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ═══ INITIAL CLICK BINDS (overview) ═══ */
+bindMemberRows(document);
+
+/* role-card click → switch to lvl view */
+$$('.role-card[data-role]').forEach(rc=>{
+  rc.querySelector('.role-head')?.addEventListener('click',()=>{
+    setView('lvl-'+rc.dataset.role);
+  });
+});
+
+/* tab bar */
+$$('.tab-bar').forEach(tb=>tb.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  tb.querySelectorAll('.tab').forEach(x=>x.classList.remove('is-active'));
+  t.classList.add('is-active');
+  const flt=t.dataset.flt;
+  if(flt&&$('[data-view="members"]').classList.contains('is-active')){
+    $$('#allMembers .member').forEach(m=>{
+      const status=m.querySelector('.pill.online,.pill.offline,.pill.away')?.textContent||'';
+      m.style.display=(flt==='all'||status===flt)?'':'none';
+    });
+  }
+})));
+
+/* hiring actions */
+$$('.hire-row .action-btn').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  const row=b.closest('.hire-row');
+  const name=row.querySelector('.hire-name').textContent;
+  if(b.classList.contains('up')){
+    toast(`${name} принят(а) в команду`,'ok');
+    row.style.transition='all .3s';row.style.opacity='0';row.style.transform='translateX(20px)';
+    setTimeout(()=>row.remove(),300);
+  }else{
+    toast(`${name} отклонён(а)`,'warn');
+    row.style.transition='all .3s';row.style.opacity='0';row.style.transform='translateX(-20px)';
+    setTimeout(()=>row.remove(),300);
+  }
+}));
+
+/* banword tags */
+$$('.tag-input .x').forEach(x=>x.addEventListener('click',e=>{
+  e.stopPropagation();
+  const tag=e.target.closest('.tag');
+  if(tag){tag.style.opacity='0';tag.style.transform='scale(.8)';setTimeout(()=>tag.remove(),200);toast(`Слово "${tag.textContent.replace('×','').trim()}" удалено`,'warn');}
+}));
+
+const banAdd=$('#banAdd');
+banAdd?.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&banAdd.value.trim()){
+    const w=banAdd.value.trim();
+    const tag=document.createElement('span');
+    tag.className='tag';
+    if(w.startsWith('re:'))tag.style.cssText='background:rgba(78,167,252,.12);border-color:rgba(78,167,252,.32);color:var(--blue-2)';
+    tag.innerHTML=`${w}<span class="x">×</span>`;
+    tag.querySelector('.x').addEventListener('click',ev=>{ev.stopPropagation();tag.remove();toast(`"${w}" удалено`,'warn')});
+    banAdd.parentNode.insertBefore(tag,banAdd);
+    banAdd.value='';
+    toast(`"${w}" добавлено в банворд-лист`,'ok');
+  }
+});
+
+/* search */
+const topSearch=$('#topSearch');
+topSearch?.addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim();
+  if(!q)return;
+  $$('.member').forEach(m=>{
+    m.style.display=m.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+
+/* keyboard */
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();topSearch?.focus()}
+  if(e.target.matches('input,textarea,select'))return;
+  const map={'1':'overview','2':'members','3':'permissions','4':'incidents','5':'audit','6':'hiring','7':'banwords','8':'ai-guard'};
+  if(map[e.key])setView(map[e.key]);
+  if(e.key==='Escape')topSearch.blur();
+});
+
+/* show first member by default */
+renderDetail('m1');
+
+console.log('%c SchoolMind · Admin Team ','background:linear-gradient(180deg,#7170ff,#5e6ad2);color:#fff;padding:5px 12px;border-radius:6px;font-weight:600;font-family:Inter');
+console.log('%c 4 ролей · 21 человек · полный функционал ','color:#8a93e6;font-family:JetBrains Mono;font-size:11px');
+</script>
+
+<!-- Moderation console: role-gated action logger + CSV export + filters -->
+<script src="../assets/js/sm-moderation.js" defer></script>
+<!-- AI Guard: rule toggles + message tester + live logs -->
+<script src="../assets/js/sm-aiguard.js" defer></script>
+  <script src="../assets/js/sm-fx.js" defer></script>
+</body>
+</html>

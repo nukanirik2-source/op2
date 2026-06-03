@@ -1,0 +1,5071 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <title>SchoolMind · Workspace · Алихан / Студент</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/sm-platform.css">
+  <link rel="stylesheet" href="../assets/css/sm-workspace-analytics.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    :root {
+      --bg: #08090a;
+      --bg-1: #0c0d10;
+      --bg-2: #101116;
+      --bg-3: #16181d;
+      --bg-4: #1d1f25;
+      --line: rgba(255, 255, 255, .06);
+      --line-2: rgba(255, 255, 255, .09);
+      --line-3: rgba(255, 255, 255, .14);
+      --text: #f7f8f8;
+      --text-2: #d0d2d8;
+      --text-3: rgba(247, 248, 248, .62);
+      --text-4: rgba(247, 248, 248, .42);
+      --text-5: rgba(247, 248, 248, .22);
+      --accent: #5e6ad2;
+      --accent-2: #8a93e6;
+      --accent-3: #4753b8;
+      --accent-bright: #7170ff;
+      --accent-soft: rgba(94, 106, 210, .10);
+      --accent-soft-2: rgba(94, 106, 210, .18);
+      --accent-glow: rgba(113, 112, 255, .32);
+      --blue: #4ea7fc;
+      --blue-2: #7cc1ff;
+      --pink: #fc7eb6;
+      --pink-2: #ff9ec9;
+      --gold: #e9b341;
+      --gold-2: #f5c976;
+      --rose: #f76268;
+      --plum: #9c88f5;
+      --mint: #56d4a8;
+      --mint-2: #7dddbb;
+      --orange: #fd7e3b;
+      --grad: linear-gradient(135deg, #7170ff 0%, #5e6ad2 32%, #a874ce 60%, #fc7eb6 100%);
+      --grad-button: linear-gradient(180deg, #7170ff 0%, #5762c9 100%);
+      --grad-button-hover: linear-gradient(180deg, #8689ff 0%, #6470d6 100%);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-feature-settings: 'cv11', 'ss01', 'ss03', 'tnum' 1;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -.011em;
+      font-size: 13.5px;
+      line-height: 1.5;
+      overflow: hidden
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none
+    }
+
+    ::selection {
+      background: var(--accent-glow);
+      color: #fff
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .10);
+      border-radius: 50px;
+      border: 2px solid transparent;
+      background-clip: padding-box
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(138, 147, 230, .36);
+      background-clip: padding-box;
+      border: 2px solid transparent
+    }
+
+    .bg-fx {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(50% 35% at 78% -5%, rgba(113, 112, 255, .12), transparent 60%), radial-gradient(45% 30% at 22% 8%, rgba(252, 126, 182, .06), transparent 65%), var(--bg)
+    }
+
+    .bg-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .022;
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.5'/></svg>")
+    }
+
+    /* LAYOUT */
+    .bg-fx { display: none }
+    .app {
+      display: grid;
+      grid-template-columns: 240px 1fr 380px;
+      grid-template-rows: 48px 1fr;
+      height: calc(100vh - 52px);
+      background: var(--bg-base, #000)
+    }
+
+    @media(max-width:1280px) {
+      .app {
+        grid-template-columns: 220px 1fr 340px
+      }
+    }
+
+    @media(max-width:1080px) {
+      .app {
+        grid-template-columns: 220px 1fr
+      }
+
+      .detail {
+        display: none
+      }
+    }
+
+    @media(max-width:768px) {
+      .app {
+        grid-template-columns: 1fr
+      }
+
+      .aside {
+        display: none
+      }
+    }
+
+    /* TOPBAR */
+    .top {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: relative;
+      z-index: 5;
+      gap: 12px
+    }
+
+    .top-l {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 228px;
+      flex-shrink: 0
+    }
+
+    @media(max-width:1280px) {
+      .top-l {
+        width: 208px
+      }
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #7170ff, #5e6ad2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 10px;
+      color: #fff;
+      letter-spacing: -.4px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px -4px var(--accent-glow)
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: -.012em
+    }
+
+    .brand-arrow {
+      margin-left: 4px;
+      color: var(--text-4);
+      font-size: 11px
+    }
+
+    .top-c {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0
+    }
+
+    .crumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 500
+    }
+
+    .crumb-sep {
+      color: var(--text-5);
+      font-size: 11px
+    }
+
+    .crumb-here {
+      color: var(--text)
+    }
+
+    .top-search {
+      flex: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line);
+      color: var(--text-4);
+      transition: all .15s;
+      cursor: text
+    }
+
+    .top-search:hover {
+      background: rgba(255, 255, 255, .05);
+      border-color: var(--line-2)
+    }
+
+    .top-search input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 12.5px;
+      color: var(--text)
+    }
+
+    .top-search input::placeholder {
+      color: var(--text-4)
+    }
+
+    .top-search kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-4);
+      background: rgba(255, 255, 255, .05);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--line)
+    }
+
+    .top-r {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-3);
+      font-size: 13px;
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, .05);
+      color: var(--text)
+    }
+
+    .av {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22)
+    }
+
+    /* ASIDE */
+    .aside {
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto
+    }
+
+    .aside-section {
+      padding: 10px 4px 4px
+    }
+
+    .aside-section-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-4)
+    }
+
+    .aside-section-h .add {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-4);
+      cursor: pointer
+    }
+
+    .aside-section-h:hover .add {
+      display: flex
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-3);
+      cursor: pointer;
+      transition: all .12s;
+      text-align: left;
+      width: 100%;
+      position: relative
+    }
+
+    .nav-item .ic {
+      width: 16px;
+      flex-shrink: 0;
+      font-size: 14px;
+      color: var(--text-4);
+      font-style: normal;
+      text-align: center
+    }
+
+    .nav-item .lbl {
+      flex: 1;
+      letter-spacing: -.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .nav-item .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 1px 6px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .06);
+      color: var(--text-3)
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, .04);
+      color: var(--text)
+    }
+
+    .nav-item:hover .ic {
+      color: var(--text-3)
+    }
+
+    .nav-item.is-active {
+      background: rgba(94, 106, 210, .16);
+      color: var(--text)
+    }
+
+    .nav-item.is-active .ic {
+      color: var(--accent-2)
+    }
+
+    .nav-item.is-active .badge {
+      background: rgba(113, 112, 255, .18);
+      color: var(--accent-2)
+    }
+
+    .workspace {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .workspace:hover {
+      background: rgba(255, 255, 255, .03)
+    }
+
+    .workspace-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 10px;
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(0, 0, 0, .4)
+    }
+
+    .workspace-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .workspace-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .workspace-plan {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+      margin-top: 1px
+    }
+
+    .workspace .arrow {
+      color: var(--text-4);
+      font-size: 11px
+    }
+
+    /* MAIN */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--bg)
+    }
+
+    .main-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      min-height: 42px
+    }
+
+    .main-bar-l {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .main-bar-r {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 2px;
+      background: rgba(255, 255, 255, .025);
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--line)
+    }
+
+    .tab-bar .tab {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .tab-bar .tab:hover {
+      color: var(--text)
+    }
+
+    .tab-bar .tab.is-active {
+      background: rgba(255, 255, 255, .08);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06)
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, .04);
+      border-color: var(--line-2)
+    }
+
+    .filter-btn .ic {
+      font-size: 11px;
+      color: var(--text-4)
+    }
+
+    .filter-btn b {
+      color: var(--text-2);
+      font-weight: 500;
+      margin-left: 2px
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 11px;
+      border-radius: 6px;
+      background: var(--grad-button);
+      color: #fff;
+      font-weight: 500;
+      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px -4px var(--accent-glow);
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: var(--grad-button-hover);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 8px 22px -6px var(--accent-glow)
+    }
+
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto
+    }
+
+    /* TASK ROWS */
+    .group {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden
+    }
+
+    .group-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      background: rgba(255, 255, 255, .012);
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      cursor: pointer
+    }
+
+    .group-h .caret {
+      font-size: 9px;
+      color: var(--text-4);
+      transition: transform .15s
+    }
+
+    .group-h.collapsed .caret {
+      transform: rotate(-90deg)
+    }
+
+    .group-h .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--g-c)
+    }
+
+    .group-h .name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .group-h .count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-4);
+      font-weight: 500
+    }
+
+    .group.todo .status-dot {
+      --g-c: transparent;
+      border: 1.5px solid #b0b6bc;
+      background: transparent
+    }
+
+    .group.progress .status-dot {
+      --g-c: #f5c976;
+      background: radial-gradient(circle, #f5c976 35%, transparent 35%);
+      border: 1.5px solid #f5c976
+    }
+
+    .group.review .status-dot {
+      --g-c: #56d4a8;
+      background: radial-gradient(circle, #56d4a8 60%, transparent 60%);
+      border: 1.5px solid #56d4a8
+    }
+
+    .group.done .status-dot {
+      --g-c: #5e6ad2;
+      background: #5e6ad2;
+      border: 1.5px solid #5e6ad2
+    }
+
+    .rows {
+      display: flex;
+      flex-direction: column
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: auto auto auto 1fr auto auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-top: 1px solid var(--line);
+      cursor: pointer;
+      transition: background .12s;
+      font-size: 13px;
+      min-height: 34px;
+      position: relative
+    }
+
+    .row:first-child {
+      border-top: 0
+    }
+
+    .row:hover {
+      background: rgba(255, 255, 255, .025)
+    }
+
+    .row.is-selected {
+      background: rgba(94, 106, 210, .10)
+    }
+
+    .row.is-selected::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 2px;
+      top: 0;
+      bottom: 0;
+      background: var(--accent-bright)
+    }
+
+    .row-prio {
+      width: 14px;
+      height: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      flex-shrink: 0
+    }
+
+    .row-prio i {
+      width: 2px;
+      background: var(--text-5);
+      border-radius: 1px
+    }
+
+    .row-prio i:nth-child(1) {
+      height: 4px
+    }
+
+    .row-prio i:nth-child(2) {
+      height: 7px
+    }
+
+    .row-prio i:nth-child(3) {
+      height: 10px
+    }
+
+    .row-prio.high i {
+      background: var(--rose)
+    }
+
+    .row-prio.med i {
+      background: var(--gold-2)
+    }
+
+    .row-prio.low i {
+      background: var(--text-4)
+    }
+
+    .row-prio.no i {
+      background: var(--text-5)
+    }
+
+    .row-prio.urgent {
+      justify-content: center
+    }
+
+    .row-prio.urgent::before {
+      content: '!';
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--rose)
+    }
+
+    .row-prio.urgent i {
+      display: none
+    }
+
+    .row-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      font-weight: 500;
+      letter-spacing: .04em;
+      flex-shrink: 0;
+      width: 64px
+    }
+
+    .row-status {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--rs-c);
+      border: 1.5px solid var(--rs-bd, var(--rs-c));
+      position: relative
+    }
+
+    .row-status.todo {
+      --rs-c: transparent;
+      --rs-bd: #b0b6bc
+    }
+
+    .row-status.progress {
+      --rs-c: transparent;
+      --rs-bd: #f5c976
+    }
+
+    .row-status.progress::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      background: conic-gradient(#f5c976 0deg 180deg, transparent 180deg 360deg);
+      border-radius: 50%
+    }
+
+    .row-status.review {
+      --rs-c: transparent;
+      --rs-bd: #56d4a8
+    }
+
+    .row-status.review::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      background: conic-gradient(#56d4a8 0deg 270deg, transparent 270deg 360deg);
+      border-radius: 50%
+    }
+
+    .row-status.done {
+      --rs-c: #5e6ad2;
+      --rs-bd: #5e6ad2
+    }
+
+    .row-status.done::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #fff;
+      font-weight: 800
+    }
+
+    .row-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: var(--text-2);
+      font-weight: 500;
+      letter-spacing: -.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .row-title b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .row-title .pre {
+      color: var(--text-4);
+      font-size: 12px
+    }
+
+    .row-tags {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0
+    }
+
+    .row-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 1.5px 7px;
+      border-radius: 50px;
+      font-size: 10.5px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line);
+      color: var(--text-3)
+    }
+
+    .row-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tg-c, var(--text-4))
+    }
+
+    .row-tag.math {
+      --tg-c: var(--blue)
+    }
+
+    .row-tag.kz {
+      --tg-c: var(--gold-2)
+    }
+
+    .row-tag.hist {
+      --tg-c: var(--pink)
+    }
+
+    .row-tag.lit {
+      --tg-c: var(--plum)
+    }
+
+    .row-tag.geom {
+      --tg-c: var(--mint)
+    }
+
+    .row-tag.ent {
+      --tg-c: var(--accent-bright)
+    }
+
+    .row-due {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 54px;
+      text-align: right
+    }
+
+    .row-due.soon {
+      color: var(--gold-2)
+    }
+
+    .row-due.urgent {
+      color: var(--rose)
+    }
+
+    .row-due.done {
+      color: var(--mint)
+    }
+
+    .row-av {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--av-c1), var(--av-c2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18)
+    }
+
+    .row-av.ai {
+      --av-c1: #7170ff;
+      --av-c2: #5e6ad2
+    }
+
+    .row-av.user {
+      --av-c1: #fc7eb6;
+      --av-c2: #f76268
+    }
+
+    .row-av.teach {
+      --av-c1: #f5c976;
+      --av-c2: #e9b341
+    }
+
+    /* DETAIL PANEL */
+    .detail {
+      border-left: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0
+    }
+
+    .detail-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+      letter-spacing: .04em;
+      min-height: 42px
+    }
+
+    .detail-bar-l {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .detail-bar-l .ic {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-4);
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .detail-bar-l .ic:hover {
+      background: rgba(255, 255, 255, .05);
+      color: var(--text-2)
+    }
+
+    .detail-bar-r {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .detail-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 24px
+    }
+
+    .detail-h {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .detail-h-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding-top: 5px
+    }
+
+    .detail-h h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.012em;
+      line-height: 1.25;
+      flex: 1
+    }
+
+    .detail-meta {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 6px 14px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px
+    }
+
+    .detail-meta dt {
+      color: var(--text-4);
+      font-weight: 500
+    }
+
+    .detail-meta dd {
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .detail-meta .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 1.5px 8px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-weight: 500
+    }
+
+    .detail-meta .pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%
+    }
+
+    .detail-meta .pill.high::before {
+      background: var(--rose)
+    }
+
+    .detail-meta .pill.progress::before {
+      background: var(--gold-2)
+    }
+
+    .detail-meta .pill.estim {
+      padding-left: 10px
+    }
+
+    .detail-meta .pill.estim::before {
+      display: none
+    }
+
+    .detail-meta .label {
+      padding: 1.5px 8px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 500
+    }
+
+    .detail-meta .label.math {
+      background: rgba(78, 167, 252, .14);
+      color: var(--blue-2)
+    }
+
+    .detail-meta .label.ent {
+      background: rgba(113, 112, 255, .16);
+      color: var(--accent-2)
+    }
+
+    .detail-section-h {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-4);
+      margin-bottom: 8px
+    }
+
+    .detail-desc {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.6;
+      margin-bottom: 18px
+    }
+
+    .detail-desc p {
+      margin-bottom: 8px
+    }
+
+    .detail-desc code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(255, 255, 255, .05);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--accent-2)
+    }
+
+    .detail-desc b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .activity {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px
+    }
+
+    .act {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      color: var(--text-3);
+      line-height: 1.5
+    }
+
+    .act .av-sm {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--ac-1), var(--ac-2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+      margin-top: 1px
+    }
+
+    .act.ai .av-sm {
+      --ac-1: #7170ff;
+      --ac-2: #5e6ad2
+    }
+
+    .act.user .av-sm {
+      --ac-1: #fc7eb6;
+      --ac-2: #f76268
+    }
+
+    .act.teach .av-sm {
+      --ac-1: #f5c976;
+      --ac-2: #e9b341
+    }
+
+    .act-body {
+      flex: 1
+    }
+
+    .act-body b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .act-body .acc {
+      color: var(--accent-2)
+    }
+
+    .act-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-5);
+      letter-spacing: .04em;
+      margin-top: 1px;
+      display: block
+    }
+
+    .comment {
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid var(--line);
+      margin-bottom: 10px
+    }
+
+    .comment-h {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px
+    }
+
+    .comment-name {
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .comment-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-5);
+      margin-left: auto;
+      letter-spacing: .04em
+    }
+
+    .comment-body {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5
+    }
+
+    .comment-body .mention {
+      color: var(--accent-2);
+      font-weight: 500
+    }
+
+    .input-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line-2);
+      transition: border-color .15s
+    }
+
+    .input-bar:focus-within {
+      border-color: var(--accent)
+    }
+
+    .input-bar input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 12.5px;
+      color: var(--text)
+    }
+
+    .input-bar input::placeholder {
+      color: var(--text-4)
+    }
+
+    .input-bar .send {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      cursor: pointer
+    }
+
+    .input-bar .send:hover {
+      background: var(--accent);
+      color: #fff
+    }
+
+    /* VIEWS */
+    [data-view] {
+      display: none;
+      height: 100%;
+      overflow: hidden
+    }
+
+    [data-view].is-active {
+      display: flex;
+      flex-direction: column;
+      animation: fade .25s ease-out
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    /* KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line)
+    }
+
+    @media(max-width:600px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .kpi-cell {
+      padding: 14px 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .kpi-cell:hover {
+      background: rgba(255, 255, 255, .018)
+    }
+
+    .kpi-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-4)
+    }
+
+    .kpi-num {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      line-height: 1;
+      color: var(--text);
+      font-feature-settings: 'tnum' 1
+    }
+
+    .kpi-num small {
+      font-size: .55em;
+      color: var(--text-4);
+      font-weight: 500
+    }
+
+    .kpi-num em {
+      font-style: normal;
+      color: var(--accent-2)
+    }
+
+    .kpi-meta {
+      font-size: 11px;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .kpi-meta .up {
+      color: var(--mint-2)
+    }
+
+    .kpi-meta .dn {
+      color: var(--rose)
+    }
+
+    .dot-bar {
+      height: 3px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-top: 8px
+    }
+
+    .dot-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent-bright);
+      border-radius: 50px;
+      box-shadow: 0 0 8px var(--accent-glow);
+      transition: width 1s var(--ease)
+    }
+
+    /* PAGE WRAPPERS for non-tasks views */
+    .page {
+      padding: 24px 28px 32px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto
+    }
+
+    .page-h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.018em;
+      line-height: 1.1;
+      margin-bottom: 6px
+    }
+
+    .page-h2 em {
+      font-style: normal;
+      color: var(--accent-2)
+    }
+
+    .page-sub {
+      font-size: 13.5px;
+      color: var(--text-3);
+      margin-bottom: 24px
+    }
+
+    .section-h {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      margin: 24px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .section-h .meta {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-4);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: .04em
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 12px;
+      align-items: start
+    }
+
+    .analytics-grid.equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .insight-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .014));
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      animation: panel-in .42s var(--ease) both
+    }
+
+    .insight-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .055), transparent);
+      opacity: 0;
+      transform: translateX(-36%);
+      transition: opacity .28s var(--ease), transform .5s var(--ease);
+      pointer-events: none
+    }
+
+    .insight-panel:hover {
+      border-color: var(--line-3);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .052), rgba(255, 255, 255, .018))
+    }
+
+    .insight-panel:hover::before {
+      opacity: 1;
+      transform: translateX(20%)
+    }
+
+    .insight-panel-h {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px
+    }
+
+    .insight-panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .insight-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .026);
+      color: var(--text-3);
+      font-size: 11px
+    }
+
+    .insight-chip.good {
+      color: var(--mint-2);
+      border-color: rgba(86, 212, 168, .3);
+      background: rgba(86, 212, 168, .08)
+    }
+
+    .insight-chip.hot {
+      color: var(--rose);
+      border-color: rgba(247, 98, 104, .3);
+      background: rgba(247, 98, 104, .08)
+    }
+
+    .skill-map {
+      display: grid;
+      gap: 8px
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 126px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-3)
+    }
+
+    .skill-name {
+      color: var(--text-2);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .lab-meter {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .055);
+      overflow: hidden
+    }
+
+    .lab-meter i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-bright), var(--mint));
+      box-shadow: 0 0 14px rgba(113, 112, 255, .32);
+      transition: width 1s var(--ease)
+    }
+
+    .coach-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 12px
+    }
+
+    .lab-board {
+      min-height: 390px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #07080a;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .lab-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .lab-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .lab-chip {
+      height: 27px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .026);
+      color: var(--text-3);
+      font-size: 12px;
+      transition: background .16s var(--ease), color .16s var(--ease), transform .16s var(--ease)
+    }
+
+    .lab-chip:hover,
+    .lab-chip.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(94, 106, 210, .32);
+      color: var(--accent-2);
+      transform: translateY(-1px)
+    }
+
+    .problem-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: rgba(255, 255, 255, .022)
+    }
+
+    .problem-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px
+    }
+
+    .problem-card p {
+      color: var(--text-3);
+      font-size: 13.5px;
+      line-height: 1.55
+    }
+
+    .formula-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent-2);
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(94, 106, 210, .08)
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .learning-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .024);
+      padding: 12px;
+      min-height: 112px;
+      transition: transform .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease)
+    }
+
+    .learning-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-3);
+      background: rgba(255, 255, 255, .044)
+    }
+
+    .learning-card .num {
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0;
+      margin: 8px 0 5px
+    }
+
+    .learning-card .num em {
+      color: var(--accent-2);
+      font-style: normal
+    }
+
+    .learning-card p {
+      font-size: 12px;
+      color: var(--text-4);
+      line-height: 1.45
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px
+    }
+
+    .memory-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .memory-item {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .022);
+      padding: 10px
+    }
+
+    .memory-day {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-4);
+      letter-spacing: .04em
+    }
+
+    .memory-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .memory-meta {
+      font-size: 12px;
+      color: var(--text-4);
+      margin-top: 2px;
+      line-height: 1.45
+    }
+
+    .study-roadmap {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px
+    }
+
+    .road-step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #07080a;
+      padding: 10px;
+      min-height: 120px
+    }
+
+    .road-step b {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px
+    }
+
+    .road-step span {
+      font-size: 12px;
+      color: var(--text-4);
+      line-height: 1.45
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .evidence-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, .022)
+    }
+
+    .evidence-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px
+    }
+
+    .evidence-card p {
+      font-size: 12px;
+      color: var(--text-4);
+      line-height: 1.45
+    }
+
+    @keyframes panel-in {
+      from { opacity: 0; transform: translateY(10px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media(max-width:980px) {
+      .analytics-grid,
+      .analytics-grid.equal,
+      .coach-grid,
+      .learning-grid,
+      .memory-grid,
+      .study-roadmap,
+      .evidence-grid {
+        grid-template-columns: 1fr
+      }
+
+      .skill-row {
+        grid-template-columns: 102px 1fr 38px
+      }
+    }
+
+    /* CHAT (mentor) */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 22px
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0
+    }
+
+    .chat-msg {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      max-width: 88%
+    }
+
+    .chat-msg.user {
+      background: var(--accent-soft);
+      border: 1px solid rgba(94, 106, 210, .2);
+      align-self: flex-end;
+      color: var(--text)
+    }
+
+    .chat-msg.ai {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line);
+      align-self: flex-start;
+      color: var(--text-2)
+    }
+
+    .chat-msg.ai b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .chat-msg.ai code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(255, 255, 255, .06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-2)
+    }
+
+    .chat-msg.system {
+      background: transparent;
+      border: 1px dashed var(--line-2);
+      font-size: 12px;
+      color: var(--text-4);
+      align-self: center;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .04em
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 8px;
+      padding: 14px 0 22px;
+      align-items: flex-end
+    }
+
+    .chat-input textarea {
+      flex: 1;
+      resize: none;
+      min-height: 44px;
+      max-height: 120px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line-2);
+      font-size: 13.5px;
+      color: var(--text);
+      font-family: inherit;
+      line-height: 1.5;
+      transition: border-color .15s
+    }
+
+    .chat-input textarea:focus {
+      border-color: var(--accent)
+    }
+
+    .chat-suggestions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .chat-sug {
+      padding: 5px 11px;
+      border-radius: 50px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line);
+      color: var(--text-3);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .chat-sug:hover {
+      color: var(--accent-2);
+      border-color: var(--accent);
+      background: var(--accent-soft)
+    }
+
+    /* HEATMAP */
+    .heatmap-wrap {
+      padding: 20px;
+      border-radius: 10px;
+      background: var(--bg-1);
+      border: 1px solid var(--line)
+    }
+
+    .heatmap-wrap-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .heatmap-wrap-h h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.005em
+    }
+
+    .heatmap-wrap-h .legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-4);
+      letter-spacing: .04em
+    }
+
+    .heatmap-wrap-h .legend i {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px
+    }
+
+    .heatmap-wrap-h .legend i:nth-child(1) {
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .heatmap-wrap-h .legend i:nth-child(2) {
+      background: rgba(94, 106, 210, .22)
+    }
+
+    .heatmap-wrap-h .legend i:nth-child(3) {
+      background: rgba(94, 106, 210, .45)
+    }
+
+    .heatmap-wrap-h .legend i:nth-child(4) {
+      background: rgba(94, 106, 210, .7)
+    }
+
+    .heatmap-wrap-h .legend i:nth-child(5) {
+      background: var(--accent-bright);
+      box-shadow: 0 0 6px var(--accent-glow)
+    }
+
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 3px
+    }
+
+    .hm-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, .04);
+      transition: all .15s
+    }
+
+    .hm-cell[data-l="1"] {
+      background: rgba(94, 106, 210, .22)
+    }
+
+    .hm-cell[data-l="2"] {
+      background: rgba(94, 106, 210, .45)
+    }
+
+    .hm-cell[data-l="3"] {
+      background: rgba(94, 106, 210, .7)
+    }
+
+    .hm-cell[data-l="4"] {
+      background: var(--accent-bright);
+      box-shadow: 0 0 6px var(--accent-glow)
+    }
+
+    .hm-cell:hover {
+      transform: scale(1.4);
+      z-index: 2
+    }
+
+    /* PATTERN cards (Brain Diary insights) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 10px
+    }
+
+    .card-block {
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      position: relative;
+      transition: all .2s;
+      cursor: pointer
+    }
+
+    .card-block:hover {
+      border-color: var(--line-2);
+      background: var(--bg-2)
+    }
+
+    .card-block.warn {
+      border-color: rgba(245, 201, 118, .22);
+      background: linear-gradient(180deg, rgba(245, 201, 118, .04), var(--bg-1) 80%)
+    }
+
+    .card-block.bad {
+      border-color: rgba(247, 98, 104, .22);
+      background: linear-gradient(180deg, rgba(247, 98, 104, .05), var(--bg-1) 80%)
+    }
+
+    .card-block-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px
+    }
+
+    .card-block-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-4)
+    }
+
+    .card-block.warn .card-block-tag {
+      color: var(--gold-2)
+    }
+
+    .card-block.bad .card-block-tag {
+      color: var(--rose)
+    }
+
+    .card-block-pct {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.005em;
+      color: var(--accent-2)
+    }
+
+    .card-block.warn .card-block-pct {
+      color: var(--gold-2)
+    }
+
+    .card-block.bad .card-block-pct {
+      color: var(--rose)
+    }
+
+    .card-block h4 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.005em;
+      line-height: 1.3;
+      margin-bottom: 6px
+    }
+
+    .card-block p {
+      font-size: 12.5px;
+      color: var(--text-3);
+      line-height: 1.5
+    }
+
+    .card-block .card-bar {
+      height: 3px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-top: 10px
+    }
+
+    .card-block .card-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent-bright);
+      border-radius: 50px
+    }
+
+    .card-block.warn .card-bar i {
+      background: var(--gold-2)
+    }
+
+    .card-block.bad .card-bar i {
+      background: var(--rose)
+    }
+
+    /* ENT ring + blocks */
+    .ent-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(94, 106, 210, .06), transparent 80%);
+      border: 1px solid rgba(94, 106, 210, .22);
+      border-radius: 14px;
+      margin-bottom: 18px
+    }
+
+    @media(max-width:680px) {
+      .ent-grid {
+        grid-template-columns: 1fr;
+        text-align: center
+      }
+    }
+
+    .ent-ring {
+      width: 128px;
+      height: 128px;
+      position: relative;
+      flex-shrink: 0;
+      margin: 0 auto
+    }
+
+    .ent-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg)
+    }
+
+    .ent-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, .06);
+      stroke-width: 8
+    }
+
+    .ent-ring-fill {
+      fill: none;
+      stroke: url(#entGrad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+      transition: stroke-dashoffset 1.4s var(--ease)
+    }
+
+    .ent-ring-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      line-height: 1
+    }
+
+    .ent-ring-num em {
+      font-style: normal;
+      color: var(--accent-2)
+    }
+
+    .ent-ring-num small {
+      font-size: .4em;
+      color: var(--text-4);
+      margin-top: 2px;
+      font-weight: 500
+    }
+
+    .ent-info-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 6px
+    }
+
+    .ent-info h3 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.018em;
+      line-height: 1.1;
+      margin-bottom: 6px
+    }
+
+    .ent-info h3 em {
+      font-style: normal;
+      color: var(--accent-2)
+    }
+
+    .ent-info p {
+      font-size: 13.5px;
+      color: var(--text-3);
+      line-height: 1.55
+    }
+
+    .ent-info p b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    /* Block rows */
+    .block-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-1);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .block-row:hover {
+      border-color: var(--line-2);
+      background: var(--bg-2)
+    }
+
+    .block-row.bad {
+      border-color: rgba(247, 98, 104, .22);
+      background: linear-gradient(180deg, rgba(247, 98, 104, .04), var(--bg-1) 80%)
+    }
+
+    .block-row.warn {
+      border-color: rgba(245, 201, 118, .22)
+    }
+
+    .block-pct {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--accent-2);
+      font-feature-settings: 'tnum' 1
+    }
+
+    .block-pct.warn {
+      color: var(--gold-2)
+    }
+
+    .block-pct.bad {
+      color: var(--rose)
+    }
+
+    .block-info-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-4)
+    }
+
+    .block-info-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text)
+    }
+
+    .block-info-meta {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 2px
+    }
+
+    .block-pri {
+      padding: 2px 9px;
+      border-radius: 50px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      border: 1px solid var(--line)
+    }
+
+    .block-pri.high {
+      color: var(--rose);
+      border-color: rgba(247, 98, 104, .32);
+      background: rgba(247, 98, 104, .08)
+    }
+
+    .block-pri.med {
+      color: var(--gold-2);
+      border-color: rgba(245, 201, 118, .32);
+      background: rgba(245, 201, 118, .08)
+    }
+
+    .block-bar {
+      width: 80px;
+      height: 4px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 50px;
+      overflow: hidden
+    }
+
+    .block-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent-bright);
+      border-radius: 50px;
+      box-shadow: 0 0 6px var(--accent-glow)
+    }
+
+    .block-row.warn .block-bar i {
+      background: var(--gold-2)
+    }
+
+    .block-row.bad .block-bar i {
+      background: var(--rose)
+    }
+
+    /* Schedule grid */
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .sched-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .sched-row:hover {
+      border-color: var(--line-2);
+      background: var(--bg-2)
+    }
+
+    .sched-row.now {
+      border-color: rgba(245, 201, 118, .32);
+      background: linear-gradient(180deg, rgba(245, 201, 118, .06), var(--bg-1) 80%)
+    }
+
+    .sched-row.done {
+      opacity: .65
+    }
+
+    .sched-time {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.018em;
+      line-height: 1
+    }
+
+    .sched-time small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-4);
+      font-weight: 500;
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .04em
+    }
+
+    .sched-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      margin-bottom: 3px
+    }
+
+    .sched-info-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -.005em
+    }
+
+    .sched-info-meta {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .04em
+    }
+
+    .sched-status {
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--mint-2);
+      background: rgba(86, 212, 168, .12);
+      border: 1px solid rgba(86, 212, 168, .22)
+    }
+
+    .sched-status.now {
+      color: var(--gold-2);
+      background: rgba(245, 201, 118, .12);
+      border-color: rgba(245, 201, 118, .22)
+    }
+
+    .sched-status.next {
+      color: var(--text-4);
+      background: rgba(255, 255, 255, .04);
+      border-color: var(--line)
+    }
+
+    /* Library */
+    .lib-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all .15s;
+      margin-bottom: 8px
+    }
+
+    .lib-row:hover {
+      border-color: var(--line-2);
+      background: var(--bg-2)
+    }
+
+    .lib-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -.005em
+    }
+
+    .lib-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+      text-align: right;
+      font-weight: 500
+    }
+
+    .lib-meta b {
+      color: var(--text-2);
+      font-weight: 500
+    }
+
+    /* Goals */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px
+    }
+
+    .goal-card {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .goal-card:hover {
+      border-color: var(--line-2);
+      background: var(--bg-2);
+      transform: translateY(-1px)
+    }
+
+    .goal-card-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 10px
+    }
+
+    .goal-card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent-2)
+    }
+
+    .goal-card-pct {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--text);
+      font-feature-settings: 'tnum' 1
+    }
+
+    .goal-card-pct em {
+      font-style: normal;
+      color: var(--accent-2)
+    }
+
+    .goal-card h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -.005em;
+      line-height: 1.3;
+      margin-bottom: 5px
+    }
+
+    .goal-card p {
+      font-size: 12.5px;
+      color: var(--text-3);
+      line-height: 1.5
+    }
+
+    .goal-card-bar {
+      margin-top: 14px;
+      height: 4px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 50px;
+      overflow: hidden
+    }
+
+    .goal-card-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent-bright);
+      border-radius: 50px;
+      box-shadow: 0 0 6px var(--accent-glow)
+    }
+
+    /* Leaderboard */
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .tbl thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .012)
+    }
+
+    .tbl tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .tbl tbody tr:last-child td {
+      border-bottom: 0
+    }
+
+    .tbl tbody tr:hover td {
+      background: rgba(255, 255, 255, .018)
+    }
+
+    .tbl tbody tr.you {
+      background: rgba(94, 106, 210, .08)
+    }
+
+    .tbl tbody tr.you td {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .tbl .rank {
+      font-weight: 600;
+      width: 40px;
+      color: var(--text-3)
+    }
+
+    .tbl .rank.medal {
+      font-size: 18px
+    }
+
+    .tbl .name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--text-2)
+    }
+
+    .tbl .av-tbl {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--av-c1, #7170ff), var(--av-c2, #5e6ad2));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18)
+    }
+
+    .tbl .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-feature-settings: 'tnum' 1
+    }
+
+    /* Settings */
+    .settings-section {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      margin-bottom: 14px
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .settings-row:last-child {
+      border-bottom: 0
+    }
+
+    .settings-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-4)
+    }
+
+    .settings-val .v {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text)
+    }
+
+    .settings-val .d {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 2px;
+      font-weight: 400
+    }
+
+    .settings-row select,
+    .settings-row input[type="text"] {
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line-2);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text);
+      min-width: 220px;
+      transition: border-color .15s;
+      font-family: inherit
+    }
+
+    .settings-row select:focus,
+    .settings-row input[type="text"]:focus {
+      border-color: var(--accent)
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      cursor: pointer
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .toggle .sl {
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .08);
+      transition: .2s
+    }
+
+    .toggle .sl::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: .2s
+    }
+
+    .toggle input:checked+.sl {
+      background: var(--accent)
+    }
+
+    .toggle input:checked+.sl::before {
+      transform: translateX(16px)
+    }
+  </style>
+</head>
+
+<body class="sm-platform sm-student sm-shell">
+
+<nav class="sm-nav">
+  <div class="sm-nav-inner">
+    <a href="index.html" class="sm-nav-brand"><div class="sm-nav-mark">SM</div><div class="sm-nav-title">Student <span>· Workspace</span></div></a>
+    <div class="sm-nav-links">
+      <a href="index.html" class="sm-nav-link">Хаб</a>
+      <a href="linear.html" class="sm-nav-link is-active">Workspace</a>
+      <a href="app.html" class="sm-nav-link">Кабинет</a>
+      <a href="mobile.html" class="sm-nav-link">Mobile</a>
+    </div>
+    <a href="../index.html" class="sm-nav-home">⌂</a>
+  </div>
+</nav>
+
+  <div class="bg-noise"></div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="entGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7170ff" />
+        <stop offset="1" stop-color="#fc7eb6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app">
+
+    <!-- TOPBAR -->
+    <div class="top">
+      <div class="top-l">
+        <a href="index.html" style="display:flex;align-items:center;gap:8px;color:inherit">
+          <div class="brand-mark">SM</div>
+          <span class="brand-name">11Б · Workspace</span>
+          <span class="brand-arrow">▾</span>
+        </a>
+      </div>
+      <div class="top-c">
+        <div class="crumb">
+          <span>11Б</span>
+          <span class="crumb-sep">›</span>
+          <span class="crumb-here" id="crumbHere">My tasks</span>
+        </div>
+      </div>
+      <div class="top-search">
+        <span style="font-size:12px;color:var(--text-4)">⌕</span>
+        <input type="text" placeholder="Найти задачу, тему или ученика…" id="topSearch">
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="top-r">
+        <button class="icon-btn">⊙</button>
+        <button class="icon-btn">?</button>
+        <div class="av">А</div>
+      </div>
+    </div>
+
+    <!-- ASIDE -->
+    <aside class="aside">
+      <div class="workspace">
+        <div class="workspace-mark">11Б</div>
+        <div class="workspace-info">
+          <div class="workspace-name">Алихан Серикулы</div>
+          <div class="workspace-plan">FREE · 11Б · ШКОЛА №48</div>
+        </div>
+        <span class="arrow">▾</span>
+      </div>
+
+      <div class="aside-section" style="padding-top:0">
+        <button class="nav-item is-active" data-tab="tasks"><span class="ic">▤</span><span class="lbl">Мои
+            задачи</span><span class="badge">9</span></button>
+        <button class="nav-item" data-tab="mentor"><span class="ic">⌬</span><span
+            class="lbl">AI-наставник</span></button>
+        <button class="nav-item" data-tab="diary"><span class="ic">⊙</span><span class="lbl">Brain Diary</span></button>
+        <button class="nav-item" data-tab="ent"><span class="ic">◆</span><span class="lbl">ЕНТ</span><span class="badge"
+            style="background:rgba(247,98,104,.16);color:#ff8a8e">D-42</span></button>
+        <button class="nav-item" data-tab="analytics"><span class="ic">◌</span><span class="lbl">Analytics</span><span
+            class="badge">live</span></button>
+      </div>
+
+      <div class="aside-section">
+        <div class="aside-section-h"><span>Workspace</span><span class="add">+</span></div>
+        <button class="nav-item" data-tab="workshop"><span class="ic">✎</span><span
+            class="lbl">Workshop</span><span class="badge">new</span></button>
+        <button class="nav-item" data-tab="study"><span class="ic">⌁</span><span
+            class="lbl">Study Lab</span><span class="badge">12</span></button>
+        <button class="nav-item" data-tab="schedule"><span class="ic">⌘</span><span
+            class="lbl">Расписание</span></button>
+        <button class="nav-item" data-tab="library"><span class="ic">▥</span><span
+            class="lbl">Библиотека</span></button>
+        <button class="nav-item" data-tab="goals"><span class="ic">◇</span><span class="lbl">Цели</span><span
+            class="badge">4</span></button>
+        <button class="nav-item" data-tab="leaderboard"><span class="ic">★</span><span
+            class="lbl">Лидерборд</span></button>
+      </div>
+
+      <div class="aside-section">
+        <div class="aside-section-h"><span>Predmety</span><span class="add">+</span></div>
+        <button class="nav-item"><span class="ic" style="color:var(--blue)">●</span><span
+            class="lbl">Алгебра</span><span class="badge">3</span></button>
+        <button class="nav-item"><span class="ic" style="color:var(--mint)">●</span><span
+            class="lbl">Геометрия</span></button>
+        <button class="nav-item"><span class="ic" style="color:var(--pink)">●</span><span class="lbl">История
+            КЗ</span><span class="badge">2</span></button>
+        <button class="nav-item"><span class="ic" style="color:var(--gold-2)">●</span><span class="lbl">Қазақ
+            тілі</span></button>
+        <button class="nav-item"><span class="ic" style="color:var(--plum)">●</span><span
+            class="lbl">Литература</span></button>
+      </div>
+
+      <div class="aside-section" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">
+        <button class="nav-item" data-tab="settings"><span class="ic">⚙</span><span
+            class="lbl">Настройки</span></button>
+        <a class="nav-item" href="app.html"><span class="ic">⊞</span><span class="lbl">Кабинет</span></a>
+        <a class="nav-item" href="index.html"><span class="ic">◈</span><span class="lbl">Student OS</span></a>
+        <a class="nav-item" href="../index.html"><span class="ic">←</span><span class="lbl">Лендинг</span></a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TASKS VIEW -->
+      <div data-view="tasks" class="is-active">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar">
+              <button class="tab is-active">Все</button>
+              <button class="tab">Активные</button>
+              <button class="tab">Готовые</button>
+            </div>
+            <button class="filter-btn"><span class="ic">▽</span>Фильтр</button>
+            <button class="filter-btn">Группировка: <b>статус</b></button>
+          </div>
+          <div class="main-bar-r">
+            <button class="filter-btn"><span class="ic">⇅</span>Сортировать</button>
+            <button class="btn-primary"><span style="font-weight:600">+</span>Создать</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-tag">прогноз ЕНТ</div>
+            <div class="kpi-num"><em>128</em><small>/140</small></div>
+            <div class="kpi-meta"><span class="up">↑ +6</span> за неделю</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-tag">серия</div>
+            <div class="kpi-num">21<small> дн</small></div>
+            <div class="kpi-meta"><span class="up">↑</span> личный рекорд</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-tag">точность</div>
+            <div class="kpi-num">87<small>%</small></div>
+            <div class="kpi-meta"><span class="up">↑ +12%</span> мес.</div>
+            <div class="dot-bar"><i style="width:87%"></i></div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-tag">всего пройдено</div>
+            <div class="kpi-num">142</div>
+            <div class="kpi-meta">↑ +12 эту неделю</div>
+          </div>
+        </div>
+
+        <div class="main-scroll">
+          <div class="group progress">
+            <div class="group-h"><span class="caret">▾</span><span class="status-dot"></span><span class="name">В
+                работе</span><span class="count">2</span></div>
+            <div class="rows">
+              <button class="row is-selected" data-task="MAT-2703">
+                <span class="row-prio urgent"><i></i><i></i><i></i></span>
+                <span class="row-id">MAT-2703</span>
+                <span class="row-status progress"></span>
+                <span class="row-title"><b>Производная — применение к экстремумам</b><span class="pre">· фокус-тема
+                    дня</span></span>
+                <span class="row-tags"><span class="row-tag math">алгебра</span><span
+                    class="row-tag ent">ЕНТ</span></span>
+                <span class="row-due urgent">сегодня</span>
+                <span class="row-av ai">⌬</span>
+              </button>
+              <button class="row" data-task="KZ-1924">
+                <span class="row-prio high"><i></i><i></i><i></i></span>
+                <span class="row-id">KZ-1924</span>
+                <span class="row-status progress"></span>
+                <span class="row-title"><b>Шығармашылық жұмыс</b><span class="pre">· «Менің мектебім», 200
+                    слов</span></span>
+                <span class="row-tags"><span class="row-tag kz">қазақ</span></span>
+                <span class="row-due">завтра</span>
+                <span class="row-av teach">А</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group todo">
+            <div class="group-h"><span class="caret">▾</span><span class="status-dot"></span><span class="name">К
+                сделать</span><span class="count">3</span></div>
+            <div class="rows">
+              <button class="row" data-task="HIS-2014">
+                <span class="row-prio med"><i></i><i></i><i></i></span>
+                <span class="row-id">HIS-2014</span>
+                <span class="row-status todo"></span>
+                <span class="row-title"><b>Казахско-джунгарские войны</b><span class="pre">· разбор слабого блока
+                    (62%)</span></span>
+                <span class="row-tags"><span class="row-tag hist">история КЗ</span><span
+                    class="row-tag ent">ЕНТ</span></span>
+                <span class="row-due soon">пятница</span>
+                <span class="row-av ai">⌬</span>
+              </button>
+              <button class="row" data-task="MAT-2691">
+                <span class="row-prio low"><i></i><i></i><i></i></span>
+                <span class="row-id">MAT-2691</span>
+                <span class="row-status todo"></span>
+                <span class="row-title"><b>Логарифмы — повторить свойства</b><span class="pre">· точность
+                    78%</span></span>
+                <span class="row-tags"><span class="row-tag math">алгебра</span></span>
+                <span class="row-due">3 мая</span>
+                <span class="row-av user">А</span>
+              </button>
+              <button class="row" data-task="LIT-1108">
+                <span class="row-prio no"><i></i><i></i><i></i></span>
+                <span class="row-id">LIT-1108</span>
+                <span class="row-status todo"></span>
+                <span class="row-title"><b>Эссе по «Абай жолы»</b><span class="pre">· 600 слов</span></span>
+                <span class="row-tags"><span class="row-tag lit">лит-ра</span></span>
+                <span class="row-due">8 мая</span>
+                <span class="row-av user">А</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group review">
+            <div class="group-h"><span class="caret">▾</span><span class="status-dot"></span><span class="name">На
+                проверке</span><span class="count">2</span></div>
+            <div class="rows">
+              <button class="row">
+                <span class="row-prio high"><i></i><i></i><i></i></span>
+                <span class="row-id">HIS-1998</span>
+                <span class="row-status review"></span>
+                <span class="row-title"><b>Эссе · Казахское ханство XV–XVII вв.</b></span>
+                <span class="row-tags"><span class="row-tag hist">история КЗ</span></span>
+                <span class="row-due done">сдано</span>
+                <span class="row-av teach">А</span>
+              </button>
+              <button class="row">
+                <span class="row-prio med"><i></i><i></i><i></i></span>
+                <span class="row-id">GEO-552</span>
+                <span class="row-status review"></span>
+                <span class="row-title"><b>Стереометрия · домашнее</b><span class="pre">· 6 задач</span></span>
+                <span class="row-tags"><span class="row-tag geom">геометрия</span></span>
+                <span class="row-due done">сдано</span>
+                <span class="row-av teach">А</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group done">
+            <div class="group-h"><span class="caret">▾</span><span class="status-dot"></span><span
+                class="name">Готово</span><span class="count">12</span></div>
+            <div class="rows">
+              <button class="row" style="opacity:.7">
+                <span class="row-prio low"><i></i><i></i><i></i></span>
+                <span class="row-id">MAT-2680</span>
+                <span class="row-status done"></span>
+                <span class="row-title">Производная — повторение</span>
+                <span class="row-tags"><span class="row-tag math">алгебра</span></span>
+                <span class="row-due done">87%</span>
+                <span class="row-av ai">⌬</span>
+              </button>
+              <button class="row" style="opacity:.7">
+                <span class="row-prio no"><i></i><i></i><i></i></span>
+                <span class="row-id">KZ-1888</span>
+                <span class="row-status done"></span>
+                <span class="row-title">Жұрнақ -лық/-лік · упражнения</span>
+                <span class="row-tags"><span class="row-tag kz">қазақ</span></span>
+                <span class="row-due done">100%</span>
+                <span class="row-av user">А</span>
+              </button>
+              <button class="row" style="opacity:.7">
+                <span class="row-prio low"><i></i><i></i><i></i></span>
+                <span class="row-id">GEO-540</span>
+                <span class="row-status done"></span>
+                <span class="row-title">Объёмы тел вращения · контрольная</span>
+                <span class="row-tags"><span class="row-tag geom">геометрия</span></span>
+                <span class="row-due done">5/5</span>
+                <span class="row-av teach">А</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI MENTOR -->
+      <div data-view="mentor">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <span style="font-weight:600;display:flex;align-items:center;gap:8px"><span
+                style="width:18px;height:18px;border-radius:5px;background:var(--accent-soft);color:var(--accent-2);display:inline-flex;align-items:center;justify-content:center;font-size:11px">⌬</span>
+              AI-наставник <span style="color:var(--text-4);font-weight:400;font-size:12px">· Claude · видит твой Brain
+                Diary</span></span>
+          </div>
+          <div class="main-bar-r">
+            <button class="filter-btn">Очистить</button>
+          </div>
+        </div>
+        <div class="chat-wrap">
+          <div class="chat-log" id="chatLog">
+            <div class="chat-msg system">сессия открыта · готов помочь с производной, экстремумами и любым вопросом по
+              учёбе</div>
+            <div class="chat-msg ai">Привет, Алихан! Я заметил <b>повторяющуюся ошибку</b> — путаешь знак второй
+              производной при определении экстремумов. Хочешь сегодня закроем эту тему за <b>25 минут</b>? Разберём
+              <code>3 задачи из ЕНТ-2024</code>.</div>
+          </div>
+          <div class="chat-suggestions">
+            <button class="chat-sug" data-q="Объясни как определить максимум через вторую производную">📐 Объясни
+              экстремумы</button>
+            <button class="chat-sug" data-q="Дай 3 задачи на производную с решениями">🎯 3 задачи на разогрев</button>
+            <button class="chat-sug" data-q="Какую слабую тему мне сейчас стоит подтянуть для ЕНТ?">🧠 Где мои
+              пробелы?</button>
+            <button class="chat-sug" data-q="Сделай мне mock-тест по тригонометрии · 5 заданий">📝 Mock-тест</button>
+            <button class="chat-sug" data-q="Тауке хан и Тауекел хан — как их не путать?">🇰🇿 История КЗ</button>
+          </div>
+          <div class="chat-input">
+            <textarea id="chatInput" placeholder="Спроси что угодно… (Enter — отправить, Shift+Enter — новая строка)"
+              rows="1"></textarea>
+            <button class="btn-primary" id="chatSend" style="height:44px;padding:0 16px"><span>Отправить</span><span
+                style="font-weight:600">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRAIN DIARY -->
+      <div data-view="diary">
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Brain <em>Diary</em></h2>
+            <p class="page-sub">AI помнит каждый твой шаг. <b>142 урока</b> · <b>38 ошибок разобрано</b> · <b>21
+                день</b> подряд без пропуска.</p>
+
+            <div class="kpi-strip"
+              style="border-radius:10px;border:1px solid var(--line);overflow:hidden;border-bottom:1px solid var(--line)">
+              <div class="kpi-cell">
+                <div class="kpi-tag">уроки</div>
+                <div class="kpi-num">142</div>
+                <div class="kpi-meta"><span class="up">↑ +12 нед.</span></div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-tag">точность</div>
+                <div class="kpi-num">87<small>%</small></div>
+                <div class="kpi-meta"><span class="up">↑ +12% мес.</span></div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-tag">серия</div>
+                <div class="kpi-num">21<small>дн</small></div>
+                <div class="kpi-meta"><span class="up">↑ рекорд</span></div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-tag">разобрано</div>
+                <div class="kpi-num">38</div>
+                <div class="kpi-meta">ошибок с AI</div>
+              </div>
+            </div>
+
+            <div class="section-h">Активность · 20 недель <span class="meta">каждая клетка — день</span></div>
+            <div class="heatmap-wrap">
+              <div class="heatmap-wrap-h">
+                <h3>Серия <em style="color:var(--accent-2);font-style:normal">21 день</em> подряд</h3>
+                <div class="legend"><span>меньше</span><i></i><i></i><i></i><i></i><i></i><span>больше</span></div>
+              </div>
+              <div class="heatmap" id="diaryHm"></div>
+            </div>
+
+            <div class="section-h">AI обнаружил паттерны <span class="meta">3 активных</span></div>
+            <div class="cards-grid">
+              <div class="card-block bad">
+                <div class="card-block-h">
+                  <span class="card-block-tag">приоритет 01</span>
+                  <span class="card-block-pct">62%</span>
+                </div>
+                <h4>Производная → знак второй</h4>
+                <p>Перепутал знак <code
+                    style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,255,255,.06);padding:0 4px;border-radius:3px">f''(x)</code>
+                  в задачах на экстремумы. AI разобрал 3 раза — паттерн сохраняется.</p>
+                <div class="card-bar"><i style="width:62%"></i></div>
+              </div>
+              <div class="card-block warn">
+                <div class="card-block-h">
+                  <span class="card-block-tag">приоритет 02</span>
+                  <span class="card-block-pct">73%</span>
+                </div>
+                <h4>Хронология ханств КЗ</h4>
+                <p>Путаешь Тауке-хана и Тауекел-хана. AI дал мнемонику: «<b>Тауке = закон</b>, <b>Тауекел = война</b>».
+                </p>
+                <div class="card-bar"><i style="width:73%"></i></div>
+              </div>
+              <div class="card-block">
+                <div class="card-block-h">
+                  <span class="card-block-tag">закрыто</span>
+                  <span class="card-block-pct">100%</span>
+                </div>
+                <h4>Жұрнақ -лық / -лік</h4>
+                <p>Тема закрыта · 5 правильных подряд · AI больше не подсвечивает.</p>
+                <div class="card-bar"><i style="width:100%"></i></div>
+              </div>
+            </div>
+
+            <div class="section-h">Последние ошибки <span class="meta">авто-фиксация</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="block-row warn">
+                <div class="block-pct warn">!</div>
+                <div>
+                  <div class="block-info-tag">Math · 2 дня назад</div>
+                  <div class="block-info-title">Производная — применение к экстремумам</div>
+                  <div class="block-info-meta">перепутал знак f''(x) → принял минимум за максимум</div>
+                </div><span class="block-pri high">P1</span>
+                <div class="block-bar"><i style="width:62%"></i></div>
+              </div>
+              <div class="block-row warn">
+                <div class="block-pct warn">!</div>
+                <div>
+                  <div class="block-info-tag">Hist · 5 дней назад</div>
+                  <div class="block-info-title">Тауке хан vs Тауекел хан</div>
+                  <div class="block-info-meta">путаница в датах · AI напомнил мнемонику</div>
+                </div><span class="block-pri med">P2</span>
+                <div class="block-bar"><i style="width:73%"></i></div>
+              </div>
+              <div class="block-row">
+                <div class="block-pct">✓</div>
+                <div>
+                  <div class="block-info-tag">KZ · 7 дней назад</div>
+                  <div class="block-info-title">Жұрнақ -лық/-лік</div>
+                  <div class="block-info-meta">5 правильных подряд · закрыто</div>
+                </div><span class="block-pri">—</span>
+                <div class="block-bar"><i style="width:100%"></i></div>
+              </div>
+            </div>
+
+            <div class="section-h">Память AI · что система знает обо мне <span class="meta">обновляется после каждой сессии</span></div>
+            <div class="learning-grid">
+              <div class="learning-card"><div class="card-block-tag">стиль</div><div class="num">visual</div><p>лучше запоминаешь через графики, короткие схемы и разбор ошибки.</p></div>
+              <div class="learning-card"><div class="card-block-tag">темп</div><div class="num"><em>25</em>м</div><p>идеальная сессия: 5 мин теория, 15 мин практика, 5 мин review.</p></div>
+              <div class="learning-card"><div class="card-block-tag">риск</div><div class="num">3</div><p>активные темы с вероятностью повторной ошибки выше 30%.</p></div>
+              <div class="learning-card"><div class="card-block-tag">мотивация</div><div class="num">132+</div><p>главная цель ЕНТ; всё ранжируется по влиянию на прогноз.</p></div>
+            </div>
+
+            <div class="section-h">Хронология понимания <span class="meta">evidence trail</span></div>
+            <div class="memory-grid">
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Что изменилось в голове</div><span class="insight-chip">timeline</span></div>
+                <div class="memory-timeline">
+                  <div class="memory-item"><span class="memory-day">сегодня</span><div><div class="memory-title">Понял связь f''(x) и формы графика</div><div class="memory-meta">объяснил правило своими словами, но ошибся на одном корне</div></div><span class="insight-chip hot">repeat</span></div>
+                  <div class="memory-item"><span class="memory-day">вчера</span><div><div class="memory-title">История КЗ: Тауке vs Тауекел</div><div class="memory-meta">мнемоника сработала в 6/7 карточках</div></div><span class="insight-chip">SRS</span></div>
+                  <div class="memory-item"><span class="memory-day">пн</span><div><div class="memory-title">Логарифмы закрыты</div><div class="memory-meta">5 правильных подряд, тема перешла в поддерживающее повторение</div></div><span class="insight-chip good">closed</span></div>
+                </div>
+              </div>
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Повторения</div><span class="insight-chip hot">next 48h</span></div>
+                <div class="skill-map">
+                  <div class="skill-row"><span class="skill-name">Производная</span><span class="lab-meter"><i style="width:35%"></i></span><b>D+1</b></div>
+                  <div class="skill-row"><span class="skill-name">Ханства КЗ</span><span class="lab-meter"><i style="width:62%"></i></span><b>D+3</b></div>
+                  <div class="skill-row"><span class="skill-name">Логарифмы</span><span class="lab-meter"><i style="width:88%"></i></span><b>D+7</b></div>
+                  <div class="skill-row"><span class="skill-name">Қазақ морф.</span><span class="lab-meter"><i style="width:72%"></i></span><b>D+5</b></div>
+                </div>
+                <p class="page-sub" style="margin:12px 0 0">AI не даёт теме «исчезнуть»: возвращает её до того, как ты забудешь.</p>
+              </div>
+            </div>
+
+            <div class="section-h">Доказательства прогресса <span class="meta">можно показать учителю/родителю</span></div>
+            <div class="evidence-grid">
+              <div class="evidence-card"><h3>До / после</h3><p>Производная: точность выросла с 54% до 73%, осталось закрепить знак второй производной.</p></div>
+              <div class="evidence-card"><h3>Мои объяснения</h3><p>Сохранены 12 голосовых/текстовых объяснений, где ты формулируешь правило своими словами.</p></div>
+              <div class="evidence-card"><h3>Портфолио работ</h3><p>Эссе, mock-тесты и задачи связаны с конкретными навыками и датой улучшения.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENT VIEW -->
+      <div data-view="ent">
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">ЕНТ · до экзамена <em>42 дня</em></h2>
+            <p class="page-sub">Текущий прогноз: <b>128/140</b> · Цель: <b>132+</b> · ±2 балла к финальному (12К
+              калибровочных ЕНТ).</p>
+
+            <div class="ent-grid">
+              <div class="ent-ring">
+                <svg viewBox="0 0 128 128">
+                  <circle class="ent-ring-bg" cx="64" cy="64" r="54" />
+                  <circle class="ent-ring-fill" id="entRing" cx="64" cy="64" r="54" stroke-dasharray="339"
+                    stroke-dashoffset="339" />
+                </svg>
+                <div class="ent-ring-num"><em>128</em><small>/ 140</small></div>
+              </div>
+              <div class="ent-info">
+                <div class="ent-info-tag">прогноз ЕНТ · live</div>
+                <h3>Bayesian-модель: <em>+4 до цели</em></h3>
+                <p>За последнюю неделю прогноз поднялся на <b>+6 баллов</b>. Если темп сохранится, цель <b>132+</b>
+                  достижима за <b>14 дней</b>. Главный фактор роста — закрытие пробелов в «производной».</p>
+              </div>
+            </div>
+
+            <div class="kpi-strip"
+              style="border-radius:10px;border:1px solid var(--line);overflow:hidden;border-bottom:1px solid var(--line)">
+              <div class="kpi-cell">
+                <div class="kpi-tag">mock-тестов</div>
+                <div class="kpi-num">7</div>
+                <div class="kpi-meta">пройдено</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-tag">лучший</div>
+                <div class="kpi-num">132</div>
+                <div class="kpi-meta">22 апр</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-tag">средний</div>
+                <div class="kpi-num">126</div>
+                <div class="kpi-meta">по 7 mock</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-tag">до цели</div>
+                <div class="kpi-num">+4</div>
+                <div class="kpi-meta"><span class="up">↑ ≈14 дней</span></div>
+              </div>
+            </div>
+
+            <div class="section-h">Блоки ЕНТ <span class="meta">по точности</span></div>
+            <div>
+              <div class="block-row">
+                <div class="block-pct">87<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+                <div>
+                  <div class="block-info-tag">блок 01</div>
+                  <div class="block-info-title">Математическая грамотность</div>
+                  <div class="block-info-meta">арифметика, проценты, проценты с банком</div>
+                </div><span class="block-pri">сильный</span>
+                <div class="block-bar"><i style="width:87%"></i></div>
+              </div>
+              <div class="block-row">
+                <div class="block-pct">84<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+                <div>
+                  <div class="block-info-tag">блок 02</div>
+                  <div class="block-info-title">Грамотность чтения</div>
+                  <div class="block-info-meta">понимание текста · логические выводы</div>
+                </div><span class="block-pri">стабильный</span>
+                <div class="block-bar"><i style="width:84%"></i></div>
+              </div>
+              <div class="block-row warn">
+                <div class="block-pct warn">73<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+                <div>
+                  <div class="block-info-tag">блок 03</div>
+                  <div class="block-info-title">Алгебра · профильная</div>
+                  <div class="block-info-meta">производная: знак второй, экстремумы</div>
+                </div><span class="block-pri med">P2</span>
+                <div class="block-bar"><i style="width:73%"></i></div>
+              </div>
+              <div class="block-row bad">
+                <div class="block-pct bad">62<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+                <div>
+                  <div class="block-info-tag">блок 04</div>
+                  <div class="block-info-title">История Казахстана</div>
+                  <div class="block-info-meta">казахско-джунгарские войны · хронология ханств</div>
+                </div><span class="block-pri high">P1</span>
+                <div class="block-bar"><i style="width:62%"></i></div>
+              </div>
+              <div class="block-row">
+                <div class="block-pct">89<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+                <div>
+                  <div class="block-info-tag">блок 05</div>
+                  <div class="block-info-title">Геометрия</div>
+                  <div class="block-info-meta">стереометрия · в норме · повторение 1×/нед</div>
+                </div><span class="block-pri">сильный</span>
+                <div class="block-bar"><i style="width:89%"></i></div>
+              </div>
+              <div class="block-row">
+                <div class="block-pct">85<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+                <div>
+                  <div class="block-info-tag">блок 06</div>
+                  <div class="block-info-title">Қазақ тілі</div>
+                  <div class="block-info-meta">морфология · стабильный</div>
+                </div><span class="block-pri">стабильный</span>
+                <div class="block-bar"><i style="width:85%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS VIEW -->
+      <div data-view="analytics">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar" id="anModeTabs">
+              <button class="tab is-active" data-an-mode="live">Live</button>
+              <button class="tab" data-an-mode="topics">Темы</button>
+              <button class="tab" data-an-mode="time">Время</button>
+              <button class="tab" data-an-mode="forecast">Прогноз</button>
+            </div>
+            <div class="an-period" id="anPeriod">
+              <button class="is-active" data-an-period="7">7д</button>
+              <button data-an-period="30">30д</button>
+              <button data-an-period="90">90д</button>
+              <button data-an-period="all">all</button>
+            </div>
+          </div>
+          <div class="main-bar-r">
+            <button class="filter-btn" id="anCompare">Сравнить с 11Б</button>
+            <button class="btn-primary" id="anUpdate">Обновить план</button>
+          </div>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-tag">learning velocity</div>
+            <div class="kpi-num"><em id="kpiVel">1.34</em><small>x</small></div>
+            <div class="kpi-meta"><span class="up">↑ +0.18</span> за 2 недели</div>
+            <div class="kpi-spark mint" id="sparkVel"></div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-tag">mastery</div>
+            <div class="kpi-num"><span id="kpiMast">87</span><small>%</small></div>
+            <div class="kpi-meta">142 урока в модели</div>
+            <div class="kpi-spark" id="sparkMast"></div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-tag">risk debt</div>
+            <div class="kpi-num"><em id="kpiRisk">3</em><small> темы</small></div>
+            <div class="kpi-meta"><span class="dn">P1</span> производная</div>
+            <div class="kpi-spark rose" id="sparkRisk"></div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-tag">next score</div>
+            <div class="kpi-num"><em id="kpiScore">131</em><small>/140</small></div>
+            <div class="kpi-meta"><span class="up">↑ +3</span> если закрыть P1</div>
+            <div class="kpi-spark gold" id="sparkScore"></div>
+          </div>
+        </div>
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Personal <em>analytics</em></h2>
+            <p class="page-sub">Инженерный вид прогресса: скорость обучения, слабые темы, прогноз ЕНТ и конкретный план на сегодня. <span id="anPeriodLabel" style="color:var(--text-2)">период: 7 дней</span>.</p>
+
+            <div class="an-tabs is-active" data-an-panel="live">
+            <div class="analytics-grid">
+              <div class="insight-panel">
+                <div class="insight-panel-h">
+                  <div>
+                    <div class="section-h" style="margin:0 0 4px">decision queue</div>
+                    <div class="insight-panel-title">Что даст максимум баллов</div>
+                  </div>
+                  <span class="insight-chip hot">3 actions</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div class="block-row bad">
+                    <div class="block-pct bad">!</div>
+                    <div><div class="block-info-tag">P1 · +3 балла</div><div class="block-info-title">Производная: знак второй производной</div><div class="block-info-meta">25 минут workshop · 3 задачи · exit ticket</div></div>
+                    <span class="block-pri high">now</span>
+                    <div class="block-bar"><i style="width:62%"></i></div>
+                  </div>
+                  <div class="block-row warn">
+                    <div class="block-pct warn">2</div>
+                    <div><div class="block-info-tag">P2 · +1.4 балла</div><div class="block-info-title">История КЗ: хронология ханств</div><div class="block-info-meta">мнемоника + 7 карточек повторения</div></div>
+                    <span class="block-pri med">15m</span>
+                    <div class="block-bar"><i style="width:73%"></i></div>
+                  </div>
+                  <div class="block-row">
+                    <div class="block-pct">✓</div>
+                    <div><div class="block-info-tag">закрыто</div><div class="block-info-title">Жұрнақ -лық / -лік</div><div class="block-info-meta">5 правильных подряд · AI снял из риска</div></div>
+                    <span class="block-pri">ok</span>
+                    <div class="block-bar"><i style="width:100%"></i></div>
+                  </div>
+                </div>
+              </div>
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Skill map</div><span class="insight-chip">live</span></div>
+                <div class="skill-map">
+                  <div class="skill-row"><span class="skill-name">Алгебра</span><span class="lab-meter"><i style="width:89%"></i></span><b>89%</b></div>
+                  <div class="skill-row"><span class="skill-name">Геометрия</span><span class="lab-meter"><i style="width:84%"></i></span><b>84%</b></div>
+                  <div class="skill-row"><span class="skill-name">История КЗ</span><span class="lab-meter"><i style="width:76%"></i></span><b>76%</b></div>
+                  <div class="skill-row"><span class="skill-name">Қазақ тілі</span><span class="lab-meter"><i style="width:85%"></i></span><b>85%</b></div>
+                  <div class="skill-row"><span class="skill-name">Литература</span><span class="lab-meter"><i style="width:79%"></i></span><b>79%</b></div>
+                </div>
+                <div class="section-h">model note <span class="meta">Bayesian forecast</span></div>
+                <p class="page-sub" style="margin:0">Если сегодня закрыть производную, вероятность результата <b>132+</b> вырастает с <b>61%</b> до <b>74%</b>.</p>
+              </div>
+            </div>
+            <div class="section-h">Распределение усилий <span class="meta">последние 7 дней</span></div>
+            <div class="analytics-grid equal">
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Time budget</div><span class="insight-chip good">balanced</span></div>
+                <div class="skill-map">
+                  <div class="skill-row"><span class="skill-name">AI practice</span><span class="lab-meter"><i style="width:42%"></i></span><b>6.2ч</b></div>
+                  <div class="skill-row"><span class="skill-name">Домашка</span><span class="lab-meter"><i style="width:28%"></i></span><b>4.1ч</b></div>
+                  <div class="skill-row"><span class="skill-name">Mock tests</span><span class="lab-meter"><i style="width:18%"></i></span><b>2.7ч</b></div>
+                  <div class="skill-row"><span class="skill-name">Ошибки</span><span class="lab-meter"><i style="width:12%"></i></span><b>1.8ч</b></div>
+                </div>
+              </div>
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">AI coach experiments</div><span class="insight-chip">A/B</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div class="problem-card"><h3>Лучший формат</h3><p>Короткая теория → 3 задачи → объяснить ошибку своими словами. Даёт +18% retention.</p></div>
+                  <div class="problem-card"><h3>Что убрать</h3><p>Длинные видео перед практикой снижают завершение сессии на 23%.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="section-h">Learning OS · широкий контур <span class="meta">план, прогноз, доказательства</span></div>
+            <div class="learning-grid">
+              <div class="learning-card"><div class="card-block-tag">focus score</div><div class="num"><em>91</em></div><p>качество сессий: мало отвлечений, высокий процент завершения.</p></div>
+              <div class="learning-card"><div class="card-block-tag">retention</div><div class="num">78%</div><p>сколько остаётся в памяти через 7 дней без подсказок.</p></div>
+              <div class="learning-card"><div class="card-block-tag">teacher sync</div><div class="num">12</div><p>сигналов, которые учитель видит в журнале и может комментировать.</p></div>
+              <div class="learning-card"><div class="card-block-tag">next sprint</div><div class="num"><em>48</em>ч</div><p>окно, где лучше всего закрыть P1-тему до забывания.</p></div>
+            </div>
+            <div class="section-h">Предиктивный план <span class="meta">если делать каждый день</span></div>
+            <div class="study-roadmap">
+              <div class="road-step"><b>Сегодня</b><span>25 мин производная, 3 задачи, объяснить ошибку.</span></div>
+              <div class="road-step"><b>Завтра</b><span>12 мин recall + 6 карточек по истории КЗ.</span></div>
+              <div class="road-step"><b>D+3</b><span>Мини-mock: алгебра + история, проверка переноса навыка.</span></div>
+              <div class="road-step"><b>D+7</b><span>Полный блок ЕНТ, сравнить прогноз с baseline.</span></div>
+              <div class="road-step"><b>D+14</b><span>Цель: 132+ становится вероятнее 74%.</span></div>
+            </div>
+            </div>
+
+            <!-- ─── analytics: topics ─── -->
+            <div class="an-tabs" data-an-panel="topics">
+              <div class="analytics-grid equal">
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Тренд по темам</div><span class="insight-chip" id="anTopicsPeriodChip">7 дней</span></div>
+                  <div class="an-trend">
+                    <svg id="anTopicsChart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
+                    <div class="an-trend-legend" id="anTopicsLegend"></div>
+                  </div>
+                </div>
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Доминанта ошибок</div><span class="insight-chip hot">P1 · производная</span></div>
+                  <div class="an-distrib" id="anTopicsDist"></div>
+                </div>
+              </div>
+              <div class="section-h">Темы по приоритету <span class="meta">клик — открыть в Workshop</span></div>
+              <div id="anTopicsList"></div>
+            </div>
+
+            <!-- ─── analytics: time ─── -->
+            <div class="an-tabs" data-an-panel="time">
+              <div class="analytics-grid equal">
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Время по дням</div><span class="insight-chip" id="anTimePeriodChip">7 дней</span></div>
+                  <div class="an-trend">
+                    <svg id="anTimeChart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
+                    <div class="an-trend-legend"><span><i style="background:var(--accent-bright)"></i>фокус</span><span><i style="background:var(--mint)"></i>домашка</span><span><i style="background:var(--gold-2)"></i>mock</span></div>
+                  </div>
+                </div>
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Активность · 14 недель</div><span class="insight-chip">heatmap</span></div>
+                  <div class="an-heatmap" id="anHeatmap"></div>
+                  <p class="page-sub" style="margin:10px 0 0;font-size:11.5px">Пик фокуса: <b id="anPeakWindow">10:00 – 13:00</b> · сильный день: <b id="anPeakDay">вторник</b>.</p>
+                </div>
+              </div>
+              <div class="section-h">Бюджет недели <span class="meta">контроль баланса</span></div>
+              <div class="analytics-grid equal">
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Куда уходит время</div><span class="insight-chip good">balanced</span></div>
+                  <div class="an-distrib" id="anBudgetDist"></div>
+                </div>
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Что менять</div><span class="insight-chip">AI совет</span></div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <div class="problem-card"><h3>+15 минут утром</h3><p>Короткая теория до завтрака даёт +21% удержания. Пик внимания подтверждается журналом.</p></div>
+                    <div class="problem-card"><h3>−20 минут вечером</h3><p>После 21:00 ошибок в 1.6× больше. Перенеси сложное на утро, оставь карточки.</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── analytics: forecast ─── -->
+            <div class="an-tabs" data-an-panel="forecast">
+              <div class="analytics-grid equal">
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Прогноз ЕНТ · 30 дней</div><span class="insight-chip good">Bayesian</span></div>
+                  <div class="an-trend">
+                    <svg id="anForecastChart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
+                    <div class="an-trend-legend"><span><i style="background:var(--mint)"></i>верхний доверит.</span><span><i style="background:var(--accent-bright)"></i>прогноз</span><span><i style="background:var(--rose)"></i>нижний доверит.</span></div>
+                  </div>
+                </div>
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Вероятности цели</div><span class="insight-chip">if-then</span></div>
+                  <div class="an-distrib" id="anProbDist"></div>
+                  <p class="page-sub" style="margin:10px 0 0">Целиться в <b>132+</b>: при текущем темпе шанс <b id="anProbTarget">74%</b>, +18 пунктов за закрытие P1.</p>
+                </div>
+              </div>
+              <div class="section-h">Что повлияет сильнее всего <span class="meta">отсортировано по импакту</span></div>
+              <div id="anImpactList"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKSHOP VIEW -->
+      <div data-view="workshop">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar" id="wsModeTabs">
+              <button class="tab is-active" data-ws-mode="focus">Focus sprint</button>
+              <button class="tab" data-ws-mode="practice">Practice</button>
+              <button class="tab" data-ws-mode="explain">Explain</button>
+              <button class="tab" data-ws-mode="review">Review</button>
+            </div>
+          </div>
+          <div class="main-bar-r">
+            <select id="wsTopic" class="filter-btn" style="appearance:none;padding-right:24px;background-image:linear-gradient(45deg,transparent 50%,var(--text-4) 50%),linear-gradient(135deg,var(--text-4) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat">
+              <option value="deriv">Тема: производная</option>
+              <option value="hist">Тема: история КЗ</option>
+              <option value="log">Тема: логарифмы</option>
+            </select>
+            <button class="btn-primary" id="wsStartTimer"><span id="wsStartLabel">Начать 25 мин</span></button>
+          </div>
+        </div>
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Student <em>Workshop</em></h2>
+            <p class="page-sub">Практическая студия: AI ведёт тебя по задачам шаг за шагом, считает прогресс и открывает exit ticket, когда тема готова.</p>
+            <div class="ws-shell">
+              <div class="ws-stage">
+                <div class="ws-stage-h">
+                  <div>
+                    <div class="ws-kicker" id="wsKicker">P1 · ЕНТ фокус · +3 балла</div>
+                    <div class="ws-title" id="wsTitle">Экстремумы через вторую производную</div>
+                  </div>
+                  <span class="ws-timer" id="wsTimer">25:00</span>
+                </div>
+
+                <div class="ws-stepper" id="wsStepper"></div>
+
+                <div class="ws-task" id="wsTaskCard">
+                  <h4 id="wsTaskHead">Задача 1 / 3</h4>
+                  <p id="wsTaskBody">Найди точку экстремума функции <code>f(x)=x³−6x²+9x+2</code> и определи, максимум или минимум.</p>
+                  <div class="ws-form" id="wsFormulaHint">f'(x)=3x²−12x+9 · f''(x)=6x−12 · если f''(x)&gt;0 — минимум</div>
+                </div>
+
+                <div class="ws-feedback" id="wsFeedback">AI ждёт твой шаг. Реши <b>f'(x)=0</b>, потом подставь корни во вторую производную и напиши ответ ниже.</div>
+
+                <div class="ws-input">
+                  <input id="wsAnswer" type="text" placeholder="Введи ответ или шаг решения · напр. «x=1 минимум, x=3 максимум»">
+                  <span class="send" id="wsSend" title="Отправить">↑</span>
+                </div>
+
+                <div class="ws-actions">
+                  <button data-ws-action="hint">💡 Подсказка</button>
+                  <button data-ws-action="example">📐 Похожий пример</button>
+                  <button data-ws-action="step">🔍 Проверь шаг</button>
+                  <button data-ws-action="skip">⤵ Пропустить</button>
+                  <button class="primary" data-ws-action="check">Проверить ответ</button>
+                </div>
+              </div>
+
+              <div class="ws-side">
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Прогресс сессии</div><span class="insight-chip" id="wsProgressChip">0 / 3</span></div>
+                  <div class="ws-progress-row"><span>Понимание</span><b id="wsPUnderstand">10%</b></div>
+                  <div class="ws-bar"><i id="wsBarUnderstand" style="width:10%"></i></div>
+                  <div class="ws-progress-row"><span>Самостоятельность</span><b id="wsPSolo">0%</b></div>
+                  <div class="ws-bar"><i id="wsBarSolo" style="width:0%"></i></div>
+                  <div class="ws-progress-row"><span>Точность</span><b id="wsPAcc">0%</b></div>
+                  <div class="ws-bar"><i id="wsBarAcc" style="width:0%"></i></div>
+                </div>
+
+                <div class="insight-panel">
+                  <div class="insight-panel-h"><div class="insight-panel-title">Журнал шагов</div><span class="insight-chip" id="wsLogChip">live</span></div>
+                  <div class="ws-log" id="wsLog">
+                    <div class="ws-log-item">Сессия начата · AI смотрит твой Brain Diary и подбирает уровень сложности.<time>сейчас</time></div>
+                  </div>
+                </div>
+
+                <div class="ws-exit" id="wsExit">
+                  <b>Exit ticket · 2 вопроса</b>
+                  <span id="wsExitMsg">Откроется после 3 задач. 2/2 правильно — AI снимет тему из P1.</span>
+                  <div class="ws-exit-quiz" id="wsExitQuiz">
+                    <div class="ws-quiz-q">
+                      <b>1. Если f''(x) &gt; 0, то это…</b>
+                      <div class="ws-quiz-opts">
+                        <button class="ws-quiz-opt" data-q="1" data-ok="1">минимум функции</button>
+                        <button class="ws-quiz-opt" data-q="1" data-ok="0">максимум функции</button>
+                        <button class="ws-quiz-opt" data-q="1" data-ok="0">точка перегиба</button>
+                      </div>
+                    </div>
+                    <div class="ws-quiz-q">
+                      <b>2. Найди экстремумы f(x)=x²−4x+1</b>
+                      <div class="ws-quiz-opts">
+                        <button class="ws-quiz-opt" data-q="2" data-ok="0">x=−2, минимум</button>
+                        <button class="ws-quiz-opt" data-q="2" data-ok="1">x=2, минимум</button>
+                        <button class="ws-quiz-opt" data-q="2" data-ok="0">x=2, максимум</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="section-h">Режимы изучения <span class="meta">одна тема, разные способы</span></div>
+            <div class="evidence-grid">
+              <div class="evidence-card"><h3>Teach-back</h3><p>Объясни решение AI как младшему ученику. Система оценит ясность и найдёт дырки в логике.</p></div>
+              <div class="evidence-card"><h3>Exam mode</h3><p>Таймер, без подсказок, автопроверка по критериям ЕНТ и разбор после попытки.</p></div>
+              <div class="evidence-card"><h3>Flash sprint</h3><p>Короткие карточки по ошибкам из Brain Diary, возвращаются по расписанию забывания.</p></div>
+            </div>
+            <div class="section-h">После workshop <span class="meta">что произойдёт автоматически</span></div>
+            <div class="analytics-grid equal">
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Update Brain Diary</div><span class="insight-chip good">auto</span></div>
+                <div class="memory-timeline">
+                  <div class="memory-item"><span class="memory-day">1</span><div><div class="memory-title">Записать новую ошибку</div><div class="memory-meta">если перепутаешь максимум/минимум, AI сохранит паттерн</div></div><span class="insight-chip">log</span></div>
+                  <div class="memory-item"><span class="memory-day">2</span><div><div class="memory-title">Пересчитать прогноз</div><div class="memory-meta">модель обновит шанс 132+ по результату exit ticket</div></div><span class="insight-chip">forecast</span></div>
+                </div>
+              </div>
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Share with teacher</div><span class="insight-chip">optional</span></div>
+                <p class="page-sub" style="margin:0 0 12px">Можно отправить учителю короткий отчёт: что понял, где ошибся, сколько задач решил и какая помощь нужна на уроке.</p>
+                <button class="filter-btn" style="height:32px">Собрать отчёт ученика</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDY LAB VIEW -->
+      <div data-view="study">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar">
+              <button class="tab is-active">Plan</button>
+              <button class="tab">Flashcards</button>
+              <button class="tab">Mock</button>
+              <button class="tab">Portfolio</button>
+            </div>
+            <button class="filter-btn">Цель: <b>ЕНТ 132+</b></button>
+          </div>
+          <div class="main-bar-r">
+            <button class="filter-btn">Сделать легче</button>
+            <button class="btn-primary">Запустить план</button>
+          </div>
+        </div>
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Study <em>Lab</em></h2>
+            <p class="page-sub">Твой учебный центр: план дня, карточки, mock-тесты, портфолио, повторения и синхронизация с учителем.</p>
+            <div class="learning-grid">
+              <div class="learning-card"><div class="card-block-tag">today plan</div><div class="num">4</div><p>точные задачи на сегодня, без лишнего шума.</p></div>
+              <div class="learning-card"><div class="card-block-tag">flashcards</div><div class="num"><em>36</em></div><p>карточек ждут повторения по расписанию забывания.</p></div>
+              <div class="learning-card"><div class="card-block-tag">mock bank</div><div class="num">12</div><p>мини и full mock-тесты с разбором ошибок.</p></div>
+              <div class="learning-card"><div class="card-block-tag">portfolio</div><div class="num">28</div><p>работы, которые показывают твой прогресс.</p></div>
+            </div>
+            <div class="section-h">План обучения на сегодня <span class="meta">75 минут</span></div>
+            <div class="memory-grid">
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Study route</div><span class="insight-chip hot">high impact</span></div>
+                <div class="memory-timeline">
+                  <div class="memory-item"><span class="memory-day">25м</span><div><div class="memory-title">Workshop: производная</div><div class="memory-meta">закрыть P1, 3 задачи, exit ticket</div></div><span class="insight-chip hot">+3</span></div>
+                  <div class="memory-item"><span class="memory-day">15м</span><div><div class="memory-title">Flashcards: история КЗ</div><div class="memory-meta">Тауке/Тауекел, даты, причинно-следственные связи</div></div><span class="insight-chip">SRS</span></div>
+                  <div class="memory-item"><span class="memory-day">20м</span><div><div class="memory-title">Mini mock</div><div class="memory-meta">10 вопросов смешанного типа, без подсказок</div></div><span class="insight-chip">exam</span></div>
+                  <div class="memory-item"><span class="memory-day">15м</span><div><div class="memory-title">Review</div><div class="memory-meta">записать ошибку своими словами и отправить учителю summary</div></div><span class="insight-chip good">done</span></div>
+                </div>
+              </div>
+              <div class="insight-panel">
+                <div class="insight-panel-h"><div class="insight-panel-title">Controls</div><span class="insight-chip">personal</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button class="filter-btn" style="height:32px;justify-content:flex-start">Собрать новый план по настроению</button>
+                  <button class="filter-btn" style="height:32px;justify-content:flex-start">Сделать 10-минутную версию</button>
+                  <button class="filter-btn" style="height:32px;justify-content:flex-start">Попросить учителя проверить прогресс</button>
+                  <button class="filter-btn" style="height:32px;justify-content:flex-start">Скачать портфолио недели</button>
+                </div>
+              </div>
+            </div>
+            <div class="section-h">Банк возможностей <span class="meta">что ещё умеет Study Lab</span></div>
+            <div class="study-roadmap">
+              <div class="road-step"><b>AI tutor</b><span>объясняет, задаёт вопросы и проверяет ход мысли.</span></div>
+              <div class="road-step"><b>Cards</b><span>карточки по ошибкам, формулам, датам и словам.</span></div>
+              <div class="road-step"><b>Mock</b><span>полный экзамен, мини-экзамен, отдельный блок.</span></div>
+              <div class="road-step"><b>Notes</b><span>личные конспекты, сохранённые объяснения, формулы.</span></div>
+              <div class="road-step"><b>Sync</b><span>summary для учителя и родителей без лишней ручной работы.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEDULE VIEW -->
+      <div data-view="schedule">
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Расписание <em>· неделя</em></h2>
+            <p class="page-sub">21–27 апреля · 24 урока · 1 mock-тест в субботу.</p>
+
+            <div class="section-h">Сегодня <span class="meta">вторник, 27 апр</span></div>
+            <div class="sched-list">
+              <div class="sched-row done">
+                <div class="sched-time">09:00<small>45 мин</small></div>
+                <div>
+                  <div class="sched-tag">математика</div>
+                  <div class="sched-info-title">Производная: повторение</div>
+                  <div class="sched-info-meta">каб. 304 · 12 задач · точность 87%</div>
+                </div><span class="sched-status">готово</span>
+              </div>
+              <div class="sched-row done">
+                <div class="sched-time">11:00<small>45 мин</small></div>
+                <div>
+                  <div class="sched-tag">история КЗ</div>
+                  <div class="sched-info-title">Казахское ханство — XV–XVII</div>
+                  <div class="sched-info-meta">каб. 211 · эссе сдано</div>
+                </div><span class="sched-status">готово</span>
+              </div>
+              <div class="sched-row now">
+                <div class="sched-time">13:00<small>25 мин</small></div>
+                <div>
+                  <div class="sched-tag">математика · фокус</div>
+                  <div class="sched-info-title">Применение производной к экстремумам</div>
+                  <div class="sched-info-meta">с AI-наставником · 25 минут</div>
+                </div><span class="sched-status now">сейчас</span>
+              </div>
+              <div class="sched-row">
+                <div class="sched-time">15:00<small>45 мин</small></div>
+                <div>
+                  <div class="sched-tag">қазақ тілі</div>
+                  <div class="sched-info-title">Шығармашылық жұмыс</div>
+                  <div class="sched-info-meta">тема: «Менің мектебім» · 200 слов</div>
+                </div><span class="sched-status next">далее</span>
+              </div>
+            </div>
+
+            <div class="section-h">Среда · 28 апр</div>
+            <div class="sched-list">
+              <div class="sched-row">
+                <div class="sched-time">10:00<small>45 мин</small></div>
+                <div>
+                  <div class="sched-tag">алгебра</div>
+                  <div class="sched-info-title">Графики функций</div>
+                  <div class="sched-info-meta">каб. 304</div>
+                </div><span class="sched-status next">план</span>
+              </div>
+              <div class="sched-row">
+                <div class="sched-time">12:00<small>45 мин</small></div>
+                <div>
+                  <div class="sched-tag">геометрия</div>
+                  <div class="sched-info-title">Объёмы тел вращения</div>
+                  <div class="sched-info-meta">каб. 304</div>
+                </div><span class="sched-status next">план</span>
+              </div>
+              <div class="sched-row">
+                <div class="sched-time">14:00<small>45 мин</small></div>
+                <div>
+                  <div class="sched-tag">қазақ тілі</div>
+                  <div class="sched-info-title">Морфология · повторение</div>
+                  <div class="sched-info-meta">каб. 105</div>
+                </div><span class="sched-status next">план</span>
+              </div>
+            </div>
+
+            <div class="section-h">Суббота · 1 мая <span class="meta">приоритет</span></div>
+            <div class="sched-list">
+              <div class="sched-row"
+                style="border-color:rgba(94,106,210,.32);background:linear-gradient(180deg,rgba(94,106,210,.06),var(--bg-1) 80%)">
+                <div class="sched-time">10:00<small>4 часа</small></div>
+                <div>
+                  <div class="sched-tag" style="color:var(--accent-2)">mock-ЕНТ #8</div>
+                  <div class="sched-info-title">Полный пробный экзамен</div>
+                  <div class="sched-info-meta">актовый зал · с разбором AI после</div>
+                </div><span class="sched-status now"
+                  style="color:var(--accent-2);background:var(--accent-soft);border-color:rgba(94,106,210,.32)">важно</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIBRARY VIEW -->
+      <div data-view="library">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar">
+              <button class="tab is-active">Все</button>
+              <button class="tab">Математика</button>
+              <button class="tab">История КЗ</button>
+              <button class="tab">Қазақ тілі</button>
+            </div>
+            <button class="filter-btn"><span class="ic">▽</span>Фильтр</button>
+          </div>
+          <div class="main-bar-r">
+            <button class="filter-btn"><span class="ic">⇅</span>По точности</button>
+          </div>
+        </div>
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Библиотека <em>знаний</em></h2>
+            <p class="page-sub">Всё что ты прошёл · <b>142 урока</b> в архиве. Каждая тема с историей точности и
+              AI-разборами.</p>
+
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Производная — полный курс</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    алгебра · 12 уроков · 4 mock-теста</div>
+                </div>
+                <div class="lib-meta">3 дня назад</div>
+                <div class="lib-meta"><b>89%</b></div>
+                <div class="lib-meta">12 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Тригонометрия — формулы и графики</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    алгебра · 8 уроков · 3 mock-теста</div>
+                </div>
+                <div class="lib-meta">неделю назад</div>
+                <div class="lib-meta"><b>82%</b></div>
+                <div class="lib-meta">8 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Казахское ханство · IX–XVIII вв.</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    история КЗ · 14 уроков · 5 эссе</div>
+                </div>
+                <div class="lib-meta">2 дня назад</div>
+                <div class="lib-meta"><b>76%</b></div>
+                <div class="lib-meta">14 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Логарифмы и показательные</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    алгебра · 6 уроков · 2 mock-теста</div>
+                </div>
+                <div class="lib-meta">5 дней назад</div>
+                <div class="lib-meta"><b>78%</b></div>
+                <div class="lib-meta">6 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Стереометрия</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    геометрия · 10 уроков · 3 теста</div>
+                </div>
+                <div class="lib-meta">неделю назад</div>
+                <div class="lib-meta"><b>89%</b></div>
+                <div class="lib-meta">10 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Қазақ тілі — морфология</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">қазақ
+                    тілі · 8 уроков</div>
+                </div>
+                <div class="lib-meta">3 дня назад</div>
+                <div class="lib-meta"><b>85%</b></div>
+                <div class="lib-meta">8 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Орфография — трудные правила</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    русский язык · 5 уроков</div>
+                </div>
+                <div class="lib-meta">2 нед. назад</div>
+                <div class="lib-meta"><b>81%</b></div>
+                <div class="lib-meta">5 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+              <div class="lib-row">
+                <div>
+                  <div class="block-info-title">Литература — серебряный век</div>
+                  <div class="block-info-meta" style="font-family:'JetBrains Mono',monospace;color:var(--text-4)">
+                    литература · 6 уроков</div>
+                </div>
+                <div class="lib-meta">3 нед. назад</div>
+                <div class="lib-meta"><b>79%</b></div>
+                <div class="lib-meta">6 уроков</div>
+                <div class="lib-meta">↗</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GOALS VIEW -->
+      <div data-view="goals">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar">
+              <button class="tab is-active">Активные</button>
+              <button class="tab">Завершённые</button>
+              <button class="tab">Архив</button>
+            </div>
+          </div>
+          <div class="main-bar-r">
+            <button class="btn-primary"><span style="font-weight:600">+</span>Новая цель</button>
+          </div>
+        </div>
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Мои <em>цели</em></h2>
+            <p class="page-sub">Большие и маленькие · AI помогает разбить на конкретные шаги.</p>
+
+            <div class="goals-grid">
+              <div class="goal-card">
+                <div class="goal-card-h">
+                  <span class="goal-card-tag">▌ ЕНТ 2026</span>
+                  <span class="goal-card-pct">91<em>%</em></span>
+                </div>
+                <h4>ЕНТ 132+ баллов</h4>
+                <p>Текущий прогноз: <b>128</b> · до экзамена <b>42 дня</b>. Главный фокус года.</p>
+                <div class="goal-card-bar"><i style="width:91%"></i></div>
+              </div>
+
+              <div class="goal-card">
+                <div class="goal-card-h">
+                  <span class="goal-card-tag">▌ университет</span>
+                  <span class="goal-card-pct">73<em>%</em></span>
+                </div>
+                <h4>Поступить в КазНУ · IT</h4>
+                <p>Проходной 130 баллов · резюме обновлено · профиль 73%.</p>
+                <div class="goal-card-bar"><i style="width:73%"></i></div>
+              </div>
+
+              <div class="goal-card">
+                <div class="goal-card-h">
+                  <span class="goal-card-tag">▌ языки</span>
+                  <span class="goal-card-pct">62<em>%</em></span>
+                </div>
+                <h4>English · IELTS 7.0</h4>
+                <p>Тест в августе · сейчас уровень <b>B2</b> · нужно <b>B2+</b>.</p>
+                <div class="goal-card-bar"><i style="width:62%"></i></div>
+              </div>
+
+              <div class="goal-card">
+                <div class="goal-card-h">
+                  <span class="goal-card-tag">▌ привычка</span>
+                  <span class="goal-card-pct">70<em>%</em></span>
+                </div>
+                <h4>Серия 30 дней подряд</h4>
+                <p>Сейчас <b>21 день</b> · ещё <b>9 дней</b> до цели · личный рекорд!</p>
+                <div class="goal-card-bar"><i style="width:70%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD VIEW -->
+      <div data-view="leaderboard">
+        <div class="main-bar">
+          <div class="main-bar-l">
+            <div class="tab-bar">
+              <button class="tab is-active">11Б</button>
+              <button class="tab">Школа №48</button>
+              <button class="tab">Регион</button>
+            </div>
+          </div>
+          <div class="main-bar-r">
+            <button class="filter-btn">Сортировка: <b>серия</b></button>
+          </div>
+        </div>
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Лидерборд · <em>11Б</em></h2>
+            <p class="page-sub">24 ученика в классе · ты на <b>4-м месте</b> по серии и на <b>2-м</b> по точности.</p>
+
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>имя</th>
+                  <th>серия</th>
+                  <th>точность</th>
+                  <th>прогноз ЕНТ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="rank medal">🥇</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#fc7eb6;--av-c2:#f76268">А</span><b>Айгерим
+                        Назарбаева</b></div>
+                  </td>
+                  <td class="num">28 дн.</td>
+                  <td class="num" style="color:var(--mint-2)">94%</td>
+                  <td class="num">132</td>
+                </tr>
+                <tr>
+                  <td class="rank medal">🥈</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#7170ff;--av-c2:#5e6ad2">Д</span><b>Дамир
+                        Касенов</b></div>
+                  </td>
+                  <td class="num">24 дн.</td>
+                  <td class="num" style="color:var(--mint-2)">89%</td>
+                  <td class="num">128</td>
+                </tr>
+                <tr>
+                  <td class="rank medal">🥉</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#f5c976;--av-c2:#e9b341">Ж</span><b>Жанар
+                        Ахметова</b></div>
+                  </td>
+                  <td class="num">23 дн.</td>
+                  <td class="num" style="color:var(--mint-2)">87%</td>
+                  <td class="num">124</td>
+                </tr>
+                <tr class="you">
+                  <td class="rank">4</td>
+                  <td>
+                    <div class="name"><span class="av-tbl">А</span><b>Алихан Серикулы (это ты)</b></div>
+                  </td>
+                  <td class="num">21 дн.</td>
+                  <td class="num">87%</td>
+                  <td class="num">128</td>
+                </tr>
+                <tr>
+                  <td class="rank">5</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#56d4a8;--av-c2:#4ea7fc">А</span>Ансар
+                      Молдабеков</div>
+                  </td>
+                  <td class="num">16 дн.</td>
+                  <td class="num">79%</td>
+                  <td class="num">114</td>
+                </tr>
+                <tr>
+                  <td class="rank">6</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#9c88f5;--av-c2:#7170ff">А</span>Айдана
+                      Бекенова</div>
+                  </td>
+                  <td class="num">15 дн.</td>
+                  <td class="num">84%</td>
+                  <td class="num">122</td>
+                </tr>
+                <tr>
+                  <td class="rank">7</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#fc7eb6;--av-c2:#a874ce">М</span>Мадина
+                      Турсынова</div>
+                  </td>
+                  <td class="num">14 дн.</td>
+                  <td class="num" style="color:var(--mint-2)">91%</td>
+                  <td class="num">130</td>
+                </tr>
+                <tr>
+                  <td class="rank">8</td>
+                  <td>
+                    <div class="name"><span class="av-tbl" style="--av-c1:#fd7e3b;--av-c2:#f76268">Б</span>Бекзат
+                      Сейтенов</div>
+                  </td>
+                  <td class="num">8 дн.</td>
+                  <td class="num" style="color:var(--rose)">72%</td>
+                  <td class="num" style="color:var(--rose)">98</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div data-view="settings">
+        <div class="main-scroll">
+          <div class="page">
+            <h2 class="page-h2">Настройки <em>· профиль</em></h2>
+            <p class="page-sub">Аккаунт, AI-наставник, уведомления, приватность.</p>
+
+            <div class="section-h">Профиль</div>
+            <div class="settings-section">
+              <div class="settings-row">
+                <div class="settings-key">Имя</div>
+                <div class="settings-val">
+                  <div class="v">Алихан Серикулы</div>
+                  <div class="d">17 лет · 11Б · школа №48 · Алматы</div>
+                </div><input type="text" value="Алихан Серикулы">
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Класс</div>
+                <div class="settings-val">
+                  <div class="v">11Б · 2025–2026</div>
+                  <div class="d">класс. рук. — Айгерим Абайқызы</div>
+                </div><select>
+                  <option>11Б</option>
+                  <option>11А</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Аватар</div>
+                <div class="settings-val">
+                  <div class="v">Буква А · indigo gradient</div>
+                  <div class="d">или загрузить фото</div>
+                </div><button class="filter-btn">Загрузить</button>
+              </div>
+            </div>
+
+            <div class="section-h">AI · наставник</div>
+            <div class="settings-section">
+              <div class="settings-row">
+                <div class="settings-key">Модель</div>
+                <div class="settings-val">
+                  <div class="v">Claude 3.5 Sonnet</div>
+                  <div class="d">основная · быстро + умно · ₸0.9 за диалог</div>
+                </div><select>
+                  <option>Claude 3.5 Sonnet</option>
+                  <option>Claude 3 Haiku</option>
+                  <option>GPT-4o mini</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Стиль</div>
+                <div class="settings-val">
+                  <div class="v">Адаптивный (по уровню)</div>
+                  <div class="d">AI сам подстраивается под слабости и сильные стороны</div>
+                </div><select>
+                  <option>Адаптивный</option>
+                  <option>Простой и наглядный</option>
+                  <option>Краткий и по делу</option>
+                  <option>Экзаменационный</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Язык</div>
+                <div class="settings-val">
+                  <div class="v">Русский · Қазақ тілі</div>
+                  <div class="d">могу спрашивать на двух языках</div>
+                </div><select>
+                  <option>Русский + Қазақша</option>
+                  <option>Русский</option>
+                  <option>Қазақша</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Brain Diary контекст</div>
+                <div class="settings-val">
+                  <div class="v">Включён</div>
+                  <div class="d">AI помнит мои ошибки и подстраивается</div>
+                </div><label class="toggle"><input type="checkbox" checked><span class="sl"></span></label>
+              </div>
+            </div>
+
+            <div class="section-h">Уведомления</div>
+            <div class="settings-section">
+              <div class="settings-row">
+                <div class="settings-key">Mock-тесты</div>
+                <div class="settings-val">
+                  <div class="v">За день и за час</div>
+                  <div class="d">push на телефон</div>
+                </div><label class="toggle"><input type="checkbox" checked><span class="sl"></span></label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Серия</div>
+                <div class="settings-val">
+                  <div class="v">Напоминать в 20:00</div>
+                  <div class="d">если ещё не занимался сегодня</div>
+                </div><label class="toggle"><input type="checkbox" checked><span class="sl"></span></label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Новые задачи</div>
+                <div class="settings-val">
+                  <div class="v">Всегда</div>
+                  <div class="d">push + email от учителя</div>
+                </div><label class="toggle"><input type="checkbox" checked><span class="sl"></span></label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-key">Лидерборд</div>
+                <div class="settings-val">
+                  <div class="v">Раз в неделю</div>
+                  <div class="d">движение в рейтинге класса</div>
+                </div><label class="toggle"><input type="checkbox"><span class="sl"></span></label>
+              </div>
+            </div>
+
+            <div class="section-h" style="color:var(--rose)">Опасная зона</div>
+            <div class="settings-section" style="border-color:rgba(247,98,104,.22)">
+              <div class="settings-row">
+                <div class="settings-key" style="color:var(--rose)">Выход</div>
+                <div class="settings-val">
+                  <div class="v">Завершить сеанс</div>
+                  <div class="d">вернуться на главный экран SchoolMind</div>
+                </div><a href="index.html" class="filter-btn"
+                  style="color:var(--rose);border-color:rgba(247,98,104,.32)">Выйти</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- DETAIL PANEL -->
+    <aside class="detail">
+      <div class="detail-bar">
+        <div class="detail-bar-l">
+          <span class="ic">←</span><span class="ic">→</span>
+          <span style="color:var(--text-3);font-weight:500" id="detailId">MAT-2703</span>
+        </div>
+        <div class="detail-bar-r">
+          <span class="ic">⎘</span><span class="ic">⎋</span><span class="ic">⋯</span>
+        </div>
+      </div>
+      <div class="detail-body" id="detailBody">
+        <div class="detail-h"><span class="detail-h-id">MAT-2703</span></div>
+        <h1 style="font-size:20px;font-weight:600;letter-spacing:-.012em;line-height:1.25;margin-bottom:16px">
+          Производная — применение к экстремумам</h1>
+        <dl class="detail-meta">
+          <dt>Status</dt>
+          <dd><span class="pill progress">In Progress</span></dd>
+          <dt>Priority</dt>
+          <dd><span class="pill high">Urgent</span></dd>
+          <dt>Assignee</dt>
+          <dd><span class="row-av ai" style="width:18px;height:18px;font-size:9px">⌬</span><span>AI Mentor ·
+              Claude</span></dd>
+          <dt>Helper</dt>
+          <dd><span class="row-av teach" style="width:18px;height:18px;font-size:9px">А</span><span>Айгерим
+              Абайқызы</span></dd>
+          <dt>Labels</dt>
+          <dd><span class="label math">алгебра</span><span class="label ent">ЕНТ-prep</span></dd>
+          <dt>Due</dt>
+          <dd><span style="color:var(--rose);font-weight:500">сегодня · 16:00</span></dd>
+          <dt>Estimate</dt>
+          <dd><span class="pill estim" style="font-family:'JetBrains Mono',monospace">25 мин</span></dd>
+        </dl>
+        <div class="detail-section-h">Описание</div>
+        <div class="detail-desc">
+          <p>AI заметил <b>повторяющуюся ошибку</b>: путаешь знак второй производной при определении экстремумов.
+            Сегодня закрепляем.</p>
+          <p>Запомни простое: <code>f''(x) > 0</code> = «чашка» = минимум. <code>f''(x) < 0</code> = «зонт» = максимум.
+            Разберёмся на трёх задачах из ЕНТ-2024.</p>
+        </div>
+        <div class="detail-section-h">Активность</div>
+        <div class="activity">
+          <div class="act ai">
+            <div class="av-sm">⌬</div>
+            <div class="act-body"><b>Co-Pilot</b> создал задачу через <span class="acc">Brain Diary</span><span
+                class="act-time">2 мин назад</span></div>
+          </div>
+          <div class="act ai">
+            <div class="av-sm">⌬</div>
+            <div class="act-body"><b>Triage AI</b> добавил метки <code
+                style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(78,167,252,.14);color:var(--blue-2);padding:0 5px;border-radius:3px">алгебра</code>
+              и <code
+                style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(113,112,255,.16);color:var(--accent-2);padding:0 5px;border-radius:3px">ЕНТ-prep</code><span
+                class="act-time">2 мин назад</span></div>
+          </div>
+          <div class="act teach">
+            <div class="av-sm">А</div>
+            <div class="act-body"><b>Айгерим Абайқызы</b> назначила приоритет <span
+                style="color:var(--rose);font-weight:500">Urgent</span><span class="act-time">1 мин назад</span></div>
+          </div>
+        </div>
+        <div class="detail-section-h">Комментарии</div>
+        <div class="comment">
+          <div class="comment-h"><span class="row-av teach" style="width:18px;height:18px;font-size:9px">А</span><span
+              class="comment-name">Айгерим Абайқызы</span><span class="comment-time">только что</span></div>
+          <div class="comment-body"><span class="mention">@Алихан</span> — это твоя последняя слабая тема перед mock-ЕНТ
+            в субботу. Закрепи и приходи на консультацию в 16:00, разберёмся вместе.</div>
+        </div>
+        <div class="comment">
+          <div class="comment-h"><span class="row-av ai" style="width:18px;height:18px;font-size:9px">⌬</span><span
+              class="comment-name">AI Mentor · Claude</span><span class="comment-time">сейчас</span></div>
+          <div class="comment-body">Готов начать. Хочешь сначала повторить теорию или сразу к задаче №21 ЕНТ-2024?</div>
+        </div>
+        <div class="input-bar">
+          <input type="text" placeholder="Оставить комментарий…">
+          <span class="send">↑</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- AI integration -->
+  <script src="../assets/js/ai.js"></script>
+  <script>
+    'use strict';
+    const $$ = (s, r = document) => r.querySelectorAll(s);
+    const $ = (s, r = document) => r.querySelector(s);
+
+    const VIEW_TITLES = { tasks: 'My tasks', mentor: 'AI Mentor', diary: 'Brain Diary', ent: 'ЕНТ', analytics: 'Analytics', workshop: 'Workshop', study: 'Study Lab', schedule: 'Расписание', library: 'Библиотека', goals: 'Цели', leaderboard: 'Лидерборд', settings: 'Настройки' };
+
+    function animateProgress(root = document) {
+      $$('.dot-bar i, .card-bar i, .block-bar i, .goal-card-bar i, .lab-meter i, .ws-bar i, .an-distrib-stack i, .cd-stu-bar i, .cd-mood-bar i, .kpi-spark i', root).forEach(i => {
+        const w = i.style.width; if (!w && !i.style.height) return;
+        if (i.style.width) { const w = i.style.width; i.style.width = '0'; requestAnimationFrame(() => setTimeout(() => i.style.width = w, 80)); }
+        if (i.style.height) { const h = i.style.height; i.style.height = '0'; requestAnimationFrame(() => setTimeout(() => i.style.height = h, 80)); }
+      });
+    }
+
+    function setView(t) {
+      $$('[data-view]').forEach(v => v.classList.toggle('is-active', v.dataset.view === t));
+      $$('.nav-item[data-tab]').forEach(b => b.classList.toggle('is-active', b.dataset.tab === t));
+      const c = $('#crumbHere'); if (c) c.textContent = VIEW_TITLES[t] || t;
+      if (t === 'diary') buildHm();
+      if (t === 'ent') animateEnt();
+      const active = $(`[data-view="${t}"]`); if (active) animateProgress(active);
+    }
+    $$('.nav-item[data-tab]').forEach(b => b.addEventListener('click', () => setView(b.dataset.tab)));
+
+    // row selection
+    $$('.row').forEach(r => r.addEventListener('click', () => {
+      $$('.row').forEach(x => x.classList.remove('is-selected'));
+      r.classList.add('is-selected');
+      const id = r.dataset.task;
+      if (id && $('#detailId')) $('#detailId').textContent = id;
+    }));
+
+    // group collapse
+    $$('.group-h').forEach(h => h.addEventListener('click', () => {
+      h.classList.toggle('collapsed');
+      const r = h.nextElementSibling;
+      if (r) r.style.display = h.classList.contains('collapsed') ? 'none' : '';
+    }));
+
+    // dot-bar animate on load
+    window.addEventListener('load', () => animateProgress());
+
+    // search shortcut
+    addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#topSearch')?.focus() }
+      if (e.target.matches('input,textarea,select')) return;
+      const map = { '1': 'tasks', '2': 'mentor', '3': 'diary', '4': 'ent', '5': 'analytics', '6': 'workshop', '7': 'study', '8': 'schedule', '9': 'library', '0': 'settings' };
+      if (map[e.key]) setView(map[e.key]);
+    });
+
+    // tab bar
+    $$('.tab-bar').forEach(tb => tb.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      tb.querySelectorAll('.tab').forEach(x => x.classList.remove('is-active'));
+      t.classList.add('is-active');
+    })));
+    $$('.lab-tools').forEach(row => row.querySelectorAll('.lab-chip').forEach(t => t.addEventListener('click', () => {
+      row.querySelectorAll('.lab-chip').forEach(x => x.classList.remove('is-active'));
+      t.classList.add('is-active');
+    })));
+
+    // ENT ring animation
+    function animateEnt() {
+      const r = $('#entRing'); if (!r) return;
+      const tot = 2 * Math.PI * 54;
+      r.setAttribute('stroke-dasharray', tot);
+      r.style.strokeDashoffset = tot;
+      setTimeout(() => r.style.strokeDashoffset = tot * (1 - 128 / 140), 200);
+    }
+
+    // Heatmap generator
+    function buildHm() {
+      const g = $('#diaryHm'); if (!g || g.children.length) return;
+      const cells = 20 * 7; let s = 7; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280 };
+      let h = '';
+      for (let i = 0; i < cells; i++) {
+        const r = rnd(); let l = 0;
+        if (r > .25) l = 1; if (r > .55) l = 2; if (r > .8) l = 3; if (r > .94) l = 4;
+        if (i > cells - 21 && r > .35) l = Math.min(4, l + 1);
+        h += `<div class="hm-cell" data-l="${l}"></div>`;
+      }
+      g.innerHTML = h;
+    }
+
+    /* AI mentor chat */
+    const chatLog = $('#chatLog');
+    const chatInput = $('#chatInput');
+    const chatSend = $('#chatSend');
+    const chatHist = [];
+
+    function chatAppend(role, text) {
+      if (!chatLog) return;
+      const el = document.createElement('div');
+      el.className = 'chat-msg ' + role;
+      el.innerHTML = text.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+      chatLog.appendChild(el);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function chatSendMsg(text) {
+      if (!text || !text.trim()) return;
+      chatAppend('user', text);
+      chatHist.push({ role: 'user', content: text });
+      const ti = document.createElement('div');
+      ti.className = 'chat-msg ai';
+      ti.style.opacity = '.6'; ti.style.fontStyle = 'italic';
+      ti.innerHTML = '⌬ Claude печатает…';
+      chatLog.appendChild(ti); chatLog.scrollTop = chatLog.scrollHeight;
+      try {
+        if (window.SCHOOLMIND_AI) {
+          const res = await window.SCHOOLMIND_AI.chat({ messages: chatHist.slice(-10) });
+          ti.remove();
+          const ans = window.SCHOOLMIND_AI.text(res);
+          chatAppend('ai', ans || 'нет ответа');
+          if (ans) chatHist.push({ role: 'assistant', content: ans });
+        } else {
+          ti.remove();
+          chatAppend('ai', '**Локальный режим.** AI-прокси не настроен. Открой `assets/js/ai.js` и подставь URL Cloudflare Worker.');
+        }
+      } catch (err) {
+        ti.remove();
+        chatAppend('ai', '**Ошибка:** ' + (err.message || err));
+      }
+    }
+
+    chatInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const v = chatInput.value; chatInput.value = ''; chatSendMsg(v);
+      }
+    });
+    chatSend?.addEventListener('click', () => { const v = chatInput.value; chatInput.value = ''; chatSendMsg(v) });
+    $$('.chat-sug').forEach(c => c.addEventListener('click', () => chatSendMsg(c.dataset.q || c.textContent)));
+
+    /* ─────────── STUDENT WORKSHOP ─────────── */
+    const WS_TOPICS = {
+      deriv: {
+        kicker: 'P1 · ЕНТ фокус · +3 балла',
+        title: 'Экстремумы через вторую производную',
+        tasks: [
+          { q: 'Найди точки экстремума <code>f(x)=x³−6x²+9x+2</code> и определи их тип (минимум/максимум).', form: "f'(x)=3x²−12x+9 · f''(x)=6x−12", answers: ['x=1 максимум,x=3 минимум','x=1 макс, x=3 мин','x=1, x=3','1 максимум 3 минимум'] },
+          { q: 'Найди экстремум <code>f(x)=2x³−3x²−12x</code> на интервале [−2; 3].', form: "f'(x)=6x²−6x−12 · корни x=−1, x=2", answers: ['x=-1 максимум, x=2 минимум','x=-1 макс x=2 мин','-1 максимум, 2 минимум'] },
+          { q: 'Сколько локальных экстремумов имеет <code>f(x)=x⁴−4x²+1</code>?', form: "f'(x)=4x³−8x · корни 0, ±√2", answers: ['3','три','three'] }
+        ],
+        hints: ['Найди f\'(x) и приравняй к нулю — это даст кандидатов.','Подставь корни f\'(x) во вторую производную f\'\'(x).','f\'\'(x) > 0 → минимум, f\'\'(x) < 0 → максимум.'],
+        examples: ['Пример: f(x)=x²−4x → f\'(x)=2x−4 → x=2 → f\'\'(2)=2 > 0 → минимум в x=2.','Пример: f(x)=−x²+6x → f\'(x)=−2x+6 → x=3 → f\'\'(3)=−2 < 0 → максимум в x=3.']
+      },
+      hist: {
+        kicker: 'P2 · ЕНТ · история',
+        title: 'Хронология казахских ханств',
+        tasks: [
+          { q: 'Какой хан принял Жетi жарғы — свод законов?', form: 'XVII век, реформа права', answers: ['тауке','тауке хан','тәуке'] },
+          { q: 'Кто из ханов известен борьбой против джунгар в начале XVIII в.?', form: 'битвы 1723–1730', answers: ['абылай','абылай хан','абулхайр','абильмамбет'] },
+          { q: 'В каком году было Аныракайское сражение?', form: 'переломный момент против джунгар', answers: ['1730','1729-1730','в 1730'] }
+        ],
+        hints: ['Жетi жарғы = свод законов, ассоциация — «закон».','Подумай о казахско-джунгарских войнах.','Это начало XVIII века — между 1726 и 1730.'],
+        examples: ['Запоминалка: Тауке = закон, Тауекел = война.','Орбулак (1643) → Аныракай (1730) → Абылай объединяет жузы (сер. XVIII).']
+      },
+      log: {
+        kicker: 'Practice · логарифмы',
+        title: 'Свойства логарифмов и уравнения',
+        tasks: [
+          { q: 'Упрости <code>log₂(8) + log₂(4)</code>.', form: 'log₂(a) + log₂(b) = log₂(ab)', answers: ['5','log2 32','log_2 32','пять'] },
+          { q: 'Реши <code>log₃(x) = 2</code>.', form: 'логарифм по определению', answers: ['9','x=9','девять'] },
+          { q: 'При каком x верно <code>log₅(x−1) = 1</code>?', form: 'log_a(b)=c → b=a^c', answers: ['6','x=6','шесть'] }
+        ],
+        hints: ['Сложение логарифмов с одной базой = логарифм произведения.','log_a(b) = c означает a^c = b.','Сначала освободись от логарифма, потом проверь ОДЗ.'],
+        examples: ['log₂(8)+log₂(2)=log₂(16)=4.','log₃(81)=4 потому что 3⁴=81.']
+      }
+    };
+
+    const wsState = {
+      topic: 'deriv',
+      mode: 'focus',
+      stepIndex: 0,
+      attempts: 0,
+      correct: 0,
+      hintsUsed: 0,
+      timer: null,
+      seconds: 25 * 60,
+      examMode: false
+    };
+
+    function wsNormalize(s) {
+      return (s || '').toString().trim().toLowerCase().replace(/\s+/g, ' ').replace(/[ё]/g, 'е');
+    }
+    function wsCheckAnswer(t, val) {
+      const v = wsNormalize(val);
+      if (!v) return false;
+      return t.answers.some(a => {
+        const na = wsNormalize(a);
+        return v === na || v.includes(na) || na.includes(v);
+      });
+    }
+
+    function wsLog(text, kind = '') {
+      const log = $('#wsLog');
+      if (!log) return;
+      const el = document.createElement('div');
+      el.className = 'ws-log-item' + (kind ? ' is-' + kind : '');
+      const t = new Date();
+      el.innerHTML = text + `<time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}</time>`;
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function wsRenderStepper() {
+      const stepper = $('#wsStepper');
+      if (!stepper) return;
+      const topic = WS_TOPICS[wsState.topic];
+      const total = topic.tasks.length;
+      let html = '';
+      for (let i = 0; i < total; i++) {
+        const cls = i < wsState.stepIndex ? 'is-done' : (i === wsState.stepIndex ? 'is-active' : '');
+        html += `<div class="ws-step-dot ${cls}">${i + 1}</div>`;
+        if (i < total - 1) html += `<div class="ws-step-line ${i < wsState.stepIndex ? 'is-done' : ''}"></div>`;
+      }
+      stepper.innerHTML = html;
+      const chip = $('#wsProgressChip');
+      if (chip) chip.textContent = `${wsState.correct} / ${total}`;
+    }
+
+    function wsRenderTask() {
+      const topic = WS_TOPICS[wsState.topic];
+      const i = Math.min(wsState.stepIndex, topic.tasks.length - 1);
+      const t = topic.tasks[i];
+      $('#wsKicker').textContent = topic.kicker;
+      $('#wsTitle').textContent = topic.title;
+      $('#wsTaskHead').textContent = `Задача ${i + 1} / ${topic.tasks.length}`;
+      $('#wsTaskBody').innerHTML = t.q;
+      $('#wsFormulaHint').textContent = t.form;
+      $('#wsAnswer').value = '';
+      if (wsState.stepIndex >= topic.tasks.length) {
+        $('#wsFeedback').innerHTML = `<b>Сессия завершена.</b> Точность ${Math.round(wsState.correct / topic.tasks.length * 100)}% · можно проходить exit ticket.`;
+        $('#wsFeedback').className = 'ws-feedback is-ok';
+        wsOpenExit();
+      } else {
+        $('#wsFeedback').innerHTML = 'AI ждёт твой шаг. Используй формулу выше или нажми «Подсказка», если застрял.';
+        $('#wsFeedback').className = 'ws-feedback';
+      }
+      wsRenderStepper();
+      wsRenderProgress();
+    }
+
+    function wsRenderProgress() {
+      const total = WS_TOPICS[wsState.topic].tasks.length;
+      const understand = Math.min(100, 10 + wsState.stepIndex * 30 - wsState.hintsUsed * 4);
+      const solo = Math.round((wsState.correct - Math.min(wsState.correct, wsState.hintsUsed / 3)) / Math.max(1, wsState.attempts) * 100);
+      const acc = Math.round(wsState.correct / Math.max(1, wsState.attempts) * 100);
+      const setBar = (id, v) => { v = Math.max(0, Math.min(100, v)); const el = $('#wsBar' + id); if (el) el.style.width = v + '%'; const lbl = $('#wsP' + id); if (lbl) lbl.textContent = v + '%'; };
+      setBar('Understand', understand);
+      setBar('Solo', solo);
+      setBar('Acc', acc);
+    }
+
+    function wsOpenExit() {
+      const exit = $('#wsExit');
+      const quiz = $('#wsExitQuiz');
+      if (!exit || !quiz) return;
+      exit.classList.add('is-unlocked');
+      $('#wsExitMsg').textContent = '✓ Открыт. Ответь на 2 вопроса — если 2/2, AI снимет тему из P1.';
+      quiz.classList.add('is-open');
+    }
+
+    function wsSubmitAnswer() {
+      const topic = WS_TOPICS[wsState.topic];
+      if (wsState.stepIndex >= topic.tasks.length) return;
+      const t = topic.tasks[wsState.stepIndex];
+      const val = $('#wsAnswer').value;
+      if (!val.trim()) {
+        $('#wsFeedback').innerHTML = 'Введи ответ или используй «Подсказку».';
+        $('#wsFeedback').className = 'ws-feedback is-hint';
+        return;
+      }
+      wsState.attempts++;
+      const ok = wsCheckAnswer(t, val);
+      if (ok) {
+        wsState.correct++;
+        $('#wsFeedback').innerHTML = `<b>Верно!</b> ${t.form}. Шаг засчитан, идём дальше.`;
+        $('#wsFeedback').className = 'ws-feedback is-ok';
+        wsLog(`✓ Задача ${wsState.stepIndex + 1}: правильный ответ`, 'ok');
+        wsState.stepIndex++;
+        setTimeout(() => wsRenderTask(), 800);
+      } else {
+        $('#wsFeedback').innerHTML = `Пока неверно. Подсказка: <b>${topic.hints[wsState.stepIndex % topic.hints.length]}</b>`;
+        $('#wsFeedback').className = 'ws-feedback is-bad';
+        wsLog(`✗ Задача ${wsState.stepIndex + 1}: ответ «${val.slice(0, 32)}» отклонён`, 'bad');
+        wsRenderProgress();
+      }
+    }
+
+    function wsAction(kind) {
+      const topic = WS_TOPICS[wsState.topic];
+      const i = Math.min(wsState.stepIndex, topic.tasks.length - 1);
+      if (kind === 'hint') {
+        wsState.hintsUsed++;
+        const h = topic.hints[i % topic.hints.length];
+        $('#wsFeedback').innerHTML = `💡 <b>Подсказка:</b> ${h}`;
+        $('#wsFeedback').className = 'ws-feedback is-hint';
+        wsLog(`💡 Подсказка по задаче ${i + 1}`, 'hint');
+        wsRenderProgress();
+      } else if (kind === 'example') {
+        wsState.hintsUsed++;
+        const ex = topic.examples[i % topic.examples.length];
+        $('#wsFeedback').innerHTML = `📐 <b>Пример:</b> ${ex}`;
+        $('#wsFeedback').className = 'ws-feedback is-hint';
+        wsLog(`📐 Показан похожий пример`, 'hint');
+        wsRenderProgress();
+      } else if (kind === 'step') {
+        const v = $('#wsAnswer').value.trim();
+        if (!v) {
+          $('#wsFeedback').innerHTML = 'Напиши хотя бы один шаг и я проверю его логику.';
+          $('#wsFeedback').className = 'ws-feedback is-hint';
+        } else {
+          $('#wsFeedback').innerHTML = `🔍 <b>Проверяю шаг:</b> «${v.slice(0, 60)}» — логика похожа на правильную, но финальный ответ ещё не зафиксирован. Доведи решение до конца и нажми «Проверить ответ».`;
+          $('#wsFeedback').className = 'ws-feedback is-hint';
+          wsLog(`🔍 Проверка шага: «${v.slice(0, 24)}…»`, 'hint');
+        }
+      } else if (kind === 'skip') {
+        wsLog(`⤵ Задача ${i + 1} пропущена`, 'bad');
+        wsState.stepIndex++;
+        wsRenderTask();
+      } else if (kind === 'check') {
+        wsSubmitAnswer();
+      }
+    }
+
+    function wsStartTimer() {
+      if (wsState.timer) {
+        clearInterval(wsState.timer);
+        wsState.timer = null;
+        $('#wsTimer').classList.remove('is-running', 'is-warning', 'is-over');
+        $('#wsStartLabel').textContent = 'Начать 25 мин';
+        wsLog('⏸ Таймер остановлен');
+        return;
+      }
+      wsState.seconds = 25 * 60;
+      $('#wsTimer').classList.add('is-running');
+      $('#wsStartLabel').textContent = 'Стоп';
+      wsLog('▶ Таймер запущен · 25 минут');
+      wsState.timer = setInterval(() => {
+        wsState.seconds--;
+        const m = Math.floor(wsState.seconds / 60);
+        const s = wsState.seconds % 60;
+        const t = $('#wsTimer');
+        if (t) t.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        if (wsState.seconds <= 0) {
+          clearInterval(wsState.timer);
+          wsState.timer = null;
+          t.classList.remove('is-running', 'is-warning'); t.classList.add('is-over');
+          $('#wsStartLabel').textContent = 'Начать 25 мин';
+          wsLog('⏰ Время вышло. Можно ставить exit ticket.', 'hint');
+          wsOpenExit();
+        } else if (wsState.seconds <= 60) {
+          t.classList.remove('is-running'); t.classList.add('is-warning');
+        }
+      }, 1000);
+    }
+
+    let wsExitOk = 0;
+    function wsExitClick(btn) {
+      const q = btn.dataset.q;
+      const ok = btn.dataset.ok === '1';
+      const sibs = $$(`#wsExitQuiz [data-q="${q}"]`);
+      sibs.forEach(b => b.disabled = true);
+      btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+      sibs.forEach(b => { if (b !== btn && b.dataset.ok === '1') b.classList.add('is-correct'); });
+      if (ok) wsExitOk++;
+      const answered = $$('#wsExitQuiz [data-q]').filter ? [] : Array.from($$('#wsExitQuiz [data-q]'));
+      const allDone = Array.from($$('#wsExitQuiz [data-q]')).every(b => b.disabled);
+      if (allDone) {
+        const msg = $('#wsExitMsg');
+        if (wsExitOk >= 2) {
+          msg.innerHTML = `<b>2/2 — отлично!</b> AI снял тему из P1 и обновил прогноз ЕНТ. Brain Diary сохранил твой паттерн ✓`;
+          wsLog('🎯 Exit ticket 2/2 · тема снята из P1', 'ok');
+        } else {
+          msg.innerHTML = `<b>${wsExitOk}/2.</b> Ещё одна сессия завтра — и тема закроется. AI назначил повтор через 24 часа.`;
+          wsLog(`Exit ticket ${wsExitOk}/2 · назначен повтор`, 'hint');
+        }
+      }
+    }
+
+    function wsInit() {
+      if (!$('#wsStepper')) return;
+      const topicSel = $('#wsTopic');
+      if (topicSel) topicSel.addEventListener('change', () => {
+        wsState.topic = topicSel.value;
+        wsState.stepIndex = 0; wsState.correct = 0; wsState.attempts = 0; wsState.hintsUsed = 0;
+        wsExitOk = 0;
+        $('#wsExit').classList.remove('is-unlocked');
+        $('#wsExitQuiz').classList.remove('is-open');
+        $('#wsExitMsg').textContent = 'Откроется после 3 задач. 2/2 правильно — AI снимет тему из P1.';
+        $$('.ws-quiz-opt').forEach(b => { b.disabled = false; b.classList.remove('is-correct', 'is-wrong'); });
+        wsLog(`▶ Тема переключена: ${WS_TOPICS[wsState.topic].title}`);
+        wsRenderTask();
+      });
+
+      $$('#wsModeTabs [data-ws-mode]').forEach(b => b.addEventListener('click', () => {
+        $$('#wsModeTabs [data-ws-mode]').forEach(x => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        wsState.mode = b.dataset.wsMode;
+        const kicker = $('#wsKicker');
+        const modeLabel = { focus: 'P1 · ЕНТ фокус · +3 балла', practice: 'Practice · набор задач', explain: 'Explain · объясни AI', review: 'Review · разбор ошибок' };
+        if (kicker) kicker.textContent = modeLabel[wsState.mode];
+        wsLog(`Режим: ${modeLabel[wsState.mode]}`);
+      }));
+
+      $('#wsSend')?.addEventListener('click', wsSubmitAnswer);
+      $('#wsAnswer')?.addEventListener('keydown', e => { if (e.key === 'Enter') wsSubmitAnswer(); });
+      $$('[data-ws-action]').forEach(b => b.addEventListener('click', () => wsAction(b.dataset.wsAction)));
+      $('#wsStartTimer')?.addEventListener('click', wsStartTimer);
+      $$('.ws-quiz-opt').forEach(b => b.addEventListener('click', () => wsExitClick(b)));
+
+      wsRenderTask();
+    }
+    wsInit();
+
+    /* ─────────── STUDENT ANALYTICS ─────────── */
+    const AN_PERIOD_DATA = {
+      '7':  { vel: 1.34, mast: 87, risk: 3, score: 131, mult: 1, label: '7 дней' },
+      '30': { vel: 1.22, mast: 82, risk: 4, score: 128, mult: 4, label: '30 дней' },
+      '90': { vel: 1.08, mast: 76, risk: 6, score: 119, mult: 12, label: '90 дней' },
+      'all':{ vel: 0.96, mast: 71, risk: 8, score: 112, mult: 24, label: 'весь год' }
+    };
+    let anPeriod = '7';
+
+    function anSpark(id, base, period, color) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const n = 14;
+      let seed = base * 1000 + period.length;
+      const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const v = 30 + rnd() * 60 + (i / n) * (color === 'rose' ? -10 : 20);
+        html += `<i style="height:${Math.max(8, Math.min(100, v))}%"></i>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function anUpdateKpis() {
+      const d = AN_PERIOD_DATA[anPeriod];
+      $('#kpiVel').textContent = d.vel.toFixed(2);
+      $('#kpiMast').textContent = d.mast;
+      $('#kpiRisk').textContent = d.risk;
+      $('#kpiScore').textContent = d.score;
+      $('#anPeriodLabel').textContent = `период: ${d.label}`;
+      $('#anTopicsPeriodChip') && ($('#anTopicsPeriodChip').textContent = d.label);
+      $('#anTimePeriodChip') && ($('#anTimePeriodChip').textContent = d.label);
+      anSpark('sparkVel', d.vel, anPeriod, 'mint');
+      anSpark('sparkMast', d.mast, anPeriod, '');
+      anSpark('sparkRisk', d.risk, anPeriod, 'rose');
+      anSpark('sparkScore', d.score, anPeriod, 'gold');
+    }
+
+    function anDistrib(id, rows) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.innerHTML = rows.map(r => `
+        <div class="an-distrib-row">
+          <b>${r.name}</b>
+          <div class="an-distrib-stack">
+            ${r.good ? `<i class="good" style="width:${r.good}%"></i>` : ''}
+            ${r.mid ? `<i class="mid" style="width:${r.mid}%"></i>` : ''}
+            ${r.bad ? `<i class="bad" style="width:${r.bad}%"></i>` : ''}
+          </div>
+          <span class="an-distrib-val">${r.label || ''}</span>
+        </div>
+      `).join('');
+    }
+
+    function anSvgLine(svgId, series, period) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const w = 600, h = 160, pad = 8;
+      const n = AN_PERIOD_DATA[period].mult * 7;
+      const xs = (i) => pad + (i / (n - 1)) * (w - 2 * pad);
+      const ys = (v, mn, mx) => h - pad - ((v - mn) / (mx - mn || 1)) * (h - 2 * pad);
+      let seedBase = 13 + period.length;
+      const rnd = (s) => { s = (s * 9301 + 49297) % 233280; return [s, s / 233280]; };
+      let svgChildren = '';
+      const allVals = [];
+      const lines = series.map((s, si) => {
+        let seed = seedBase + si * 11;
+        const arr = [];
+        let acc = s.start;
+        for (let i = 0; i < n; i++) {
+          const [ns, r] = rnd(seed); seed = ns;
+          acc += (r - 0.45) * s.noise + s.trend / n;
+          arr.push(acc);
+          allVals.push(acc);
+        }
+        return arr;
+      });
+      const mx = Math.max(...allVals), mn = Math.min(...allVals);
+      lines.forEach((arr, si) => {
+        const pts = arr.map((v, i) => `${xs(i).toFixed(1)},${ys(v, mn, mx).toFixed(1)}`).join(' ');
+        svgChildren += `<polyline fill="none" stroke="${series[si].color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" style="filter:drop-shadow(0 0 4px ${series[si].color}55);opacity:.95"></polyline>`;
+        if (series[si].fill) {
+          const fillPts = pts + ` ${xs(arr.length - 1).toFixed(1)},${h - pad} ${xs(0).toFixed(1)},${h - pad}`;
+          svgChildren += `<polygon points="${fillPts}" fill="${series[si].color}" opacity=".09"></polygon>`;
+        }
+      });
+      // Grid lines
+      for (let g = 1; g < 4; g++) {
+        const y = pad + (g / 4) * (h - 2 * pad);
+        svgChildren += `<line x1="${pad}" x2="${w - pad}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.04)" stroke-width="1"></line>`;
+      }
+      svg.innerHTML = svgChildren;
+    }
+
+    function anRenderTopics() {
+      anSvgLine('anTopicsChart', [
+        { start: 70, trend: 18, noise: 4, color: '#56d4a8', fill: true },
+        { start: 60, trend: -10, noise: 6, color: '#f76268', fill: false },
+        { start: 65, trend: 8, noise: 5, color: '#7170ff', fill: false }
+      ], anPeriod);
+      const leg = $('#anTopicsLegend');
+      if (leg) leg.innerHTML = '<span><i style="background:#56d4a8"></i>сильные темы</span><span><i style="background:#f76268"></i>P1 темы</span><span><i style="background:#7170ff"></i>средний уровень</span>';
+      anDistrib('anTopicsDist', [
+        { name: 'Производная', good: 38, mid: 24, bad: 38, label: '62%' },
+        { name: 'История КЗ', good: 56, mid: 24, bad: 20, label: '76%' },
+        { name: 'Логарифмы', good: 88, mid: 12, bad: 0, label: '88%' },
+        { name: 'Геометрия', good: 84, mid: 12, bad: 4, label: '84%' },
+        { name: 'Қаз. тілі', good: 80, mid: 16, bad: 4, label: '80%' }
+      ]);
+      const topicList = [
+        { p: 'P1', name: 'Производная: знак второй', acc: 62, why: 'паттерн ошибок повторяется 3 раза подряд', topic: 'deriv' },
+        { p: 'P2', name: 'История: хронология ханств', acc: 73, why: 'мнемоника работает в 6 из 7 карточек', topic: 'hist' },
+        { p: 'OK', name: 'Логарифмы: уравнения', acc: 88, why: 'тема закреплена, поддерживающее повторение', topic: 'log' }
+      ];
+      $('#anTopicsList').innerHTML = topicList.map(t => `
+        <div class="block-row ${t.p === 'P1' ? 'bad' : t.p === 'P2' ? 'warn' : ''}" data-an-open-ws="${t.topic}">
+          <div class="block-pct ${t.p === 'P1' ? 'bad' : t.p === 'P2' ? 'warn' : ''}">${t.acc}<small style="font-size:.5em;color:var(--text-4)">%</small></div>
+          <div>
+            <div class="block-info-tag">${t.p}</div>
+            <div class="block-info-title">${t.name}</div>
+            <div class="block-info-meta">${t.why} · клик → открыть в Workshop</div>
+          </div>
+          <span class="block-pri ${t.p === 'P1' ? 'high' : t.p === 'P2' ? 'med' : ''}">${t.p === 'OK' ? 'ok' : t.p.toLowerCase()}</span>
+          <div class="block-bar"><i style="width:${t.acc}%"></i></div>
+        </div>
+      `).join('');
+      $$('[data-an-open-ws]').forEach(el => el.addEventListener('click', () => {
+        const sel = $('#wsTopic'); if (sel) { sel.value = el.dataset.anOpenWs; sel.dispatchEvent(new Event('change')); }
+        setView('workshop');
+      }));
+    }
+
+    function anRenderTime() {
+      anSvgLine('anTimeChart', [
+        { start: 90, trend: 8, noise: 6, color: '#7170ff', fill: true },
+        { start: 60, trend: 4, noise: 4, color: '#56d4a8', fill: false },
+        { start: 30, trend: 6, noise: 3, color: '#f5c976', fill: false }
+      ], anPeriod);
+      // Heatmap
+      const hm = $('#anHeatmap');
+      if (hm) {
+        const cells = 14 * 7;
+        let s = 19;
+        const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+        let html = '';
+        for (let i = 0; i < cells; i++) {
+          const r = rnd();
+          let l = 0;
+          if (r > .22) l = 1;
+          if (r > .5) l = 2;
+          if (r > .78) l = 3;
+          if (r > .93) l = 4;
+          html += `<i data-l="${l}" title="день ${i + 1}"></i>`;
+        }
+        hm.innerHTML = html;
+      }
+      anDistrib('anBudgetDist', [
+        { name: 'AI practice', good: 42, mid: 0, bad: 0, label: '6.2ч' },
+        { name: 'Домашка', good: 28, mid: 0, bad: 0, label: '4.1ч' },
+        { name: 'Mock tests', good: 18, mid: 0, bad: 0, label: '2.7ч' },
+        { name: 'Ошибки', good: 12, mid: 0, bad: 0, label: '1.8ч' }
+      ]);
+    }
+
+    function anRenderForecast() {
+      anSvgLine('anForecastChart', [
+        { start: 132, trend: 5, noise: 1.5, color: '#56d4a8', fill: false },
+        { start: 128, trend: 4, noise: 1.2, color: '#7170ff', fill: true },
+        { start: 124, trend: 3, noise: 1.5, color: '#f76268', fill: false }
+      ], anPeriod);
+      anDistrib('anProbDist', [
+        { name: '125+', good: 96, mid: 0, bad: 0, label: '96%' },
+        { name: '130+', good: 82, mid: 0, bad: 0, label: '82%' },
+        { name: '132+', good: 74, mid: 0, bad: 0, label: '74%' },
+        { name: '135+', good: 48, mid: 0, bad: 0, label: '48%' },
+        { name: '140 (макс.)', good: 18, mid: 0, bad: 0, label: '18%' }
+      ]);
+      const impacts = [
+        { name: 'Закрыть «производная: знак»', impact: '+3.1 балла', mode: 'P1', why: '7 ошибок за 30 дней — главный долг' },
+        { name: 'Поднять историю до 80%', impact: '+1.8 балла', mode: 'P2', why: 'мнемоника даёт быстрый рост' },
+        { name: 'Ежедневный 12-мин recall', impact: '+1.4 балла', mode: 'OK', why: 'удержание +18%' },
+        { name: '2 полных mock в неделю', impact: '+0.9 балла', mode: 'OK', why: 'симуляция давления экзамена' }
+      ];
+      $('#anImpactList').innerHTML = impacts.map(t => `
+        <div class="block-row ${t.mode === 'P1' ? 'bad' : t.mode === 'P2' ? 'warn' : ''}">
+          <div class="block-pct ${t.mode === 'P1' ? 'bad' : t.mode === 'P2' ? 'warn' : ''}">${t.impact.split(' ')[0]}</div>
+          <div>
+            <div class="block-info-tag">${t.mode}</div>
+            <div class="block-info-title">${t.name}</div>
+            <div class="block-info-meta">${t.why}</div>
+          </div>
+          <span class="block-pri ${t.mode === 'P1' ? 'high' : t.mode === 'P2' ? 'med' : ''}">${t.mode === 'OK' ? 'do' : t.mode.toLowerCase()}</span>
+          <div class="block-bar"><i style="width:${parseFloat(t.impact) * 22}%"></i></div>
+        </div>
+      `).join('');
+    }
+
+    function anSwitchPanel(mode) {
+      $$('[data-an-panel]').forEach(p => p.classList.toggle('is-active', p.dataset.anPanel === mode));
+      if (mode === 'topics') anRenderTopics();
+      if (mode === 'time') anRenderTime();
+      if (mode === 'forecast') anRenderForecast();
+    }
+
+    function anInit() {
+      if (!$('#anModeTabs')) return;
+      $$('#anModeTabs [data-an-mode]').forEach(b => b.addEventListener('click', () => {
+        $$('#anModeTabs [data-an-mode]').forEach(x => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        anSwitchPanel(b.dataset.anMode);
+      }));
+      $$('#anPeriod [data-an-period]').forEach(b => b.addEventListener('click', () => {
+        $$('#anPeriod [data-an-period]').forEach(x => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        anPeriod = b.dataset.anPeriod;
+        anUpdateKpis();
+        const active = document.querySelector('[data-an-panel].is-active')?.dataset.anPanel;
+        if (active) anSwitchPanel(active);
+      }));
+      $('#anCompare')?.addEventListener('click', () => {
+        $('#anCompare').textContent = $('#anCompare').textContent.includes('11Б') ? 'Сравнивается с 11Б ✓' : 'Сравнить с 11Б';
+      });
+      $('#anUpdate')?.addEventListener('click', () => {
+        $('#anUpdate').textContent = 'План обновлён ✓';
+        setTimeout(() => $('#anUpdate').textContent = 'Обновить план', 1800);
+      });
+      anUpdateKpis();
+    }
+    anInit();
+
+    console.log('%c SchoolMind · Student Workspace ', 'background:linear-gradient(180deg,#7170ff,#5e6ad2);color:#fff;padding:5px 12px;border-radius:6px;font-weight:600;font-family:Inter');
+    console.log('%c hotkeys: 1–9 jump · ⌘K search · all sections accessible ', 'color:#8a93e6;font-family:JetBrains Mono;font-size:11px');
+  </script>
+</body>
+
+</html>

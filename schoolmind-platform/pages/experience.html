@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06081a">
+<meta name="color-scheme" content="dark">
+<title>SchoolMind · AI Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   SchoolMind · AI Experience  ·  v2 · settings + i18n
+   ═══════════════════════════════════════════════════════════ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+:root{
+  --bg-0:#060f0c;
+  --bg-1:#0a1812;
+  --surface:rgba(255,255,255,.04);
+  --surface-2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#ebf5ee;
+  --text-dim:rgba(235,245,238,.62);
+  --text-dimmer:rgba(235,245,238,.34);
+
+  /* accent — green palette */
+  --accent-1:#3d8a5e;  /* deep forest */
+  --accent-2:#5cbb89;  /* sage primary */
+  --accent-3:#6ee9b9;  /* mint highlight */
+
+  --green:#4ad7a4;
+  --amber:#f59e0b;
+  --red:#ef4444;
+
+  --grad-primary:linear-gradient(135deg,var(--accent-1) 0%,var(--accent-2) 60%,var(--accent-3) 130%);
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+
+  --speed:1;
+  --energy:0;
+}
+
+body{
+  min-height:100vh;
+  background:var(--bg-0);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-feature-settings:'ss01','cv11','cv02';
+  letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  cursor:none;
+}
+body.no-cursor{cursor:auto}
+body.no-cursor button,body.no-cursor a{cursor:pointer}
+body.reduced-motion *{
+  animation-duration:.01ms !important;
+  transition-duration:.01ms !important;
+}
+
+::selection{background:rgba(92,187,137,.45);color:#fff}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(92,187,137,.32);border-radius:50px}
+::-webkit-scrollbar-thumb:hover{background:rgba(92,187,137,.55)}
+
+button,input,textarea{font-family:inherit;color:inherit;background:none;border:none;outline:none}
+button{cursor:none}
+body.no-cursor button{cursor:pointer}
+
+/* ─── BACKGROUND ──────────────────────────────────────── */
+#bg-grid{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(99,102,241,.18),transparent 50%),
+    radial-gradient(ellipse at 80% 100%,rgba(168,85,247,.16),transparent 55%),
+    radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.06),transparent 70%),
+    var(--bg-0);
+}
+#bg-grid::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  -webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  opacity:calc(.3 + var(--energy)*.4);
+  transition:opacity .8s var(--ease);
+}
+#bg-particles{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.85}
+#bg-particles.is-off{display:none}
+#bg-noise{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/></svg>");
+}
+
+/* cursor */
+#cursor{
+  position:fixed;left:0;top:0;width:24px;height:24px;
+  border:1.5px solid rgba(255,255,255,.85);border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;z-index:9999;
+  mix-blend-mode:difference;
+  transition:width .25s var(--ease),height .25s var(--ease),
+             border-radius .25s var(--ease),background .25s var(--ease);
+}
+#cursor.is-hover{width:48px;height:48px;background:rgba(129,140,248,.18);border-color:rgba(165,180,252,.9)}
+#cursor.is-press{width:18px;height:18px;background:rgba(255,255,255,.4)}
+#cursor-glow{
+  position:fixed;left:0;top:0;width:520px;height:520px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(99,102,241,.18),transparent 60%);
+  pointer-events:none;z-index:9998;
+  mix-blend-mode:screen;
+  filter:blur(8px);
+  opacity:calc(.55 + var(--energy)*.4);
+  transition:opacity .8s var(--ease);
+}
+body.no-cursor #cursor,body.no-cursor #cursor-glow{display:none}
+@media(hover:none){
+  body{cursor:auto}
+  button{cursor:pointer}
+  #cursor,#cursor-glow{display:none}
+}
+
+/* ─── SCENE BASE ────────────────────────────────────── */
+.scene{
+  position:fixed;inset:0;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  padding:32px 20px;
+  opacity:0;pointer-events:none;
+  transform:translateY(12px) scale(.985);
+  transition:opacity calc(.55s / var(--speed)) var(--ease),
+             transform calc(.55s / var(--speed)) var(--ease);
+  overflow-y:auto;overflow-x:hidden;
+}
+.scene.is-active{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.scene-inner{width:100%;max-width:1080px;margin:auto}
+
+/* HUD top */
+.hud-top{
+  position:fixed;top:18px;left:18px;right:18px;z-index:150;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  pointer-events:none;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+}
+.hud-cluster{display:flex;align-items:center;gap:10px;pointer-events:auto}
+.hud-tag,.hud-meter,.hud-btn{
+  padding:7px 14px;border-radius:50px;
+  background:rgba(10,13,36,.5);border:1px solid var(--border);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  color:var(--text-dim);
+  display:flex;align-items:center;gap:8px;
+}
+.hud-tag .pulse,.lang-pill .pulse{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);box-shadow:0 0 8px var(--green);
+  animation:hudPulse 1.6s ease-in-out infinite;
+}
+@keyframes hudPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+.hud-meter-bar{width:60px;height:3px;background:rgba(255,255,255,.06);border-radius:50px;overflow:hidden}
+.hud-meter-fill{
+  height:100%;width:calc(var(--energy)*100%);
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-3));
+  border-radius:50px;transition:width .5s var(--ease);
+  box-shadow:0 0 8px rgba(99,102,241,.5);
+}
+
+.hud-btn{
+  cursor:none;transition:all .25s var(--ease);
+  font-size:10.5px;font-weight:700;
+}
+body.no-cursor .hud-btn{cursor:pointer}
+.hud-btn:hover{color:#fff;border-color:var(--border-strong);background:rgba(99,102,241,.12)}
+.hud-btn .ic{font-size:13px}
+
+/* side rail */
+#rail{
+  position:fixed;right:24px;top:50%;transform:translateY(-50%);
+  z-index:200;display:flex;flex-direction:column;gap:14px;
+  font-family:'JetBrains Mono',monospace;pointer-events:auto;
+}
+.rail-item{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 10px;border-radius:50px;
+  background:rgba(10,13,36,.4);border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  font-size:9.5px;font-weight:700;letter-spacing:.18em;
+  color:var(--text-dimmer);text-transform:uppercase;
+  transition:all .35s var(--ease);cursor:none;
+}
+body.no-cursor .rail-item{cursor:pointer}
+.rail-item:hover{color:var(--text-dim);border-color:var(--border-strong)}
+.rail-item .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .35s var(--ease)}
+.rail-item.is-current{color:var(--text);border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.1)}
+.rail-item.is-current .dot{background:var(--accent-1);box-shadow:0 0 10px var(--accent-1)}
+.rail-item.is-done{color:var(--text-dim)}
+.rail-item.is-done .dot{background:var(--green)}
+@media(max-width:760px){#rail{display:none}}
+
+/* ═══════════════════════════════════════════════════════════
+   1 · LOADING / COMET
+   ═══════════════════════════════════════════════════════════ */
+.comet-stage{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center}
+.comet{
+  position:absolute;top:50%;left:50%;
+  width:140px;height:140px;border-radius:34px;
+  background:var(--grad-primary);
+  display:flex;align-items:center;justify-content:center;font-size:64px;
+  box-shadow:0 0 60px rgba(99,102,241,.55),0 0 120px rgba(168,85,247,.35),inset 0 0 0 1.5px rgba(255,255,255,.18);
+  transform:translate(-50%,-50%) translate(-110vw,-50vh) rotate(-22deg) scale(.6);
+  filter:blur(2px) brightness(1.4);opacity:0;
+  animation:cometFly 2.2s var(--ease) .25s forwards,cometSettle 1.4s var(--ease) 2.45s forwards;
+  z-index:2;
+}
+.comet::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 55%);pointer-events:none}
+.comet-trail{
+  position:absolute;top:50%;left:50%;width:130vw;height:14px;
+  background:linear-gradient(90deg,transparent 0%,rgba(99,102,241,.05) 30%,rgba(99,102,241,.4) 60%,rgba(168,85,247,.7) 80%,rgba(34,211,238,.95) 99%,transparent 100%);
+  filter:blur(7px);transform-origin:right center;
+  transform:translate(-100%,-50%) rotate(-22deg) scaleX(0);
+  border-radius:50px;opacity:0;
+  animation:trailFly 2.2s var(--ease) .25s forwards,trailFade 1s ease-out 2.3s forwards;
+  z-index:1;
+}
+@keyframes cometFly{
+  0%{opacity:0;transform:translate(-50%,-50%) translate(-110vw,-50vh) rotate(-22deg) scale(.6);filter:blur(2px) brightness(1.4)}
+  20%{opacity:1}
+  85%{opacity:1;transform:translate(-50%,-50%) translate(2vw,1vh) rotate(-12deg) scale(1.05);filter:blur(.5px) brightness(1.15)}
+  100%{opacity:1;transform:translate(-50%,-50%) translate(0,0) rotate(0) scale(1);filter:blur(0) brightness(1)}
+}
+@keyframes cometSettle{0%,100%{transform:translate(-50%,-50%) translate(0,0) rotate(0) scale(1)}50%{transform:translate(-50%,-50%) translate(0,-6px) rotate(0) scale(1.02)}}
+@keyframes trailFly{0%{opacity:0;transform:translate(-100%,-50%) rotate(-22deg) scaleX(0)}25%{opacity:1}85%{opacity:.9;transform:translate(-30%,-50%) rotate(-12deg) scaleX(1)}100%{opacity:0;transform:translate(0%,-50%) rotate(0deg) scaleX(0)}}
+@keyframes trailFade{to{opacity:0}}
+.comet-glow{
+  position:absolute;top:50%;left:50%;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(99,102,241,.4),transparent 60%);
+  transform:translate(-50%,-50%) scale(0);opacity:0;filter:blur(30px);
+  animation:cometGlow 2s var(--ease) 2.4s forwards;
+}
+@keyframes cometGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(0)}60%{opacity:.7;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}}
+
+.loading-text{
+  position:absolute;left:50%;top:calc(50% + 130px);transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--text-dim);display:flex;align-items:center;gap:10px;
+  opacity:0;animation:loadTextIn .6s var(--ease) 2.6s forwards;
+  white-space:nowrap;
+}
+.loading-text .lt-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-1);box-shadow:0 0 8px var(--accent-1);animation:dotBlink 1s ease-in-out infinite}
+@keyframes loadTextIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes dotBlink{0%,100%{opacity:.3}50%{opacity:1}}
+
+.skip-link{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dimmer);opacity:0;
+  animation:loadTextIn .5s var(--ease) 3.2s forwards;
+}
+.skip-link:hover{color:var(--text-dim)}
+
+/* ═══════════════════════════════════════════════════════════
+   2 · CUTSCENE
+   ═══════════════════════════════════════════════════════════ */
+.cutscene-wrap{width:100%;max-width:780px;font-family:'JetBrains Mono',monospace;position:relative}
+.cs-header{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:22px;margin-bottom:22px;border-bottom:1px dashed var(--border);
+  font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text-dimmer);
+}
+.cs-header .lights{display:flex;gap:5px}
+.cs-header .lights span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12)}
+.cs-header .lights span:first-child{background:#ff5f57}
+.cs-header .lights span:nth-child(2){background:#ffbd2e}
+.cs-header .lights span:nth-child(3){background:#28c941}
+.cs-header .session{margin-left:auto;color:var(--text-dim)}
+
+.cs-body{font-size:14.5px;line-height:1.95;min-height:380px}
+.cs-line{display:flex;gap:14px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.cs-line.is-show{opacity:1;transform:translateX(0)}
+.cs-line .ts{color:var(--text-dimmer);min-width:62px;font-size:11.5px;padding-top:3px}
+.cs-line .icn{width:18px;text-align:center}
+.cs-line .text{flex:1;color:rgba(255,255,255,.78)}
+.cs-line.is-error .text{color:#fca5a5}
+.cs-line.is-warn .text{color:#fcd34d}
+.cs-line.is-success .text{color:#6ee7b7;text-shadow:0 0 14px rgba(110,231,183,.5)}
+.cs-line.is-system .text{color:var(--accent-1)}
+.cs-line .text strong{color:#fff;font-weight:600}
+.cs-line.is-glitch .text{animation:textGlitch .35s steps(1) 1}
+@keyframes textGlitch{0%,40%,100%{transform:translate(0);filter:hue-rotate(0)}20%{transform:translate(-2px,1px);filter:hue-rotate(80deg)}60%{transform:translate(2px,-1px);filter:hue-rotate(-40deg)}}
+.cs-cursor{display:inline-block;width:8px;height:14px;background:var(--accent-1);vertical-align:-2px;margin-left:4px;box-shadow:0 0 6px var(--accent-1);animation:csBlink .9s steps(1) infinite}
+@keyframes csBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.cs-bar{display:inline-block;width:120px;height:6px;border-radius:50px;background:rgba(255,255,255,.06);vertical-align:middle;margin-left:10px;overflow:hidden;position:relative}
+.cs-bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--red),var(--amber));border-radius:50px;transition:width .5s var(--ease)}
+.cs-bar.ok::after{background:linear-gradient(90deg,var(--accent-1),var(--accent-3))}
+
+/* ═══════════════════════════════════════════════════════════
+   3 · HUB
+   ═══════════════════════════════════════════════════════════ */
+.scene-inner.hub{text-align:center;padding:60px 0}
+.hub-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:50px;
+  background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent-1);margin-bottom:24px;
+}
+.hub-eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:hudPulse 1.6s ease-in-out infinite}
+
+.hub-title{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(40px,7vw,84px);font-weight:900;line-height:1;
+  letter-spacing:-3px;
+  background:linear-gradient(180deg,#fff 30%,rgba(165,180,252,.55) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:18px;
+}
+.hub-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent-1),var(--accent-2) 50%,var(--accent-3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hub-sub{font-size:clamp(14px,1.4vw,16.5px);color:var(--text-dim);max-width:580px;margin:0 auto 48px;line-height:1.6}
+
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:920px;margin:0 auto}
+@media(max-width:840px){.hub-grid{grid-template-columns:1fr;max-width:420px}}
+
+.hub-card{
+  position:relative;text-align:left;
+  padding:30px 26px 26px;
+  background:rgba(10,13,36,.5);
+  border:1px solid var(--border);border-radius:22px;
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  cursor:none;
+  transition:all calc(.4s / var(--speed)) var(--ease);
+  overflow:hidden;isolation:isolate;
+}
+body.no-cursor .hub-card{cursor:pointer}
+.hub-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(99,102,241,.18),transparent 55%);
+  opacity:0;transition:opacity .4s var(--ease);pointer-events:none;z-index:0;
+}
+.hub-card:hover::before{opacity:1}
+.hub-card::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(129,140,248,.6),transparent);
+  transform:scaleX(0);transform-origin:center;
+  transition:transform calc(.5s / var(--speed)) var(--ease);
+}
+.hub-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(99,102,241,.3);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(99,102,241,.15),0 0 80px rgba(99,102,241,calc(.15 + var(--energy)*.2));
+}
+.hub-card:hover::after{transform:scaleX(1)}
+.hub-card:active{transform:translateY(-2px) scale(.99)}
+
+.hub-card-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--text-dimmer);margin-bottom:14px;position:relative;z-index:1}
+.hub-card-icon{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(168,85,247,.12));
+  border:1px solid rgba(99,102,241,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;
+  box-shadow:0 0 24px rgba(99,102,241,calc(.15 + var(--energy)*.25));
+  transition:all .35s var(--ease);position:relative;z-index:1;
+}
+.hub-card:hover .hub-card-icon{transform:scale(1.08) rotate(-3deg)}
+.hub-card[data-hub="2"] .hub-card-icon{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(99,102,241,.1));border-color:rgba(34,211,238,.25)}
+.hub-card[data-hub="3"] .hub-card-icon{background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(236,72,153,.12));border-color:rgba(168,85,247,.3)}
+
+.hub-card-title{font-family:'Inter',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px;line-height:1.2;position:relative;z-index:1}
+.hub-card-desc{font-size:13.5px;color:var(--text-dim);line-height:1.6;margin-bottom:24px;position:relative;z-index:1}
+.hub-card-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent-1);padding-top:14px;border-top:1px solid var(--border);
+  width:100%;justify-content:space-between;position:relative;z-index:1;
+  transition:color .25s var(--ease);
+}
+.hub-card:hover .hub-card-cta{color:#fff}
+.hub-card-cta .arr{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(99,102,241,.15);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  transition:transform .3s var(--ease),background .3s var(--ease);
+}
+.hub-card:hover .hub-card-cta .arr{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));transform:translateX(4px)}
+
+.hub-foot{margin-top:56px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dimmer)}
+.hub-foot .dot{width:4px;height:4px;border-radius:50%;background:var(--text-dimmer)}
+
+/* ═══════════════════════════════════════════════════════════
+   4 · AI CHAT
+   ═══════════════════════════════════════════════════════════ */
+.scene-inner.ai{max-width:720px}
+.ai-frame{
+  background:rgba(10,13,36,.55);
+  border:1px solid var(--border);border-radius:24px;
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  overflow:hidden;
+  box-shadow:0 32px 100px rgba(0,0,0,.55);position:relative;
+}
+.ai-frame::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(99,102,241,.6),rgba(34,211,238,.4),transparent);
+  background-size:200% 100%;animation:aiBar 4s linear infinite;
+}
+@keyframes aiBar{to{background-position:-200% 0}}
+.ai-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--border)}
+.ai-head-avatar{width:36px;height:36px;border-radius:11px;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 20px rgba(99,102,241,.5);position:relative}
+.ai-head-avatar::after{content:"";position:absolute;bottom:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--bg-1);box-shadow:0 0 8px var(--green);animation:hudPulse 1.6s ease-in-out infinite}
+.ai-head-info{flex:1;min-width:0}
+.ai-head-name{font-weight:700;font-size:14px;letter-spacing:-.2px}
+.ai-head-status{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-top:2px}
+.ai-head-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dimmer);text-align:right}
+
+.ai-msgs{padding:24px 22px;min-height:340px;max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.55}
+.ai-msg{display:flex;gap:10px;align-items:flex-end;opacity:0;transform:translateY(8px);animation:msgIn .35s var(--ease) forwards}
+@keyframes msgIn{to{opacity:1;transform:translateY(0)}}
+.ai-msg-bubble{padding:11px 16px;border-radius:16px;max-width:78%;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ai-msg.from-ai .ai-msg-bubble{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.18);border-bottom-left-radius:4px;color:rgba(255,255,255,.92)}
+.ai-msg.from-user{justify-content:flex-end}
+.ai-msg.from-user .ai-msg-bubble{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border-bottom-right-radius:4px;color:#fff;font-weight:500}
+.ai-typing{display:flex;align-items:center;gap:5px;padding:14px 16px}
+.ai-typing span{width:7px;height:7px;border-radius:50%;background:var(--accent-1);animation:typeBounce 1.2s ease-in-out infinite}
+.ai-typing span:nth-child(2){animation-delay:.15s}
+.ai-typing span:nth-child(3){animation-delay:.3s}
+@keyframes typeBounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+
+.ai-input{padding:16px 20px 22px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.ai-input-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dimmer);font-weight:700}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ai-chip{
+  padding:9px 16px;border-radius:50px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--text);font-size:12.5px;font-weight:500;
+  transition:all .25s var(--ease);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.ai-chip:hover{background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.45);color:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(99,102,241,.25)}
+.ai-chip:disabled{opacity:.35;pointer-events:none}
+.ai-chip .emoji{font-size:14px}
+
+.ai-progress{margin:14px 22px 0;padding-bottom:14px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dimmer);gap:14px}
+.ai-progress-bar{flex:1;height:2px;background:rgba(255,255,255,.06);border-radius:50px;overflow:hidden}
+.ai-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-1),var(--accent-3));border-radius:50px;transition:width .6s var(--ease);box-shadow:0 0 8px rgba(99,102,241,.6)}
+
+/* ═══════════════════════════════════════════════════════════
+   5 · PROOF
+   ═══════════════════════════════════════════════════════════ */
+.scene-inner.proof{max-width:1080px}
+.proof-head{text-align:center;margin-bottom:48px}
+.proof-head .hub-eyebrow{margin-bottom:18px}
+.proof-head h2{
+  font-family:'Inter',sans-serif;font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-1.5px;line-height:1.1;
+  background:linear-gradient(180deg,#fff,rgba(165,180,252,.65));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:14px;
+}
+.proof-head p{font-size:15px;color:var(--text-dim);max-width:540px;margin:0 auto;line-height:1.6}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:880px){.proof-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+
+.log-card{
+  position:relative;padding:24px 22px;
+  background:rgba(10,13,36,.55);border:1px solid var(--border);border-radius:18px;
+  backdrop-filter:blur(20px);
+  font-family:'JetBrains Mono',monospace;
+  transition:all calc(.35s / var(--speed)) var(--ease);overflow:hidden;
+}
+.log-card::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green),var(--accent-3));box-shadow:0 0 12px var(--green)}
+.log-card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.3);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.log-head{display:flex;align-items:center;justify-content:space-between;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--text-dimmer);padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed var(--border);gap:8px}
+.log-verified{display:inline-flex;align-items:center;gap:5px;color:var(--green)}
+.log-verified::before{content:"●";font-size:10px;animation:hudPulse 1.6s ease-in-out infinite}
+.log-from{font-family:'Inter',sans-serif;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.log-avatar{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--border-strong);flex-shrink:0}
+.log-avatar.hr{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(99,102,241,.1));color:#67e8f9}
+.log-avatar.bank{background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(34,211,238,.1));color:#6ee7b7}
+.log-avatar.uni{background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(236,72,153,.1));color:#d8b4fe}
+.log-name{font-size:13px;font-weight:700;letter-spacing:-.1px;line-height:1.2}
+.log-role{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dimmer);letter-spacing:.1em;margin-top:3px}
+.log-msg{font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.78);margin-bottom:14px}
+.log-msg::before{content:"\201C";color:var(--accent-1);font-size:18px;font-family:'JetBrains Mono',monospace}
+.log-msg::after{content:"\201D";color:var(--accent-1);font-size:18px;font-family:'JetBrains Mono',monospace}
+.log-meta{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.16em;color:var(--text-dimmer);gap:8px}
+.log-meta strong{color:var(--text-dim);font-weight:600}
+
+/* ═══════════════════════════════════════════════════════════
+   6 · END
+   ═══════════════════════════════════════════════════════════ */
+.scene-inner.end{text-align:center;max-width:760px;padding:40px 0}
+.end-status{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px;border-radius:50px;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:#6ee7b7;margin-bottom:28px;
+}
+.end-status::before{content:"●";animation:hudPulse 1.5s ease-in-out infinite}
+.end-title{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(36px,6.5vw,72px);font-weight:900;letter-spacing:-2.5px;line-height:1.05;
+  background:linear-gradient(180deg,#fff,rgba(165,180,252,.55));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:18px;
+}
+.end-title em{font-style:normal;background:linear-gradient(135deg,var(--accent-3),var(--accent-1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.end-sub{font-size:16px;color:var(--text-dim);max-width:560px;margin:0 auto 36px;line-height:1.65}
+
+.end-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:620px;margin:0 auto 40px}
+@media(max-width:560px){.end-stats{grid-template-columns:1fr 1fr}.end-stats > :last-child{grid-column:span 2}}
+.end-stat{padding:22px 18px;background:rgba(10,13,36,.55);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(20px)}
+.end-stat-num{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-1.5px;background:linear-gradient(135deg,var(--accent-1),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.end-stat-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dimmer);margin-top:6px}
+
+.end-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.end-btn{
+  padding:14px 28px;border-radius:50px;
+  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:-.1px;
+  transition:all .3s var(--ease);
+  display:inline-flex;align-items:center;gap:10px;
+}
+.end-btn.primary{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 6px 24px rgba(99,102,241,.45),inset 0 0 0 1px rgba(255,255,255,.16)}
+.end-btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(99,102,241,.6),inset 0 0 0 1px rgba(255,255,255,.22)}
+.end-btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-dim)}
+.end-btn.ghost:hover{color:#fff;border-color:var(--border-strong);background:rgba(255,255,255,.07)}
+
+/* ═══════════════════════════════════════════════════════════
+   AI HINT
+   ═══════════════════════════════════════════════════════════ */
+#ai-hint{
+  position:fixed;bottom:28px;left:28px;z-index:300;max-width:320px;
+  padding:16px 18px;
+  background:rgba(10,13,36,.85);border:1px solid rgba(99,102,241,.3);border-radius:16px;
+  backdrop-filter:blur(24px);
+  box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 32px rgba(99,102,241,.18);
+  display:flex;gap:12px;align-items:flex-start;
+  opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
+}
+#ai-hint.is-show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.hint-icon{width:32px;height:32px;border-radius:10px;flex-shrink:0;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 16px rgba(99,102,241,.45)}
+.hint-body{flex:1;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+.hint-body strong{display:block;font-weight:700;margin-bottom:3px;font-size:11.5px;letter-spacing:.04em}
+.hint-close{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--text-dim);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s var(--ease)}
+.hint-close:hover{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:600px){#ai-hint{left:16px;right:16px;bottom:16px;max-width:none}}
+
+/* ═══════════════════════════════════════════════════════════
+   ADAPTIVE STATES
+   ═══════════════════════════════════════════════════════════ */
+body.is-frenzy{--speed:1.6}
+body.is-frenzy .hub-card,body.is-frenzy .ai-chip,body.is-frenzy .end-btn{
+  box-shadow:0 0 0 1px rgba(34,211,238,.3),0 0 32px rgba(34,211,238,.18);
+}
+body.is-frenzy #cursor{border-color:#67e8f9}
+body.is-calm{--speed:.85}
+
+/* ═══════════════════════════════════════════════════════════
+   SETTINGS PANEL
+   ═══════════════════════════════════════════════════════════ */
+#settings-backdrop{
+  position:fixed;inset:0;z-index:9000;
+  background:rgba(3,5,15,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease);
+}
+#settings-backdrop.is-show{opacity:1;pointer-events:auto}
+
+#settings-panel{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);
+  z-index:9001;
+  background:linear-gradient(180deg,rgba(15,18,42,.96),rgba(8,11,30,.98));
+  border-left:1px solid var(--border-strong);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  transform:translateX(100%);
+  transition:transform .45s var(--ease);
+  display:flex;flex-direction:column;
+  box-shadow:-32px 0 80px rgba(0,0,0,.5);
+}
+#settings-panel.is-show{transform:translateX(0)}
+
+.set-head{padding:22px 24px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.set-head-icon{
+  width:38px;height:38px;border-radius:12px;
+  background:var(--grad-primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;
+  box-shadow:0 0 20px rgba(99,102,241,.4);
+}
+.set-head-info{flex:1}
+.set-head-title{font-family:'Inter',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.4px}
+.set-head-sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dimmer);margin-top:3px}
+.set-close{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--text-dim);font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s var(--ease);
+}
+.set-close:hover{color:#fff;background:rgba(255,255,255,.08);border-color:var(--border-strong)}
+
+.set-body{flex:1;overflow-y:auto;padding:18px 24px 24px}
+.set-section{margin-bottom:22px;padding-bottom:22px;border-bottom:1px dashed var(--border)}
+.set-section:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.set-label{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:12px;
+}
+.set-desc{font-size:12px;color:var(--text-dimmer);line-height:1.5;margin-top:8px}
+
+/* language buttons */
+.set-lang{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.set-lang-btn{
+  padding:14px 10px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1.5px solid var(--border);
+  color:var(--text-dim);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+  transition:all .25s var(--ease);
+  cursor:none;
+}
+body.no-cursor .set-lang-btn{cursor:pointer}
+.set-lang-btn .flag{font-size:22px;line-height:1}
+.set-lang-btn .code{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--text-dimmer);text-transform:uppercase}
+.set-lang-btn:hover{border-color:rgba(99,102,241,.3);background:rgba(99,102,241,.05);color:#fff}
+.set-lang-btn.is-active{
+  border-color:var(--accent-1);background:rgba(99,102,241,.1);color:#fff;
+  box-shadow:0 0 0 1px var(--accent-1),0 6px 18px rgba(99,102,241,.25);
+}
+.set-lang-btn.is-active .code{color:var(--accent-1)}
+
+/* accent swatches */
+.set-accent{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.set-accent-btn{
+  height:56px;border-radius:14px;
+  border:1.5px solid var(--border);
+  background:rgba(255,255,255,.02);
+  position:relative;
+  transition:all .25s var(--ease);cursor:none;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:6px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);
+}
+body.no-cursor .set-accent-btn{cursor:pointer}
+.set-accent-btn::before{
+  content:"";position:absolute;top:8px;left:8px;right:8px;height:24px;
+  border-radius:8px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:0 4px 16px var(--shadow,rgba(99,102,241,.3));
+}
+.set-accent-btn:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.set-accent-btn.is-active{
+  border-color:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.4);
+  color:#fff;
+}
+
+/* toggles */
+.set-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 16px;
+  background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:14px;
+  margin-bottom:8px;
+  transition:all .2s var(--ease);
+}
+.set-toggle-row:hover{border-color:var(--border-strong);background:rgba(255,255,255,.04)}
+.set-toggle-info{flex:1;min-width:0}
+.set-toggle-name{font-size:13.5px;font-weight:600;letter-spacing:-.1px}
+.set-toggle-desc{font-size:11.5px;color:var(--text-dimmer);margin-top:3px;line-height:1.4}
+
+.set-switch{
+  width:44px;height:26px;border-radius:50px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  position:relative;cursor:none;
+  transition:all .25s var(--ease);
+  flex-shrink:0;
+}
+body.no-cursor .set-switch{cursor:pointer}
+.set-switch::after{
+  content:"";position:absolute;top:2px;left:2px;
+  width:20px;height:20px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+  transition:all .25s var(--ease);
+}
+.set-switch.is-on{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border-color:transparent;box-shadow:0 0 16px rgba(99,102,241,.4)}
+.set-switch.is-on::after{left:20px}
+
+.set-foot{padding:18px 24px 22px;border-top:1px solid var(--border);display:flex;gap:10px}
+.set-btn{
+  flex:1;padding:12px 16px;border-radius:50px;
+  font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:-.05px;
+  transition:all .25s var(--ease);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.set-btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-dim)}
+.set-btn.ghost:hover{color:#fff;border-color:var(--border-strong);background:rgba(255,255,255,.07)}
+.set-btn.primary{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 4px 18px rgba(99,102,241,.4)}
+.set-btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(99,102,241,.55)}
+
+/* live language pill on hud */
+.lang-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:700;letter-spacing:.18em;
+}
+.lang-pill .flag{font-size:13px}
+
+@media(max-width:560px){
+  .hud-top{font-size:9.5px;letter-spacing:.15em}
+  .hud-tag,.hud-meter,.hud-btn{padding:6px 10px}
+  .hud-meter-bar{width:40px}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════════════════════ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  body{cursor:auto}
+  #cursor,#cursor-glow{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ background ═══ -->
+<div id="bg-grid"></div>
+<canvas id="bg-particles"></canvas>
+<div id="bg-noise"></div>
+
+<!-- cursor -->
+<div id="cursor-glow"></div>
+<div id="cursor"></div>
+
+<!-- HUD -->
+<div class="hud-top">
+  <div class="hud-cluster">
+    <div class="hud-tag"><span class="pulse"></span><span id="hud-status" data-i18n="hud.booting">SYSTEM · BOOTING</span></div>
+    <div class="hud-meter"><span data-i18n="hud.energy">ENERGY</span><span class="hud-meter-bar"><span class="hud-meter-fill"></span></span></div>
+  </div>
+  <div class="hud-cluster">
+    <button class="hud-btn lang-pill" id="hud-lang" title="Switch language">
+      <span class="flag" id="hud-lang-flag">🇺🇸</span>
+      <span id="hud-lang-code">EN</span>
+    </button>
+    <button class="hud-btn" id="hud-settings" title="Settings"><span class="ic">⚙</span><span data-i18n="set.btn">Settings</span></button>
+  </div>
+</div>
+
+<!-- side rail -->
+<nav id="rail" aria-label="Scenes"></nav>
+
+<!-- ═══ SCENE 1 · LOADING ═══ -->
+<section class="scene is-active" id="scene-loading" data-scene="loading">
+  <div class="comet-stage">
+    <div class="comet-glow"></div>
+    <div class="comet-trail"></div>
+    <div class="comet">🧠</div>
+    <div class="loading-text"><span class="lt-dot"></span><span data-i18n="loading.text">Initializing system…</span></div>
+    <button class="skip-link" data-skip data-i18n="loading.skip">SKIP →</button>
+  </div>
+</section>
+
+<!-- ═══ SCENE 2 · CUTSCENE ═══ -->
+<section class="scene" id="scene-cutscene" data-scene="cutscene">
+  <div class="scene-inner cutscene-wrap">
+    <div class="cs-header">
+      <span class="lights"><span></span><span></span><span></span></span>
+      <span>schoolmind.ai · system console</span>
+      <span class="session" data-i18n="cs.session">SESSION-0001</span>
+    </div>
+    <div class="cs-body" id="cs-body"></div>
+    <button class="skip-link" data-skip data-i18n="loading.skip" style="position:absolute;bottom:-40px;left:50%;animation:none;opacity:1">SKIP →</button>
+  </div>
+</section>
+
+<!-- ═══ SCENE 3 · HUB ═══ -->
+<section class="scene" id="scene-hub" data-scene="hub">
+  <div class="scene-inner hub">
+    <div class="hub-eyebrow"><span class="pulse"></span> <span data-i18n="hub.eyebrow">AI · System Online · v1.0</span></div>
+    <h1 class="hub-title"><span data-i18n="hub.title.a">AI </span><em data-i18n="hub.title.b">Experience</em></h1>
+    <p class="hub-sub" data-i18n="hub.sub">Living interface that adapts to you.</p>
+
+    <div class="hub-grid">
+      <button class="hub-card" data-hub="1" data-go="ai">
+        <div class="hub-card-num" data-i18n="hub.card1.num">01 · CORE</div>
+        <div class="hub-card-icon">⚡</div>
+        <div class="hub-card-title" data-i18n="hub.card1.title">Start Experience</div>
+        <div class="hub-card-desc" data-i18n="hub.card1.desc">Launch the AI flow.</div>
+        <div class="hub-card-cta"><span data-i18n="hub.card1.cta">Begin sequence</span><span class="arr">→</span></div>
+      </button>
+      <button class="hub-card" data-hub="2" data-go="proof">
+        <div class="hub-card-num" data-i18n="hub.card2.num">02 · NETWORK</div>
+        <div class="hub-card-icon">◉</div>
+        <div class="hub-card-title" data-i18n="hub.card2.title">Explore System</div>
+        <div class="hub-card-desc" data-i18n="hub.card2.desc">See validation logs.</div>
+        <div class="hub-card-cta"><span data-i18n="hub.card2.cta">Open log feed</span><span class="arr">→</span></div>
+      </button>
+      <button class="hub-card" data-hub="3" data-go="end">
+        <div class="hub-card-num" data-i18n="hub.card3.num">03 · OUTPUT</div>
+        <div class="hub-card-icon">✦</div>
+        <div class="hub-card-title" data-i18n="hub.card3.title">AI Analysis</div>
+        <div class="hub-card-desc" data-i18n="hub.card3.desc">Reveal the result.</div>
+        <div class="hub-card-cta"><span data-i18n="hub.card3.cta">Reveal result</span><span class="arr">→</span></div>
+      </button>
+    </div>
+
+    <div class="hub-foot">
+      <span>v1.0</span><span class="dot"></span>
+      <span data-i18n="hub.foot.adaptive">Adaptive UI · ON</span><span class="dot"></span>
+      <span><span data-i18n="hub.foot.uptime">Uptime</span> · <span id="hub-uptime">00:00</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 4 · AI CHAT ═══ -->
+<section class="scene" id="scene-ai" data-scene="ai">
+  <div class="scene-inner ai">
+    <div class="ai-frame">
+      <div class="ai-head">
+        <div class="ai-head-avatar">🧠</div>
+        <div class="ai-head-info">
+          <div class="ai-head-name" data-i18n="ai.name">SchoolMind · Core</div>
+          <div class="ai-head-status" data-i18n="ai.status">Online · Listening</div>
+        </div>
+        <div class="ai-head-meta" id="ai-meta" data-i18n="ai.metaSecure">SECURE · END-TO-END</div>
+      </div>
+      <div class="ai-msgs" id="ai-msgs"></div>
+      <div class="ai-input">
+        <div class="ai-input-label" id="ai-input-label">Choose response · 1 of 3</div>
+        <div class="ai-chips" id="ai-chips"></div>
+      </div>
+      <div class="ai-progress">
+        <span data-i18n="ai.progress">BUILDING PROFILE</span>
+        <span class="ai-progress-bar"><span class="ai-progress-fill" id="ai-prog"></span></span>
+        <span id="ai-prog-pct">0%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 5 · PROOF ═══ -->
+<section class="scene" id="scene-proof" data-scene="proof">
+  <div class="scene-inner proof">
+    <div class="proof-head">
+      <div class="hub-eyebrow"><span class="pulse"></span> <span data-i18n="proof.eyebrow">Verified · System Logs</span></div>
+      <h2 data-i18n="proof.title">Trust, written to disk</h2>
+      <p data-i18n="proof.sub">External validators wrote these signals.</p>
+    </div>
+    <div class="proof-grid">
+      <article class="log-card">
+        <div class="log-head">
+          <span><span data-i18n="proof.log">LOG</span> · 0001 · <span data-i18n="proof.l1.cat">INTEGRATION</span></span>
+          <span class="log-verified" data-i18n="proof.verified">VERIFIED</span>
+        </div>
+        <div class="log-from">
+          <div class="log-avatar hr">👤</div>
+          <div>
+            <div class="log-name">Aigerim K.</div>
+            <div class="log-role" data-i18n="proof.l1.role">HR · Tech Talent Lead</div>
+          </div>
+        </div>
+        <p class="log-msg" data-i18n="proof.l1.msg">SchoolMind cut our screening time by 60%.</p>
+        <div class="log-meta"><span>2026-04-12 · 09:14 UTC</span><span><strong>SHA</strong> 7f3a…b21</span></div>
+      </article>
+
+      <article class="log-card">
+        <div class="log-head">
+          <span><span data-i18n="proof.log">LOG</span> · 0002 · <span data-i18n="proof.l2.cat">PARTNERSHIP</span></span>
+          <span class="log-verified" data-i18n="proof.verified">VERIFIED</span>
+        </div>
+        <div class="log-from">
+          <div class="log-avatar bank">🏦</div>
+          <div>
+            <div class="log-name">Daulet B.</div>
+            <div class="log-role" data-i18n="proof.l2.role">Halyk Bank · Innovation</div>
+          </div>
+        </div>
+        <p class="log-msg" data-i18n="proof.l2.msg">A platform we'd genuinely back.</p>
+        <div class="log-meta"><span>2026-04-18 · 14:02 UTC</span><span><strong>SHA</strong> 2c91…fa04</span></div>
+      </article>
+
+      <article class="log-card">
+        <div class="log-head">
+          <span><span data-i18n="proof.log">LOG</span> · 0003 · <span data-i18n="proof.l3.cat">ACADEMIC</span></span>
+          <span class="log-verified" data-i18n="proof.verified">VERIFIED</span>
+        </div>
+        <div class="log-from">
+          <div class="log-avatar uni">🎓</div>
+          <div>
+            <div class="log-name">Prof. Saltanat M.</div>
+            <div class="log-role" data-i18n="proof.l3.role">Nazarbayev Univ. · CS Faculty</div>
+          </div>
+        </div>
+        <p class="log-msg" data-i18n="proof.l3.msg">Students moved from passive to active learners.</p>
+        <div class="log-meta"><span>2026-04-22 · 08:48 UTC</span><span><strong>SHA</strong> 9d8e…c5e7</span></div>
+      </article>
+    </div>
+    <div style="margin-top:36px;text-align:center">
+      <button class="end-btn primary" data-go="end" data-i18n="proof.continue">Continue → Result</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 6 · END ═══ -->
+<section class="scene" id="scene-end" data-scene="end">
+  <div class="scene-inner end">
+    <div class="end-status" data-i18n="end.status">Profile compiled</div>
+    <h1 class="end-title"><span data-i18n="end.title.a">System </span><em data-i18n="end.title.b">Result</em></h1>
+    <p class="end-sub" data-i18n="end.sub">SchoolMind isn't a website — it's an adaptive AI layer.</p>
+
+    <div class="end-stats">
+      <div class="end-stat"><div class="end-stat-num" data-count="50000">0</div><div class="end-stat-lbl" data-i18n="end.stat1">Active learners</div></div>
+      <div class="end-stat"><div class="end-stat-num" data-count="1200">0</div><div class="end-stat-lbl" data-i18n="end.stat2">Teachers onboard</div></div>
+      <div class="end-stat"><div class="end-stat-num" data-count="87" data-suffix="%">0</div><div class="end-stat-lbl" data-i18n="end.stat3">Match confidence</div></div>
+    </div>
+
+    <div class="end-actions">
+      <button class="end-btn primary" data-restart data-i18n="end.restart">↻ Restart Experience</button>
+      <button class="end-btn ghost" data-go="hub" data-i18n="end.back">← Back to Hub</button>
+    </div>
+  </div>
+</section>
+
+<!-- AI hint -->
+<aside id="ai-hint" role="status" aria-live="polite">
+  <div class="hint-icon">✦</div>
+  <div class="hint-body">
+    <strong id="hint-title">AI suggestion</strong>
+    <span id="hint-text">Take your time — the system adapts to your pace.</span>
+  </div>
+  <button class="hint-close" id="hint-close" aria-label="Dismiss">×</button>
+</aside>
+
+<!-- ═══ SETTINGS PANEL ═══ -->
+<div id="settings-backdrop"></div>
+<aside id="settings-panel" role="dialog" aria-label="Settings">
+  <div class="set-head">
+    <div class="set-head-icon">⚙</div>
+    <div class="set-head-info">
+      <div class="set-head-title" data-i18n="set.title">Settings</div>
+      <div class="set-head-sub" data-i18n="set.sub">System personalization</div>
+    </div>
+    <button class="set-close" id="set-close" aria-label="Close">×</button>
+  </div>
+
+  <div class="set-body">
+    <!-- LANGUAGE -->
+    <div class="set-section">
+      <div class="set-label"><span data-i18n="set.lang">Language</span><span class="set-label-val" id="set-lang-val">EN</span></div>
+      <div class="set-lang">
+        <button class="set-lang-btn" data-lang="en"><span class="flag">🇺🇸</span><span data-i18n="set.lang.en">English</span><span class="code">EN</span></button>
+        <button class="set-lang-btn" data-lang="ru"><span class="flag">🇷🇺</span><span data-i18n="set.lang.ru">Русский</span><span class="code">RU</span></button>
+        <button class="set-lang-btn" data-lang="kk"><span class="flag">🇰🇿</span><span data-i18n="set.lang.kk">Қазақша</span><span class="code">KK</span></button>
+      </div>
+    </div>
+
+    <!-- ACCENT -->
+    <div class="set-section">
+      <div class="set-label"><span data-i18n="set.accent">Accent color</span></div>
+      <div class="set-accent">
+        <button class="set-accent-btn" data-accent="indigo" style="--c1:#6366f1;--c2:#a855f7;--shadow:rgba(99,102,241,.4)" data-i18n="set.accent.indigo">Indigo</button>
+        <button class="set-accent-btn" data-accent="cyan"   style="--c1:#22d3ee;--c2:#6366f1;--shadow:rgba(34,211,238,.4)" data-i18n="set.accent.cyan">Cyan</button>
+        <button class="set-accent-btn" data-accent="violet" style="--c1:#a855f7;--c2:#ec4899;--shadow:rgba(168,85,247,.4)" data-i18n="set.accent.violet">Violet</button>
+        <button class="set-accent-btn" data-accent="emerald" style="--c1:#10b981;--c2:#22d3ee;--shadow:rgba(16,185,129,.4)" data-i18n="set.accent.emerald">Emerald</button>
+      </div>
+    </div>
+
+    <!-- TOGGLES -->
+    <div class="set-section">
+      <div class="set-toggle-row">
+        <div class="set-toggle-info">
+          <div class="set-toggle-name" data-i18n="set.motion">Reduce motion</div>
+          <div class="set-toggle-desc" data-i18n="set.motion.desc">Disables smooth transitions</div>
+        </div>
+        <button class="set-switch" id="sw-motion" aria-label="Reduce motion"></button>
+      </div>
+      <div class="set-toggle-row">
+        <div class="set-toggle-info">
+          <div class="set-toggle-name" data-i18n="set.particles">Particle background</div>
+          <div class="set-toggle-desc" data-i18n="set.particles.desc">Animated network of dots</div>
+        </div>
+        <button class="set-switch" id="sw-particles" aria-label="Particles"></button>
+      </div>
+      <div class="set-toggle-row">
+        <div class="set-toggle-info">
+          <div class="set-toggle-name" data-i18n="set.cursor">Custom cursor</div>
+          <div class="set-toggle-desc" data-i18n="set.cursor.desc">Ring + glow halo around mouse</div>
+        </div>
+        <button class="set-switch" id="sw-cursor" aria-label="Cursor"></button>
+      </div>
+      <div class="set-toggle-row">
+        <div class="set-toggle-info">
+          <div class="set-toggle-name" data-i18n="set.hints">AI hints</div>
+          <div class="set-toggle-desc" data-i18n="set.hints.desc">Idle suggestions popup</div>
+        </div>
+        <button class="set-switch" id="sw-hints" aria-label="AI hints"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="set-foot">
+    <button class="set-btn ghost" id="set-reset"><span>↺</span><span data-i18n="set.reset">Reset to defaults</span></button>
+    <button class="set-btn primary" id="set-done"><span data-i18n="set.close">Close</span></button>
+  </div>
+</aside>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   I18N · 3 languages
+   ═══════════════════════════════════════════════════════════ */
+const I18N = {
+  en: {
+    'hud.booting':'SYSTEM · BOOTING','hud.boot':'Boot','hud.cutscene':'Cutscene','hud.hub':'Hub',
+    'hud.ai':'AI Flow','hud.proof':'Validation','hud.end':'Result','hud.energy':'ENERGY',
+    'loading.text':'Initializing system…','loading.skip':'SKIP →',
+    'cs.session':'SESSION-0001',
+    'cs.line1':'Detecting environment…',
+    'cs.line2':'Problem detected: <strong>education chaos</strong>',
+    'cs.line3':'Information overload',
+    'cs.line4':'Time wasted',
+    'cs.line5':'Searching adjacent solutions…',
+    'cs.line6':'Initializing <strong>SchoolMind core</strong>',
+    'cs.line7':'Loading neural modules',
+    'cs.line8':'Solution ready · entering interface',
+    'hub.eyebrow':'AI · System Online · v1.0',
+    'hub.title.a':'AI ','hub.title.b':'Experience',
+    'hub.sub':'A living interface that adapts to you. Choose how to explore the system — it learns from every click, pause, and moment of attention.',
+    'hub.card1.num':'01 · CORE','hub.card1.title':'Start Experience',
+    'hub.card1.desc':'Launch the guided AI flow. Answer 3 questions, watch the system build your profile in real-time.',
+    'hub.card1.cta':'Begin sequence',
+    'hub.card2.num':'02 · NETWORK','hub.card2.title':'Explore System',
+    'hub.card2.desc':'See verified validation logs from HR, banking and academic partners. Trust signals — measured.',
+    'hub.card2.cta':'Open log feed',
+    'hub.card3.num':'03 · OUTPUT','hub.card3.title':'AI Analysis',
+    'hub.card3.desc':'Skip ahead to the system result — your profile compiled into a single decision frame.',
+    'hub.card3.cta':'Reveal result',
+    'hub.foot.adaptive':'Adaptive UI · ON','hub.foot.uptime':'Uptime',
+    'ai.name':'SchoolMind · Core','ai.status':'Online · Listening',
+    'ai.metaSecure':'SECURE · END-TO-END','ai.metaAnalyzing':'ANALYZING','ai.metaReady':'PROFILE READY',
+    'ai.signal':'SIGNAL','ai.signals':'SIGNALS',
+    'ai.choose':'Choose response','ai.of':'of',
+    'ai.compiled':'Profile compiled','ai.continue':'Continue to validation',
+    'ai.q1':'Welcome. What pulls you to SchoolMind today?',
+    'ai.q1.opt1':'I want to ace the ENT exam','ai.q1.opt2':'I want to build deeper skills','ai.q1.opt3':'I lead a team / school',
+    'ai.q2':'Got it. How much time can you give it weekly?',
+    'ai.q2.opt1':'Under 3 hours · light','ai.q2.opt2':'5–8 hours · steady','ai.q2.opt3':'10+ hours · all-in',
+    'ai.q3':'Last one. What\'s your favorite mode?',
+    'ai.q3.opt1':'Bite-sized tasks','ai.q3.opt2':'Deep focus sessions','ai.q3.opt3':'Team / live drills',
+    'ai.summary':'Profile compiled. Recommended path: {path}. Match confidence — 87%.',
+    'ai.path.ent':'high-intensity ENT track','ai.path.learn':'deep-skill ladder','ai.path.lead':'leader / orchestrator role',
+    'ai.path.low':'micro-routine','ai.path.mid':'steady cadence','ai.path.high':'sprint mode',
+    'ai.path.micro':'fragmented daily slots','ai.path.deep':'long focus blocks','ai.path.social':'team-driven loops',
+    'ai.progress':'BUILDING PROFILE',
+    'proof.eyebrow':'Verified · System Logs','proof.title':'Trust, written to disk',
+    'proof.sub':'External validators wrote these signals into the system. Every entry is signed, timestamped, and immutable.',
+    'proof.l1.cat':'INTEGRATION','proof.l1.role':'HR · Tech Talent Lead',
+    'proof.l1.msg':'SchoolMind cut our screening time by 60%. The AI doesn\'t just match keywords — it surfaces actual capability.',
+    'proof.l2.cat':'PARTNERSHIP','proof.l2.role':'Halyk Bank · Innovation',
+    'proof.l2.msg':'A platform we\'d genuinely back. The signal-to-noise ratio in their pipeline is something we haven\'t seen at this scale in EdTech.',
+    'proof.l3.cat':'ACADEMIC','proof.l3.role':'Nazarbayev Univ. · CS Faculty',
+    'proof.l3.msg':'My students using SchoolMind moved from passive to active learners in under three weeks. The adaptive layer is genuinely novel.',
+    'proof.continue':'Continue → Result','proof.verified':'VERIFIED','proof.log':'LOG',
+    'end.status':'Profile compiled','end.title.a':'System ','end.title.b':'Result',
+    'end.sub':'SchoolMind isn\'t a website — it\'s an adaptive AI layer for education in Kazakhstan. Personal mentors, real-time analytics, and a verified trust network — running as one living system.',
+    'end.stat1':'Active learners','end.stat2':'Teachers onboard','end.stat3':'Match confidence',
+    'end.restart':'↻ Restart Experience','end.back':'← Back to Hub',
+    'hint.hub1.t':'◉ AI suggestion','hint.hub1.x':'Card #1 has the highest match score for new users.',
+    'hint.hub2.t':'◉ AI suggestion','hint.hub2.x':'Hover any card — the system tracks your interest.',
+    'hint.ai1.t':'◉ AI noticed','hint.ai1.x':'You took a moment. No rush — the system is listening.',
+    'hint.ai2.t':'◉ AI noticed','hint.ai2.x':'Each answer adjusts your match in real-time.',
+    'hint.proof1.t':'◉ Tip','hint.proof1.x':'These logs are fixtures — in production they\'re cryptographically signed.',
+    'hint.end1.t':'◉ Replay','hint.end1.x':'Hit Restart to run the full sequence again with fresh state.',
+    'hint.def1.t':'◉ AI here','hint.def1.x':'Move your cursor — the interface reacts.',
+    'set.title':'Settings','set.sub':'System personalization','set.btn':'Settings',
+    'set.lang':'Language','set.lang.en':'English','set.lang.ru':'Русский','set.lang.kk':'Қазақша',
+    'set.accent':'Accent color','set.accent.indigo':'Indigo','set.accent.cyan':'Cyan','set.accent.violet':'Violet','set.accent.emerald':'Emerald',
+    'set.motion':'Reduce motion','set.motion.desc':'Disables smooth transitions and animations',
+    'set.particles':'Particle background','set.particles.desc':'Animated network of dots',
+    'set.cursor':'Custom cursor','set.cursor.desc':'Ring and glow halo around the mouse',
+    'set.hints':'AI hints','set.hints.desc':'Idle suggestion popups',
+    'set.reset':'Reset to defaults','set.close':'Close','set.on':'ON','set.off':'OFF'
+  },
+  ru: {
+    'hud.booting':'СИСТЕМА · ЗАГРУЗКА','hud.boot':'Загрузка','hud.cutscene':'Катсцена','hud.hub':'Хаб',
+    'hud.ai':'AI-поток','hud.proof':'Валидация','hud.end':'Результат','hud.energy':'ЭНЕРГИЯ',
+    'loading.text':'Инициализация системы…','loading.skip':'ПРОПУСТИТЬ →',
+    'cs.session':'СЕАНС-0001',
+    'cs.line1':'Сканирование среды…',
+    'cs.line2':'Обнаружена проблема: <strong>хаос в образовании</strong>',
+    'cs.line3':'Информационная перегрузка',
+    'cs.line4':'Потери времени',
+    'cs.line5':'Поиск смежных решений…',
+    'cs.line6':'Инициализация <strong>ядра SchoolMind</strong>',
+    'cs.line7':'Загрузка нейромодулей',
+    'cs.line8':'Решение готово · вход в интерфейс',
+    'hub.eyebrow':'AI · Система онлайн · v1.0',
+    'hub.title.a':'AI ','hub.title.b':'Опыт',
+    'hub.sub':'Живой интерфейс, который подстраивается под тебя. Выбери способ исследования — система учится с каждым кликом, паузой и моментом внимания.',
+    'hub.card1.num':'01 · ЯДРО','hub.card1.title':'Запустить опыт',
+    'hub.card1.desc':'Запусти AI-сценарий. Ответь на 3 вопроса — система соберёт твой профиль в реальном времени.',
+    'hub.card1.cta':'Начать',
+    'hub.card2.num':'02 · СЕТЬ','hub.card2.title':'Изучить систему',
+    'hub.card2.desc':'Открой проверенные логи от HR, банков и академических партнёров. Сигналы доверия — измеримы.',
+    'hub.card2.cta':'Открыть логи',
+    'hub.card3.num':'03 · ИТОГ','hub.card3.title':'AI-анализ',
+    'hub.card3.desc':'Перейти сразу к результату — твой профиль в одном кадре решения.',
+    'hub.card3.cta':'Показать итог',
+    'hub.foot.adaptive':'Адаптивный UI · ВКЛ','hub.foot.uptime':'Аптайм',
+    'ai.name':'SchoolMind · Ядро','ai.status':'Онлайн · Слушает',
+    'ai.metaSecure':'ЗАЩИЩЕНО · СКВОЗНОЕ ШИФРОВАНИЕ','ai.metaAnalyzing':'АНАЛИЗ','ai.metaReady':'ПРОФИЛЬ ГОТОВ',
+    'ai.signal':'СИГНАЛ','ai.signals':'СИГНАЛОВ',
+    'ai.choose':'Выбери ответ','ai.of':'из',
+    'ai.compiled':'Профиль собран','ai.continue':'Перейти к валидации',
+    'ai.q1':'Привет. Что привело тебя в SchoolMind?',
+    'ai.q1.opt1':'Хочу сдать ЕНТ на максимум','ai.q1.opt2':'Хочу прокачать навыки глубже','ai.q1.opt3':'Веду команду / школу',
+    'ai.q2':'Понял. Сколько времени готов уделять в неделю?',
+    'ai.q2.opt1':'до 3 часов · легко','ai.q2.opt2':'5–8 часов · стабильно','ai.q2.opt3':'10+ часов · полностью',
+    'ai.q3':'Последний. Какой режим тебе ближе?',
+    'ai.q3.opt1':'Маленькие задачки','ai.q3.opt2':'Глубокая концентрация','ai.q3.opt3':'Команда / live-сессии',
+    'ai.summary':'Профиль собран. Рекомендуемый путь: {path}. Совместимость — 87%.',
+    'ai.path.ent':'интенсивный трек ЕНТ','ai.path.learn':'лестница глубоких навыков','ai.path.lead':'роль лидера / оркестратора',
+    'ai.path.low':'микро-режим','ai.path.mid':'устойчивый темп','ai.path.high':'спринт',
+    'ai.path.micro':'дробные слоты в день','ai.path.deep':'длинные блоки фокуса','ai.path.social':'командные циклы',
+    'ai.progress':'СБОРКА ПРОФИЛЯ',
+    'proof.eyebrow':'Проверено · Системные логи','proof.title':'Доверие, записанное на диск',
+    'proof.sub':'Внешние валидаторы записали эти сигналы в систему. Каждая запись подписана, имеет timestamp и неизменяема.',
+    'proof.l1.cat':'ИНТЕГРАЦИЯ','proof.l1.role':'HR · Лид по найму',
+    'proof.l1.msg':'SchoolMind сократил время скрининга на 60%. AI не просто матчит ключевые слова — он показывает реальные способности.',
+    'proof.l2.cat':'ПАРТНЁРСТВО','proof.l2.role':'Halyk Bank · Инновации',
+    'proof.l2.msg':'Платформа, в которую мы готовы вложиться. Соотношение сигнал/шум в их воронке — то, чего мы не видели в EdTech такого масштаба.',
+    'proof.l3.cat':'АКАДЕМИЯ','proof.l3.role':'Nazarbayev Univ. · Факультет CS',
+    'proof.l3.msg':'Мои студенты с SchoolMind перешли из пассивных в активные за 3 недели. Адаптивный слой — действительно новое.',
+    'proof.continue':'Дальше → Результат','proof.verified':'ПРОВЕРЕНО','proof.log':'ЛОГ',
+    'end.status':'Профиль собран','end.title.a':'Системный ','end.title.b':'Результат',
+    'end.sub':'SchoolMind — не сайт. Это адаптивный AI-слой для образования Казахстана. Персональные наставники, аналитика реального времени и сеть доверия — всё как одна живая система.',
+    'end.stat1':'Активных учеников','end.stat2':'Учителей в системе','end.stat3':'Совместимость',
+    'end.restart':'↻ Перезапустить','end.back':'← К хабу',
+    'hint.hub1.t':'◉ AI рекомендует','hint.hub1.x':'У карточки #1 — самая высокая совместимость для новичков.',
+    'hint.hub2.t':'◉ AI рекомендует','hint.hub2.x':'Наведи на любую карточку — система отслеживает интерес.',
+    'hint.ai1.t':'◉ AI заметил','hint.ai1.x':'Ты задумался. Не торопись — система слушает.',
+    'hint.ai2.t':'◉ AI заметил','hint.ai2.x':'Каждый ответ меняет твой матч в реальном времени.',
+    'hint.proof1.t':'◉ Совет','hint.proof1.x':'Эти логи — демо. В продакшене они криптографически подписаны.',
+    'hint.end1.t':'◉ Повтор','hint.end1.x':'Жми Restart, чтобы запустить весь сценарий заново.',
+    'hint.def1.t':'◉ AI здесь','hint.def1.x':'Двигай курсор — интерфейс реагирует.',
+    'set.title':'Настройки','set.sub':'Персонализация системы','set.btn':'Настройки',
+    'set.lang':'Язык','set.lang.en':'English','set.lang.ru':'Русский','set.lang.kk':'Қазақша',
+    'set.accent':'Акцентный цвет','set.accent.indigo':'Индиго','set.accent.cyan':'Циан','set.accent.violet':'Фиолет','set.accent.emerald':'Изумруд',
+    'set.motion':'Уменьшить анимации','set.motion.desc':'Отключает плавные переходы и анимации',
+    'set.particles':'Фоновые частицы','set.particles.desc':'Анимированная сеть точек',
+    'set.cursor':'Кастомный курсор','set.cursor.desc':'Кольцо и halo вокруг мыши',
+    'set.hints':'AI-подсказки','set.hints.desc':'Всплывающие подсказки в простой',
+    'set.reset':'Сбросить настройки','set.close':'Закрыть','set.on':'ВКЛ','set.off':'ВЫКЛ'
+  },
+  kk: {
+    'hud.booting':'ЖҮЙЕ · ЖҮКТЕЛУДЕ','hud.boot':'Жүктеу','hud.cutscene':'Катсцена','hud.hub':'Хаб',
+    'hud.ai':'AI ағыны','hud.proof':'Валидация','hud.end':'Нәтиже','hud.energy':'ЭНЕРГИЯ',
+    'loading.text':'Жүйе іске қосылуда…','loading.skip':'ӨТКІЗУ →',
+    'cs.session':'СЕАНС-0001',
+    'cs.line1':'Орта сканерленуде…',
+    'cs.line2':'Мәселе анықталды: <strong>білімдегі хаос</strong>',
+    'cs.line3':'Ақпараттық шамадан тыс жүктеме',
+    'cs.line4':'Уақыт жоғалту',
+    'cs.line5':'Жанама шешімдер ізделуде…',
+    'cs.line6':'<strong>SchoolMind ядросы</strong> іске қосылуда',
+    'cs.line7':'Нейромодульдер жүктелуде',
+    'cs.line8':'Шешім дайын · интерфейске кіру',
+    'hub.eyebrow':'AI · Жүйе онлайн · v1.0',
+    'hub.title.a':'AI ','hub.title.b':'Тәжірибе',
+    'hub.sub':'Саған бейімделетін тірі интерфейс. Жүйені қалай зерттейтініңді таңда — әр клик, кідіріс және назар сәтінен ол үйренеді.',
+    'hub.card1.num':'01 · ЯДРО','hub.card1.title':'Тәжірибені бастау',
+    'hub.card1.desc':'AI-сценарийін іске қос. 3 сұраққа жауап бер — жүйе нақты уақытта профиліңді құрады.',
+    'hub.card1.cta':'Бастау',
+    'hub.card2.num':'02 · ЖЕЛІ','hub.card2.title':'Жүйені зерттеу',
+    'hub.card2.desc':'HR, банктер мен академиялық серіктестердің тексерілген логтарын аш. Сенім сигналдары — өлшенген.',
+    'hub.card2.cta':'Логтарды ашу',
+    'hub.card3.num':'03 · ҚОРЫТЫНДЫ','hub.card3.title':'AI талдау',
+    'hub.card3.desc':'Нәтижеге өту — профиліңнің бір шешім кадрында жинақталуы.',
+    'hub.card3.cta':'Нәтижені көрсету',
+    'hub.foot.adaptive':'Бейімделгіш UI · ҚОСУЛЫ','hub.foot.uptime':'Аптайм',
+    'ai.name':'SchoolMind · Ядро','ai.status':'Онлайн · Тыңдауда',
+    'ai.metaSecure':'ҚАУІПСІЗ · ЕКІ ЖАҚТЫ ШИФРЛАУ','ai.metaAnalyzing':'ТАЛДАУ','ai.metaReady':'ПРОФИЛЬ ДАЙЫН',
+    'ai.signal':'СИГНАЛ','ai.signals':'СИГНАЛ',
+    'ai.choose':'Жауапты таңда','ai.of':'/',
+    'ai.compiled':'Профиль жинақталды','ai.continue':'Валидацияға өту',
+    'ai.q1':'Сәлем. Сені SchoolMind-қа не әкелді?',
+    'ai.q1.opt1':'ҰБТ-ны жоғары балға тапсырғым келеді','ai.q1.opt2':'Терең дағдыларды дамытқым келеді','ai.q1.opt3':'Команда / мектепті басқарамын',
+    'ai.q2':'Түсінікті. Аптасына қанша уақыт бере аласың?',
+    'ai.q2.opt1':'3 сағатқа дейін · жеңіл','ai.q2.opt2':'5–8 сағат · тұрақты','ai.q2.opt3':'10+ сағат · толық',
+    'ai.q3':'Соңғысы. Қай режим саған жақын?',
+    'ai.q3.opt1':'Шағын тапсырмалар','ai.q3.opt2':'Терең фокус сессиясы','ai.q3.opt3':'Команда / live-жаттығу',
+    'ai.summary':'Профиль жинақталды. Ұсынылған жол: {path}. Сәйкестік — 87%.',
+    'ai.path.ent':'қарқынды ҰБТ трегі','ai.path.learn':'терең дағдылар сатысы','ai.path.lead':'көшбасшы / оркестратор рөлі',
+    'ai.path.low':'микро-режим','ai.path.mid':'тұрақты қарқын','ai.path.high':'спринт',
+    'ai.path.micro':'күн ішіндегі бөлшек слоттар','ai.path.deep':'ұзақ фокус блоктары','ai.path.social':'командалық циклдер',
+    'ai.progress':'ПРОФИЛЬ ҚҰРУ',
+    'proof.eyebrow':'Расталған · Жүйелік логтар','proof.title':'Сенім, дискіге жазылған',
+    'proof.sub':'Сыртқы валидаторлар бұл сигналдарды жүйеге жазды. Әр жазба қол қойылған, timestamp-пен және өзгермейді.',
+    'proof.l1.cat':'ИНТЕГРАЦИЯ','proof.l1.role':'HR · Талант жетекшісі',
+    'proof.l1.msg':'SchoolMind біздің скрининг уақытын 60%-ға қысқартты. AI тек кілт сөздерді ғана емес, нақты қабілеттерді көрсетеді.',
+    'proof.l2.cat':'СЕРІКТЕСТІК','proof.l2.role':'Halyk Bank · Инновациялар',
+    'proof.l2.msg':'Біз шынымен қолдайтын платформа. Олардың воронкасындағы сигнал/шу қатынасы — EdTech-те бұл ауқымда көрмеген нәрсе.',
+    'proof.l3.cat':'АКАДЕМИЯ','proof.l3.role':'Назарбаев Унив. · CS факультеті',
+    'proof.l3.msg':'SchoolMind-пен оқитын студенттерім 3 апта ішінде пассивтіден белсендіге өтті. Бейімделгіш қабат — расында жаңа.',
+    'proof.continue':'Жалғастыру → Нәтиже','proof.verified':'РАСТАЛҒАН','proof.log':'ЛОГ',
+    'end.status':'Профиль жинақталды','end.title.a':'Жүйелік ','end.title.b':'Нәтиже',
+    'end.sub':'SchoolMind — сайт емес. Бұл Қазақстан білім беруі үшін бейімделгіш AI-қабат. Дербес тәлімгерлер, нақты уақыттағы аналитика және сенім желісі — бір тірі жүйе ретінде.',
+    'end.stat1':'Белсенді оқушылар','end.stat2':'Жүйедегі мұғалімдер','end.stat3':'Сәйкестік',
+    'end.restart':'↻ Қайта бастау','end.back':'← Хабқа оралу',
+    'hint.hub1.t':'◉ AI ұсынады','hint.hub1.x':'#1 карточкасының жаңа қолданушылар үшін ең жоғары сәйкестігі бар.',
+    'hint.hub2.t':'◉ AI ұсынады','hint.hub2.x':'Кез келген карточкаға меңзе — жүйе қызығушылықты бақылайды.',
+    'hint.ai1.t':'◉ AI байқады','hint.ai1.x':'Ойландың. Асықпа — жүйе тыңдауда.',
+    'hint.ai2.t':'◉ AI байқады','hint.ai2.x':'Әр жауап сәйкестігіңді нақты уақытта реттейді.',
+    'hint.proof1.t':'◉ Кеңес','hint.proof1.x':'Бұл логтар — демо. Өндірісте олар криптографиялық қол қойылған.',
+    'hint.end1.t':'◉ Қайталау','hint.end1.x':'Restart басып, барлық сценарийді жаңадан іске қос.',
+    'hint.def1.t':'◉ AI осында','hint.def1.x':'Курсорды қозғат — интерфейс жауап береді.',
+    'set.title':'Баптаулар','set.sub':'Жүйені дербестендіру','set.btn':'Баптаулар',
+    'set.lang':'Тіл','set.lang.en':'English','set.lang.ru':'Русский','set.lang.kk':'Қазақша',
+    'set.accent':'Акцент түсі','set.accent.indigo':'Индиго','set.accent.cyan':'Циан','set.accent.violet':'Күлгін','set.accent.emerald':'Изумруд',
+    'set.motion':'Анимацияны азайту','set.motion.desc':'Тегіс өтулер мен анимацияларды өшіреді',
+    'set.particles':'Фондық бөлшектер','set.particles.desc':'Нүктелер желісі',
+    'set.cursor':'Арнайы курсор','set.cursor.desc':'Тінтуір айналасындағы сақина мен halo',
+    'set.hints':'AI-кеңестер','set.hints.desc':'Бос тұрғанда қалқымалы кеңестер',
+    'set.reset':'Бастапқыға қайтару','set.close':'Жабу','set.on':'ҚОСУЛЫ','set.off':'ӨШУЛІ'
+  }
+};
+
+const LANG_FLAGS = {en:'🇺🇸', ru:'🇷🇺', kk:'🇰🇿'};
+const LANG_CODES = {en:'EN', ru:'RU', kk:'KK'};
+
+const ACCENTS = {
+  indigo:  {a1:'#6366f1', a2:'#a855f7', a3:'#22d3ee'},
+  cyan:    {a1:'#22d3ee', a2:'#6366f1', a3:'#a855f7'},
+  violet:  {a1:'#a855f7', a2:'#ec4899', a3:'#22d3ee'},
+  emerald: {a1:'#10b981', a2:'#22d3ee', a3:'#6366f1'}
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Settings (persisted)
+   ═══════════════════════════════════════════════════════════ */
+const DEFAULT_SETTINGS = {
+  lang:'en', accent:'indigo',
+  reducedMotion:false, particles:true, customCursor:true, hints:true
+};
+
+const Settings = {
+  data: {...DEFAULT_SETTINGS},
+  load(){
+    try{
+      const raw = localStorage.getItem('smx-settings');
+      if(raw) this.data = {...DEFAULT_SETTINGS, ...JSON.parse(raw)};
+    }catch(e){}
+    // honor system reduced-motion if user hasn't explicitly set it
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('smx-settings')){
+      this.data.reducedMotion = true;
+    }
+  },
+  save(){
+    try{ localStorage.setItem('smx-settings', JSON.stringify(this.data)); }catch(e){}
+  },
+  set(key, val){
+    this.data[key] = val;
+    this.save();
+    this.apply();
+  },
+  reset(){
+    this.data = {...DEFAULT_SETTINGS};
+    this.save();
+    this.apply();
+    SettingsUI.sync();
+  },
+  apply(){
+    const d = this.data;
+    document.documentElement.lang = d.lang;
+    // accent
+    const a = ACCENTS[d.accent] || ACCENTS.indigo;
+    document.documentElement.style.setProperty('--accent-1', a.a1);
+    document.documentElement.style.setProperty('--accent-2', a.a2);
+    document.documentElement.style.setProperty('--accent-3', a.a3);
+    // toggles
+    document.body.classList.toggle('reduced-motion', d.reducedMotion);
+    document.body.classList.toggle('no-cursor', !d.customCursor);
+    document.getElementById('bg-particles').classList.toggle('is-off', !d.particles);
+    // i18n
+    I18N_apply();
+    // hud lang pill
+    document.getElementById('hud-lang-flag').textContent = LANG_FLAGS[d.lang];
+    document.getElementById('hud-lang-code').textContent = LANG_CODES[d.lang];
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   i18n helpers
+   ═══════════════════════════════════════════════════════════ */
+function t(key){
+  const lang = Settings.data.lang;
+  return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+}
+function I18N_apply(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    const v = t(k);
+    if(/<[a-z]/i.test(v)) el.innerHTML = v; else el.textContent = v;
+  });
+  // dynamic refreshes
+  if(window.App){
+    if(App.current==='hub')   updateUptime();
+    if(App.current==='ai')    AIChat.refreshLabels();
+    if(App.current==='cutscene') Cutscene.reRender();
+    Hud.updateStatus();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   App helpers
+   ═══════════════════════════════════════════════════════════ */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const root = document.documentElement;
+const body = document.body;
+
+const SCENES = ['loading','cutscene','hub','ai','proof','end'];
+const SCENE_KEY = {
+  loading:'hud.boot',cutscene:'hud.cutscene',hub:'hud.hub',
+  ai:'hud.ai',proof:'hud.proof',end:'hud.end'
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Particles canvas
+   ═══════════════════════════════════════════════════════════ */
+(function particles(){
+  const c = $('#bg-particles');
+  const ctx = c.getContext('2d');
+  let w,h,parts;
+  const N = window.matchMedia('(max-width:600px)').matches ? 26 : 56;
+  function resize(){
+    w = c.width  = window.innerWidth  * devicePixelRatio;
+    h = c.height = window.innerHeight * devicePixelRatio;
+    c.style.width  = window.innerWidth+'px';
+    c.style.height = window.innerHeight+'px';
+  }
+  function init(){
+    parts = Array.from({length:N},()=>({
+      x:Math.random()*w, y:Math.random()*h,
+      vx:(Math.random()-.5)*.18*devicePixelRatio,
+      vy:(Math.random()-.5)*.18*devicePixelRatio,
+      r:(Math.random()*1.6+.4)*devicePixelRatio,
+      hue:Math.random()<.5?230:280,
+      a:Math.random()*.5+.15
+    }));
+  }
+  function draw(){
+    if(c.classList.contains('is-off')){ requestAnimationFrame(draw); return; }
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<parts.length;i++){
+      const p=parts[i];
+      for(let j=i+1;j<parts.length;j++){
+        const q=parts[j];
+        const dx=p.x-q.x, dy=p.y-q.y;
+        const d2 = dx*dx+dy*dy;
+        const max = 140*devicePixelRatio;
+        if(d2 < max*max){
+          const a = (1 - Math.sqrt(d2)/max) * .12;
+          ctx.strokeStyle = `hsla(${(p.hue+q.hue)/2},80%,70%,${a})`;
+          ctx.lineWidth = .6*devicePixelRatio;
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+          ctx.stroke();
+        }
+      }
+    }
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=w; else if(p.x>w) p.x=0;
+      if(p.y<0) p.y=h; else if(p.y>h) p.y=0;
+      ctx.fillStyle = `hsla(${p.hue},80%,72%,${p.a})`;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{ resize(); init(); });
+  resize(); init(); draw();
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   Cursor + glow
+   ═══════════════════════════════════════════════════════════ */
+(function cursor(){
+  const c = $('#cursor');
+  const g = $('#cursor-glow');
+  if(!c) return;
+  let tx=window.innerWidth/2, ty=window.innerHeight/2;
+  let cx=tx, cy=ty, gx=tx, gy=ty;
+  window.addEventListener('mousemove',e=>{
+    tx = e.clientX; ty = e.clientY;
+    Adaptive.bumpEnergy();
+  },{passive:true});
+  function loop(){
+    cx += (tx-cx)*.32; cy += (ty-cy)*.32;
+    gx += (tx-gx)*.10; gy += (ty-gy)*.10;
+    c.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+    g.style.transform = `translate(${gx}px,${gy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('button,.hub-card,.ai-chip,.skip-link,.log-card,[data-go],[data-restart],.set-switch,.set-lang-btn,.set-accent-btn')) c.classList.add('is-hover');
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target.closest('button,.hub-card,.ai-chip,.skip-link,.log-card,[data-go],[data-restart],.set-switch,.set-lang-btn,.set-accent-btn')) c.classList.remove('is-hover');
+  });
+  document.addEventListener('mousedown',()=>c.classList.add('is-press'));
+  document.addEventListener('mouseup',()=>c.classList.remove('is-press'));
+  $$('.hub-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   Adaptive engine
+   ═══════════════════════════════════════════════════════════ */
+const Adaptive = {
+  energy:0, energyTarget:0,
+  clickStamps:[], lastInput:Date.now(),
+  init(){
+    setInterval(()=>{
+      this.energyTarget = Math.max(0, this.energyTarget - .04);
+      this.energy += (this.energyTarget - this.energy)*.18;
+      root.style.setProperty('--energy', this.energy.toFixed(3));
+    }, 70);
+    document.addEventListener('click', e=>{
+      this.lastInput = Date.now();
+      Hint.dismiss();
+      this.clickStamps.push(Date.now());
+      this.clickStamps = this.clickStamps.filter(t=>Date.now()-t < 2200);
+      this.bumpEnergy(.35);
+      if(this.clickStamps.length >= 4) this.setMood('frenzy');
+    });
+    document.addEventListener('mousemove',()=>{ this.lastInput = Date.now(); }, {passive:true});
+    document.addEventListener('keydown',()=>{ this.lastInput = Date.now(); });
+    setInterval(()=>{
+      const idle = Date.now() - this.lastInput;
+      if(Settings.data.hints && idle > 7000 && App.current && ['hub','ai','proof','end'].includes(App.current)){
+        Hint.maybeShow();
+      }
+      if(idle > 1800 && body.classList.contains('is-frenzy')){
+        this.setMood('calm');
+        setTimeout(()=>this.setMood(null), 1500);
+      }
+    }, 900);
+  },
+  bumpEnergy(amount=.18){ this.energyTarget = Math.min(1, this.energyTarget + amount); },
+  setMood(mood){
+    body.classList.remove('is-frenzy','is-calm');
+    if(mood==='frenzy') body.classList.add('is-frenzy');
+    if(mood==='calm')   body.classList.add('is-calm');
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Hud
+   ═══════════════════════════════════════════════════════════ */
+const Hud = {
+  updateStatus(){
+    const el = $('#hud-status'); if(!el) return;
+    const k = SCENE_KEY[App.current] || 'hud.boot';
+    el.textContent = 'SYSTEM · ' + t(k).toUpperCase();
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Hint
+   ═══════════════════════════════════════════════════════════ */
+const Hint = {
+  el:null, lastShownAt:0, shownThisScene:false,
+  init(){ this.el = $('#ai-hint'); $('#hint-close').addEventListener('click',()=>this.dismiss()); },
+  show(titleKey, textKey){
+    $('#hint-title').textContent = t(titleKey);
+    $('#hint-text').textContent  = t(textKey);
+    this.el.classList.add('is-show');
+    this.lastShownAt = Date.now();
+    this.shownThisScene = true;
+    setTimeout(()=>this.dismiss(), 6000);
+  },
+  dismiss(){ this.el.classList.remove('is-show'); },
+  maybeShow(){
+    if(!Settings.data.hints) return;
+    if(this.shownThisScene) return;
+    if(Date.now() - this.lastShownAt < 9000) return;
+    const lib = HINTS[App.current] || HINTS.default;
+    const pick = lib[Math.floor(Math.random()*lib.length)];
+    this.show(pick[0], pick[1]);
+  },
+  reset(){ this.shownThisScene = false; }
+};
+const HINTS = {
+  hub:    [['hint.hub1.t','hint.hub1.x'],['hint.hub2.t','hint.hub2.x']],
+  ai:     [['hint.ai1.t','hint.ai1.x'],['hint.ai2.t','hint.ai2.x']],
+  proof:  [['hint.proof1.t','hint.proof1.x']],
+  end:    [['hint.end1.t','hint.end1.x']],
+  default:[['hint.def1.t','hint.def1.x']]
+};
+
+/* ═══════════════════════════════════════════════════════════
+   App (scene controller)
+   ═══════════════════════════════════════════════════════════ */
+const App = {
+  current:'loading',
+  visited:new Set(['loading']),
+  bootStart:Date.now(),
+  show(name){
+    if(name===this.current) return;
+    const cur = $(`#scene-${this.current}`);
+    const next = $(`#scene-${name}`);
+    if(!next) return;
+    cur && cur.classList.remove('is-active');
+    next.classList.add('is-active');
+    this.current = name;
+    this.visited.add(name);
+    Rail.update();
+    Hint.reset();
+    Hud.updateStatus();
+    if(name==='cutscene') Cutscene.run();
+    if(name==='ai')       AIChat.start();
+    if(name==='end')      End.animateStats();
+  },
+  init(){
+    $$('[data-go]').forEach(el=>{ el.addEventListener('click',()=>this.show(el.getAttribute('data-go'))); });
+    $$('[data-restart]').forEach(el=>{ el.addEventListener('click',()=>this.restart()); });
+    $$('[data-skip]').forEach(el=>{
+      el.addEventListener('click',()=>{
+        if(this.current==='loading')      this.show('cutscene');
+        else if(this.current==='cutscene') this.show('hub');
+      });
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){
+        if(SettingsUI.open){ SettingsUI.close(); return; }
+        if(this.current==='loading')       this.show('cutscene');
+        else if(this.current==='cutscene') this.show('hub');
+      }
+      if((e.ctrlKey||e.metaKey)&&e.key===',') { e.preventDefault(); SettingsUI.toggle(); }
+    });
+  },
+  restart(){
+    this.visited = new Set(['loading']);
+    AIChat.reset(); Cutscene.reset(); End.reset();
+    this.show('loading');
+    setTimeout(()=>this.show('cutscene'), 2200);
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Rail
+   ═══════════════════════════════════════════════════════════ */
+const Rail = {
+  init(){
+    const r = $('#rail');
+    r.innerHTML = SCENES.map((s,i)=>`
+      <button class="rail-item" data-go="${s}" data-rail="${s}">
+        <span class="dot"></span>
+        <span>${String(i+1).padStart(2,'0')} · <span data-i18n="${SCENE_KEY[s]}">${s}</span></span>
+      </button>`).join('');
+    $$('.rail-item',r).forEach(el=>{
+      el.addEventListener('click',()=>App.show(el.getAttribute('data-go')));
+    });
+    this.update();
+  },
+  update(){
+    $$('.rail-item').forEach(el=>{
+      const s = el.getAttribute('data-rail');
+      el.classList.toggle('is-current', s===App.current);
+      el.classList.toggle('is-done', s!==App.current && App.visited.has(s));
+    });
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Cutscene
+   ═══════════════════════════════════════════════════════════ */
+const Cutscene = {
+  started:false, timers:[],
+  lines:[
+    {ts:'00:01.02', icn:'›', key:'cs.line1', cls:'',           d:600 },
+    {ts:'00:01.41', icn:'⚠', key:'cs.line2', cls:'is-error',   d:700 },
+    {ts:'00:01.78', icn:'›', key:'cs.line3', cls:'is-warn',    d:650, bar:73 },
+    {ts:'00:02.15', icn:'›', key:'cs.line4', cls:'is-warn',    d:600, bar:68, suffix:' · 4.2 hrs/day' },
+    {ts:'00:02.55', icn:'›', key:'cs.line5', cls:'is-glitch',  d:680 },
+    {ts:'00:02.91', icn:'⊕', key:'cs.line6', cls:'is-system',  d:560 },
+    {ts:'00:03.24', icn:'›', key:'cs.line7', cls:'is-system',  d:520, bar:100, ok:true, suffix:' · READY' },
+    {ts:'00:03.62', icn:'✓', key:'cs.line8', cls:'is-success', d:600 }
+  ],
+  run(){
+    if(this.started) return;
+    this.started = true;
+    const body = $('#cs-body'); body.innerHTML = '';
+    let total = 0;
+    this.lines.forEach((line, i)=>{
+      const tm = setTimeout(()=>this._renderLine(line, body, i===this.lines.length-1), total);
+      this.timers.push(tm);
+      total += line.d;
+    });
+    const tEnd = setTimeout(()=>App.show('hub'), total + 900);
+    this.timers.push(tEnd);
+  },
+  _composeText(line){
+    let txt = t(line.key);
+    if(line.bar !== undefined){
+      const cls = line.ok ? 'cs-bar ok' : 'cs-bar';
+      txt += ` <span class="${cls}" data-w="${line.bar}"></span>`;
+    }
+    if(line.suffix){
+      txt += ` <span>${line.suffix.trim()}</span>`;
+    }
+    return txt;
+  },
+  _renderLine(line, container, isLast){
+    const el = document.createElement('div');
+    el.className = 'cs-line ' + (line.cls||'');
+    el.innerHTML = `<span class="ts">[${line.ts}]</span><span class="icn">${line.icn}</span><span class="text"></span>`;
+    const txt = el.querySelector('.text');
+    container.appendChild(el);
+    requestAnimationFrame(()=>el.classList.add('is-show'));
+    this._typeHTML(this._composeText(line), txt, ()=>{
+      $$('.cs-bar', txt).forEach(b=>{
+        const w = b.getAttribute('data-w')+'%';
+        requestAnimationFrame(()=>b.style.setProperty('--w', w));
+      });
+      if(isLast){
+        const cur = document.createElement('span');
+        cur.className='cs-cursor';
+        txt.appendChild(cur);
+      }
+    });
+  },
+  _typeHTML(html, target, done){
+    let i=0;
+    const tokens = [];
+    let buf = '';
+    let inTag = false;
+    for(const ch of html){
+      if(ch==='<') inTag = true;
+      if(inTag){ buf += ch; if(ch==='>'){ inTag=false; tokens.push({tag:buf}); buf=''; } }
+      else if(ch==='&'){ inTag = true; buf += ch; }
+      else if(buf && !inTag){ tokens.push({txt:buf}); buf=''; tokens.push({txt:ch}); }
+      else tokens.push({txt:ch});
+    }
+    if(buf) tokens.push({txt:buf});
+    function step(){
+      if(i>=tokens.length){ done && done(); return; }
+      const tk = tokens[i++];
+      if(tk.tag) target.insertAdjacentHTML('beforeend', tk.tag);
+      else target.insertAdjacentText('beforeend', tk.txt);
+      setTimeout(step, 12 + Math.random()*16);
+    }
+    step();
+  },
+  reset(){
+    this.started = false;
+    this.timers.forEach(clearTimeout);
+    this.timers = [];
+    const body = $('#cs-body'); if(body) body.innerHTML = '';
+  },
+  reRender(){
+    // language switched mid-cutscene → restart cleanly
+    this.reset(); this.run();
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   AI chat
+   ═══════════════════════════════════════════════════════════ */
+const AIChat = {
+  started:false, step:0, profile:[],
+  flow:[
+    {qKey:'ai.q1', opts:[
+      {tKey:'ai.q1.opt1', e:'🎯', tag:'goal:ent'},
+      {tKey:'ai.q1.opt2', e:'📚', tag:'goal:learn'},
+      {tKey:'ai.q1.opt3', e:'👥', tag:'goal:lead'}
+    ]},
+    {qKey:'ai.q2', opts:[
+      {tKey:'ai.q2.opt1', e:'🌱', tag:'time:low'},
+      {tKey:'ai.q2.opt2', e:'⚡', tag:'time:mid'},
+      {tKey:'ai.q2.opt3', e:'🔥', tag:'time:high'}
+    ]},
+    {qKey:'ai.q3', opts:[
+      {tKey:'ai.q3.opt1', e:'⏱', tag:'mode:micro'},
+      {tKey:'ai.q3.opt2', e:'🧘', tag:'mode:deep'},
+      {tKey:'ai.q3.opt3', e:'🤝', tag:'mode:social'}
+    ]}
+  ],
+  start(){
+    if(this.started) return;
+    this.started = true;
+    this._addAI(t(this.flow[0].qKey), ()=>this._renderChips());
+  },
+  _addAI(text, after){
+    const m = $('#ai-msgs');
+    const tEl = document.createElement('div');
+    tEl.className = 'ai-msg from-ai';
+    tEl.innerHTML = `<div class="ai-typing"><span></span><span></span><span></span></div>`;
+    m.appendChild(tEl);
+    m.scrollTop = m.scrollHeight;
+    const delay = 700 + Math.random()*500;
+    setTimeout(()=>{
+      tEl.innerHTML = `<div class="ai-msg-bubble"></div>`;
+      const bubble = tEl.querySelector('.ai-msg-bubble');
+      this._typeText(text, bubble, ()=>{ after && after(); });
+    }, delay);
+  },
+  _addUser(text){
+    const m = $('#ai-msgs');
+    const tEl = document.createElement('div');
+    tEl.className = 'ai-msg from-user';
+    tEl.innerHTML = `<div class="ai-msg-bubble"></div>`;
+    tEl.querySelector('.ai-msg-bubble').textContent = text;
+    m.appendChild(tEl);
+    m.scrollTop = m.scrollHeight;
+  },
+  _typeText(text, target, done){
+    let i = 0;
+    function step(){
+      if(i<=text.length){
+        target.textContent = text.slice(0,i);
+        i++;
+        setTimeout(step, 12 + Math.random()*16);
+      } else done && done();
+    }
+    step();
+  },
+  _renderChips(){
+    const ch = $('#ai-chips');
+    const cur = this.flow[this.step];
+    this.refreshLabels();
+    ch.innerHTML = '';
+    cur.opts.forEach(opt=>{
+      const b = document.createElement('button');
+      b.className = 'ai-chip';
+      b.innerHTML = `<span class="emoji">${opt.e}</span><span></span>`;
+      b.querySelector('span:last-child').textContent = t(opt.tKey);
+      b.addEventListener('click',()=>this._pick(opt));
+      ch.appendChild(b);
+    });
+  },
+  refreshLabels(){
+    const lbl = $('#ai-input-label'); if(!lbl) return;
+    if(this.step >= this.flow.length){ lbl.textContent = t('ai.compiled'); return; }
+    lbl.textContent = `${t('ai.choose')} · ${this.step+1} ${t('ai.of')} ${this.flow.length}`;
+  },
+  _pick(opt){
+    $$('.ai-chip').forEach(c=>c.disabled=true);
+    this._addUser(t(opt.tKey));
+    this.profile.push(opt.tag);
+    this.step++;
+    const pct = Math.round(this.step/this.flow.length*100);
+    $('#ai-prog').style.width = pct+'%';
+    $('#ai-prog-pct').textContent = pct+'%';
+    const sigKey = this.profile.length>1 ? 'ai.signals' : 'ai.signal';
+    $('#ai-meta').textContent = `${t('ai.metaAnalyzing')} · ${this.profile.length} ${t(sigKey)}`;
+    setTimeout(()=>{
+      if(this.step < this.flow.length){
+        this._addAI(t(this.flow[this.step].qKey), ()=>this._renderChips());
+      } else this._final();
+    }, 600);
+  },
+  _final(){
+    $('#ai-input-label').textContent = t('ai.compiled');
+    const ch = $('#ai-chips');
+    ch.innerHTML = '';
+    const b = document.createElement('button');
+    b.className = 'ai-chip';
+    b.innerHTML = `<span class="emoji">→</span><span></span>`;
+    b.querySelector('span:last-child').textContent = t('ai.continue');
+    b.addEventListener('click',()=>App.show('proof'));
+    ch.appendChild(b);
+    $('#ai-meta').textContent = t('ai.metaReady');
+    this._addAI(this._summary(), null);
+  },
+  _summary(){
+    const goal = (this.profile.find(p=>p.startsWith('goal:'))||'goal:learn').split(':')[1];
+    const time = (this.profile.find(p=>p.startsWith('time:'))||'time:mid').split(':')[1];
+    const mode = (this.profile.find(p=>p.startsWith('mode:'))||'mode:deep').split(':')[1];
+    const path = `${t('ai.path.'+goal)} · ${t('ai.path.'+time)} · ${t('ai.path.'+mode)}`;
+    return t('ai.summary').replace('{path}', path);
+  },
+  reset(){
+    this.started=false; this.step=0; this.profile=[];
+    const m = $('#ai-msgs'); if(m) m.innerHTML='';
+    const p = $('#ai-prog'); if(p) p.style.width='0%';
+    const pct = $('#ai-prog-pct'); if(pct) pct.textContent='0%';
+    const meta = $('#ai-meta'); if(meta) meta.textContent = t('ai.metaSecure');
+    const lbl = $('#ai-input-label'); if(lbl) lbl.textContent='';
+    const ch = $('#ai-chips'); if(ch) ch.innerHTML='';
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   End screen
+   ═══════════════════════════════════════════════════════════ */
+const End = {
+  animated:false,
+  animateStats(){
+    if(this.animated) return;
+    this.animated = true;
+    $$('#scene-end .end-stat-num').forEach(el=>{
+      const target = parseInt(el.getAttribute('data-count'),10);
+      const suf = el.getAttribute('data-suffix')||'';
+      const dur = 1400, t0 = performance.now();
+      const isBig = target >= 1000;
+      function step(now){
+        const k = Math.min(1,(now-t0)/dur);
+        const eased = 1 - Math.pow(1-k,3);
+        const v = Math.round(target*eased);
+        el.textContent = (isBig ? v.toLocaleString() : v) + suf;
+        if(k<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  },
+  reset(){ this.animated = false; $$('#scene-end .end-stat-num').forEach(el=>el.textContent='0'); }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Settings UI
+   ═══════════════════════════════════════════════════════════ */
+const SettingsUI = {
+  open:false,
+  init(){
+    $('#hud-settings').addEventListener('click',()=>this.toggle());
+    $('#hud-lang').addEventListener('click',()=>{
+      // quick cycle: en → ru → kk → en
+      const order = ['en','ru','kk'];
+      const next = order[(order.indexOf(Settings.data.lang)+1) % order.length];
+      Settings.set('lang', next);
+      this.sync();
+    });
+    $('#set-close').addEventListener('click',()=>this.close());
+    $('#set-done').addEventListener('click',()=>this.close());
+    $('#settings-backdrop').addEventListener('click',()=>this.close());
+    $('#set-reset').addEventListener('click',()=>Settings.reset());
+
+    $$('.set-lang-btn').forEach(b=>{
+      b.addEventListener('click',()=>{ Settings.set('lang', b.dataset.lang); this.sync(); });
+    });
+    $$('.set-accent-btn').forEach(b=>{
+      b.addEventListener('click',()=>{ Settings.set('accent', b.dataset.accent); this.sync(); });
+    });
+
+    const switches = [
+      ['#sw-motion','reducedMotion'],
+      ['#sw-particles','particles'],
+      ['#sw-cursor','customCursor'],
+      ['#sw-hints','hints']
+    ];
+    switches.forEach(([sel,key])=>{
+      const el = $(sel);
+      el.addEventListener('click',()=>{ Settings.set(key, !Settings.data[key]); this.sync(); });
+    });
+    this.sync();
+  },
+  toggle(){ this.open ? this.close() : this.show(); },
+  show(){
+    this.open = true;
+    $('#settings-backdrop').classList.add('is-show');
+    $('#settings-panel').classList.add('is-show');
+    this.sync();
+  },
+  close(){
+    this.open = false;
+    $('#settings-backdrop').classList.remove('is-show');
+    $('#settings-panel').classList.remove('is-show');
+  },
+  sync(){
+    const d = Settings.data;
+    $$('.set-lang-btn').forEach(b=>b.classList.toggle('is-active', b.dataset.lang===d.lang));
+    $$('.set-accent-btn').forEach(b=>b.classList.toggle('is-active', b.dataset.accent===d.accent));
+    $('#set-lang-val').textContent = LANG_CODES[d.lang];
+    $('#sw-motion').classList.toggle('is-on', d.reducedMotion);
+    $('#sw-particles').classList.toggle('is-on', d.particles);
+    $('#sw-cursor').classList.toggle('is-on', d.customCursor);
+    $('#sw-hints').classList.toggle('is-on', d.hints);
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   Uptime
+   ═══════════════════════════════════════════════════════════ */
+function updateUptime(){
+  const el = $('#hub-uptime'); if(!el) return;
+  const s = Math.floor((Date.now()-App.bootStart)/1000);
+  const m = Math.floor(s/60), r = s%60;
+  el.textContent = `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Boot
+   ═══════════════════════════════════════════════════════════ */
+Settings.load();
+Settings.apply();
+Adaptive.init();
+Hint.init();
+Rail.init();
+App.init();
+SettingsUI.init();
+Hud.updateStatus();
+
+setInterval(updateUptime, 1000);
+setTimeout(()=>{ if(App.current==='loading') App.show('cutscene'); }, 4000);
+
+window.SmExperience = { Settings, App, t };
+</script>
+</body>
+</html>

@@ -1,0 +1,3907 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="description"
+    content="SchoolMind — AI-операционная система для школ Казахстана. Адаптивные наставники, аналитика для учителей, прогнозы по ЕНТ.">
+  <title>SchoolMind — Образование, спроектированное для AI-эпохи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ════════════════════════════════════════════════════════════
+   SchoolMind v7 · Premium SaaS landing
+   полноразмерные тематические мокапы + dark editorial
+   ════════════════════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: 80px
+    }
+
+    :root {
+      /* Linear surfaces */
+      --bg: #08090a;
+      --bg-1: #0c0d10;
+      --bg-2: #101116;
+      --bg-3: #16181d;
+      --bg-4: #1d1f25;
+      --surface: #101114;
+      --surface-2: #16181d;
+
+      /* Linear borders — extra fine */
+      --line: rgba(255, 255, 255, .06);
+      --line-2: rgba(255, 255, 255, .09);
+      --line-3: rgba(255, 255, 255, .14);
+
+      /* Linear text scale (their actual rgba ladder) */
+      --text: #f7f8f8;
+      --text-2: #d0d2d8;
+      --text-3: rgba(247, 248, 248, .62);
+      --text-4: rgba(247, 248, 248, .42);
+      --text-5: rgba(247, 248, 248, .22);
+
+      /* Linear's primary indigo */
+      --accent: #5e6ad2;
+      --accent-2: #8a93e6;
+      --accent-3: #4753b8;
+      --accent-bright: #7170ff;
+      --accent-soft: rgba(94, 106, 210, .10);
+      --accent-soft-2: rgba(94, 106, 210, .18);
+      --accent-glow: rgba(113, 112, 255, .32);
+      --accent-glow-2: rgba(113, 112, 255, .55);
+
+      /* Linear support colors */
+      --blue: #4ea7fc;
+      --blue-2: #7cc1ff;
+      --pink: #fc7eb6;
+      --pink-2: #ff9ec9;
+      --gold: #e9b341;
+      --gold-2: #f5c976;
+      --rose: #f76268;
+      --plum: #9c88f5;
+      --mint: #56d4a8;
+      --mint-2: #7dddbb;
+      --orange: #fd7e3b;
+
+      /* Linear's signature multi-color ribbon: indigo → violet → pink → coral */
+      --grad: linear-gradient(135deg, #7170ff 0%, #5e6ad2 32%, #a874ce 60%, #fc7eb6 100%);
+      --grad-ribbon: linear-gradient(90deg,
+          transparent 0%,
+          rgba(113, 112, 255, 0) 5%,
+          rgba(113, 112, 255, .85) 28%,
+          rgba(168, 116, 206, .75) 50%,
+          rgba(252, 126, 182, .85) 72%,
+          rgba(113, 112, 255, 0) 95%,
+          transparent 100%);
+      --grad-text: linear-gradient(180deg, #fff 0%, rgba(247, 248, 248, .78) 100%);
+      --grad-button: linear-gradient(180deg, #7170ff 0%, #5762c9 100%);
+      --grad-button-hover: linear-gradient(180deg, #8689ff 0%, #6470d6 100%);
+
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+
+      --r-sm: 5px;
+      --r: 7px;
+      --r-md: 9px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+      --r-2xl: 20px;
+      --pad: clamp(20px, 4vw, 32px);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: 'cv11', 'ss01', 'ss03', 'cv02', 'tnum' 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -.011em;
+      overflow-x: hidden;
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%
+    }
+
+    ::selection {
+      background: var(--accent-glow);
+      color: #fff
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .10);
+      border-radius: 50px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      transition: background .15s
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(138, 147, 230, .36);
+      background-clip: padding-box;
+      border: 2px solid transparent
+    }
+
+    /* ─── ambient ─── */
+    .bg-fx {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(50% 35% at 78% -5%, rgba(113, 112, 255, .18), transparent 60%),
+        radial-gradient(45% 30% at 22% 8%, rgba(252, 126, 182, .10), transparent 65%),
+        radial-gradient(55% 35% at 50% 100%, rgba(94, 106, 210, .08), transparent 65%),
+        var(--bg);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .014) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+      -webkit-mask: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+    }
+
+    /* Subtle noise overlay — Linear's signature texture */
+    .bg-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .022;
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.5'/></svg>");
+    }
+
+    /* ═══ NAV ═══ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 0;
+      background: rgba(8, 9, 10, .72);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s var(--ease), background .2s var(--ease), padding .2s var(--ease);
+    }
+
+    .nav.is-scrolled {
+      padding: 10px 0;
+      background: rgba(8, 9, 10, .86);
+      border-bottom-color: var(--line)
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .nav-l {
+      display: flex;
+      align-items: center;
+      gap: 36px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #7170ff, #5e6ad2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 11px;
+      color: #fff;
+      letter-spacing: -.4px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        inset 0 -1px 0 rgba(0, 0, 0, .18),
+        0 1px 2px rgba(0, 0, 0, .4),
+        0 4px 14px -4px var(--accent-glow);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -.012em
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px
+    }
+
+    .nav-links a {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: -.005em;
+      transition: color .15s var(--ease), background .15s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .nav-r {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    @media(max-width:880px) {
+      .nav-links {
+        display: none
+      }
+
+      .nav-l {
+        gap: 0
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -.005em;
+      border: 1px solid transparent;
+      transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), box-shadow .25s var(--ease), transform .15s var(--ease);
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px
+    }
+
+    /* Ghost: 1px line, transparent — minimal */
+    .btn-ghost {
+      color: var(--text-2);
+      background: transparent;
+      border-color: var(--line-2)
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, .04);
+      border-color: var(--line-3)
+    }
+
+    /* Light: white CTA, used in nav */
+    .btn-light {
+      background: #f7f8f8;
+      color: #08090a;
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 2px rgba(0, 0, 0, .5);
+    }
+
+    .btn-light:hover {
+      background: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 4px 12px rgba(255, 255, 255, .10)
+    }
+
+    /* Accent: Linear's signature solid indigo */
+    .btn-accent {
+      background: var(--grad-button);
+      color: #fff;
+      font-weight: 500;
+      border-color: rgba(255, 255, 255, .12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .20),
+        inset 0 -1px 0 rgba(0, 0, 0, .16),
+        0 1px 2px rgba(0, 0, 0, .4),
+        0 6px 18px -4px var(--accent-glow);
+    }
+
+    .btn-accent:hover {
+      background: var(--grad-button-hover);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .24),
+        inset 0 -1px 0 rgba(0, 0, 0, .16),
+        0 1px 2px rgba(0, 0, 0, .4),
+        0 10px 28px -6px var(--accent-glow-2);
+    }
+
+    .btn-accent:active {
+      transform: translateY(0);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 1px 2px rgba(0, 0, 0, .4), 0 4px 12px -4px var(--accent-glow)
+    }
+
+    .btn-lg {
+      height: 40px;
+      padding: 0 18px;
+      font-size: 14px;
+      border-radius: 9px
+    }
+
+    /* ═══════════════ HERO ═══════════════ */
+    .hero {
+      position: relative;
+      padding: 96px 0 0;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 560px;
+      z-index: -1;
+      background:
+        radial-gradient(40% 50% at 50% 30%, rgba(113, 112, 255, .22), transparent 70%),
+        radial-gradient(30% 40% at 30% 50%, rgba(252, 126, 182, .10), transparent 70%),
+        radial-gradient(30% 40% at 70% 50%, rgba(78, 167, 252, .08), transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    @media(max-width:880px) {
+      .hero {
+        padding: 48px 0 0
+      }
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--pad)
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px 4px 4px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: -.005em;
+      margin-bottom: 28px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+      transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+    }
+
+    .hero-eyebrow:hover {
+      background: rgba(255, 255, 255, .06);
+      border-color: var(--line-3);
+      color: var(--text)
+    }
+
+    .hero-eyebrow .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: linear-gradient(180deg, rgba(113, 112, 255, .18), rgba(94, 106, 210, .12));
+      color: #cdd1ff;
+      border: 1px solid rgba(113, 112, 255, .22);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow .pill::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright)
+    }
+
+    .hero-eyebrow .arrow {
+      color: var(--text-4);
+      transition: transform .2s
+    }
+
+    .hero-eyebrow:hover .arrow {
+      transform: translateX(3px)
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 84px);
+      font-weight: 510;
+      letter-spacing: -.04em;
+      line-height: 1.02;
+      margin-bottom: 24px;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--text);
+    }
+
+    .hero h1 .grad {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      padding-right: .06em;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.65vw, 18px);
+      color: var(--text-3);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.55;
+      font-weight: 400;
+      letter-spacing: -.005em;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    /* ═══════════════ MOCKUP — universal frame ═══════════════ */
+    .mock {
+      position: relative;
+      border-radius: var(--r-2xl);
+      overflow: hidden;
+      background: linear-gradient(180deg, #0e1119 0%, #0a0c12 100%);
+      border: 1px solid var(--line-2);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, .04),
+        0 30px 80px -20px rgba(0, 0, 0, .7),
+        0 0 120px rgba(94, 106, 210, .06);
+    }
+
+    .mock::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grad-ribbon);
+      z-index: 5;
+      filter: blur(.4px);
+    }
+
+    .mock::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 10%;
+      right: 10%;
+      height: 60px;
+      background: radial-gradient(60% 100% at 50% 0%, rgba(113, 112, 255, .18), transparent 70%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .014);
+      position: relative;
+      z-index: 6;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px
+    }
+
+    .mock-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%
+    }
+
+    .mock-dots i:nth-child(1) {
+      background: #fb6058
+    }
+
+    .mock-dots i:nth-child(2) {
+      background: #fdbb40
+    }
+
+    .mock-dots i:nth-child(3) {
+      background: #36cd4a
+    }
+
+    .mock-url {
+      flex: 1;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+    }
+
+    .mock-url b {
+      color: var(--text-2);
+      font-weight: 500
+    }
+
+    /* ═══════════════ HERO MOCK — task with AI agent ═══════════════ */
+    .mock-hero {
+      display: grid;
+      grid-template-columns: 200px 1fr 280px;
+      min-height: 480px;
+      text-align: left;
+    }
+
+    @media(max-width:1080px) {
+      .mock-hero {
+        grid-template-columns: 170px 1fr
+      }
+
+      .mock-hero-side-r {
+        display: none
+      }
+    }
+
+    @media(max-width:680px) {
+      .mock-hero {
+        grid-template-columns: 1fr
+      }
+
+      .mock-hero-side-l {
+        display: none
+      }
+    }
+
+    .mh-side-l {
+      border-right: 1px solid var(--line);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: rgba(255, 255, 255, .008);
+    }
+
+    .mh-side-r {
+      border-left: 1px solid var(--line);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, .008);
+    }
+
+    .mh-org {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .04);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+
+    .mh-org-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--bg);
+    }
+
+    .mh-org-actions {
+      display: flex;
+      gap: 6px;
+      color: var(--text-4)
+    }
+
+    .mh-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1px
+    }
+
+    .mh-nav-section {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-5);
+      padding: 8px 10px 4px;
+    }
+
+    .mh-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all .15s;
+      position: relative;
+    }
+
+    .mh-nav-item .ic {
+      width: 14px;
+      flex-shrink: 0;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--text-4)
+    }
+
+    .mh-nav-item:hover {
+      background: rgba(255, 255, 255, .04);
+      color: var(--text)
+    }
+
+    .mh-nav-item.is-active {
+      background: rgba(94, 106, 210, .10);
+      color: var(--accent-2)
+    }
+
+    .mh-nav-item.is-active .ic {
+      color: var(--accent)
+    }
+
+    .mh-nav-item .badge {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 50px;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+    }
+
+    .mh-main {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      overflow: hidden
+    }
+
+    .mh-main-h {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .mh-main-h-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mh-main-h-title .star {
+      color: var(--gold);
+      font-size: 12px
+    }
+
+    .mh-main-h-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-4);
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .mh-main-h-actions .num {
+      color: var(--text-3)
+    }
+
+    .mh-main-h-actions .ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      color: var(--text-4);
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .mh-main-h-actions .ic:hover {
+      background: rgba(255, 255, 255, .05);
+      color: var(--text-2)
+    }
+
+    .mh-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .mh-task-h {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px
+    }
+
+    .mh-task-h h3 {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -.5px;
+      line-height: 1.2
+    }
+
+    .mh-task-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+      font-weight: 500
+    }
+
+    .mh-task-desc {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+      max-width: 540px
+    }
+
+    .mh-task-desc code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(255, 255, 255, .05);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--accent-2)
+    }
+
+    .mh-section-h {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+      margin-top: 8px;
+    }
+
+    .mh-activity {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .mh-act {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text-3);
+      background: rgba(255, 255, 255, .018);
+    }
+
+    .mh-act-ic {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, .04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--text-4);
+    }
+
+    .mh-act-ic.ai {
+      background: var(--accent-soft);
+      color: var(--accent)
+    }
+
+    .mh-act-ic.user {
+      background: rgba(229, 122, 168, .16);
+      color: var(--pink-2)
+    }
+
+    .mh-act b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .mh-act .acc {
+      color: var(--accent-2)
+    }
+
+    .mh-act .pink {
+      color: var(--pink-2)
+    }
+
+    .mh-act .blue {
+      color: var(--blue-2)
+    }
+
+    .mh-act time {
+      margin-left: auto;
+      color: var(--text-5);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .04em
+    }
+
+    .mh-comment {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+    }
+
+    .mh-comment-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-3)
+    }
+
+    .mh-comment-av {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .mh-comment-name {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12px
+    }
+
+    .mh-comment-time {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-5)
+    }
+
+    .mh-comment-body {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.5
+    }
+
+    .mh-comment-body .mention {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .mh-act-link {
+      font-size: 11.5px;
+      color: var(--text-3);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all .15s;
+      width: fit-content;
+    }
+
+    .mh-act-link:hover {
+      background: rgba(255, 255, 255, .04);
+      border-color: var(--line-2);
+      color: var(--text-2)
+    }
+
+    .mh-act-link b {
+      color: var(--accent-2)
+    }
+
+    /* right side panel — AI agent */
+    .mh-agent-h {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mh-agent-av {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1d2230, #0c0f15);
+      border: 1px solid rgba(94, 106, 210, .4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .mh-agent-name {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .mh-agent-close {
+      margin-left: auto;
+      color: var(--text-4);
+      font-size: 14px;
+      cursor: pointer;
+      transition: color .15s
+    }
+
+    .mh-agent-close:hover {
+      color: var(--text-2)
+    }
+
+    .mh-agent-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-2);
+      overflow-y: auto;
+      max-height: 340px
+    }
+
+    .mh-agent-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, .32);
+      border: 1px solid var(--line);
+      color: var(--text-3);
+      word-break: break-all;
+    }
+
+    .mh-agent-cmd .pr {
+      color: var(--accent);
+      user-select: none
+    }
+
+    .mh-agent-cmd b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .mh-agent-cmd .arg {
+      color: var(--gold-2)
+    }
+
+    .mh-agent-cmd .str {
+      color: var(--pink-2)
+    }
+
+    .mh-agent-section {
+      font-size: 11.5px;
+      color: var(--text-4);
+      font-weight: 600;
+      letter-spacing: .04em;
+      margin-top: 4px
+    }
+
+    .mh-agent-text {
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.55
+    }
+
+    .mh-agent-text code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, .05);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-2)
+    }
+
+    .mh-agent-text b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .mh-agent-diff {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .mh-agent-diff-h {
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, .025);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-3);
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+
+    .mh-agent-diff-h .add {
+      color: var(--accent-2)
+    }
+
+    .mh-agent-diff-h .rem {
+      color: var(--rose)
+    }
+
+    .mh-agent-diff-body {
+      padding: 8px 10px
+    }
+
+    .mh-agent-diff-line {
+      display: flex;
+      gap: 8px;
+      padding: 1px 0
+    }
+
+    .mh-agent-diff-line.add {
+      background: rgba(94, 106, 210, .06);
+      color: var(--accent-2);
+      margin: 0 -10px;
+      padding-left: 10px;
+      padding-right: 10px
+    }
+
+    .mh-agent-diff-line.add::before {
+      content: '+';
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .mh-agent-diff-line.rem {
+      background: rgba(232, 90, 114, .06);
+      color: var(--rose);
+      margin: 0 -10px;
+      padding-left: 10px;
+      padding-right: 10px
+    }
+
+    .mh-agent-diff-line.rem::before {
+      content: '−';
+      color: var(--rose);
+      font-weight: 700
+    }
+
+    .mh-agent-diff-line.ctx {
+      color: var(--text-4)
+    }
+
+    .mh-agent-diff-line.ctx::before {
+      content: ' '
+    }
+
+    .mh-agent-merged {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: rgba(94, 106, 210, .10);
+      border: 1px solid rgba(94, 106, 210, .24);
+      font-size: 12px;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .mh-agent-merged b {
+      color: var(--text);
+      font-weight: 700
+    }
+
+    .mh-agent-merged code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+      background: rgba(0, 0, 0, .2);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      font-weight: 500
+    }
+
+    .mh-agent-input {
+      margin-top: auto;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mh-agent-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line-2);
+      transition: border-color .15s;
+    }
+
+    .mh-agent-input-wrap:focus-within {
+      border-color: var(--accent)
+    }
+
+    .mh-agent-input-wrap input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font: inherit;
+      color: var(--text);
+      font-size: 12.5px;
+    }
+
+    .mh-agent-input-wrap input::placeholder {
+      color: var(--text-4)
+    }
+
+    .mh-agent-input-wrap .ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--grad-button);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .4);
+      transition: transform .15s var(--ease), box-shadow .15s var(--ease);
+    }
+
+    .mh-agent-input-wrap .ic:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px -2px var(--accent-glow)
+    }
+
+    /* ═══════════════ LOGOS ═══════════════ */
+    .logos {
+      padding: 64px 0 32px;
+      text-align: center;
+    }
+
+    .logos-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      margin-bottom: 24px;
+    }
+
+    .logos-row {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 var(--pad);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px 48px;
+      flex-wrap: wrap;
+    }
+
+    .logo-pl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 13.5px;
+      color: var(--text-3);
+      letter-spacing: -.005em;
+      transition: color .2s var(--ease);
+      cursor: default;
+    }
+
+    .logo-pl:hover {
+      color: var(--text-2)
+    }
+
+    .logo-pl:hover i {
+      color: var(--text-2);
+      border-color: var(--line-3)
+    }
+
+    .logo-pl i {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* ═══════════════ SECTION ═══════════════ */
+    .section {
+      padding: 120px 0
+    }
+
+    @media(max-width:880px) {
+      .section {
+        padding: 72px 0
+      }
+    }
+
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--pad)
+    }
+
+    .section-h {
+      text-align: center;
+      margin-bottom: 48px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-h-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 8px;
+      border-radius: 50px;
+      background: linear-gradient(180deg, rgba(113, 112, 255, .16), rgba(94, 106, 210, .08));
+      border: 1px solid rgba(113, 112, 255, .22);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #bdc3ff;
+      margin-bottom: 18px;
+    }
+
+    .section-h-eyebrow::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
+    }
+
+    .section h2 {
+      font-size: clamp(30px, 4.4vw, 52px);
+      font-weight: 520;
+      letter-spacing: -.032em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--text);
+    }
+
+    .section h2 .grad-row {
+      display: block
+    }
+
+    .section h2 .grad {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .section-h-sub {
+      font-size: 16px;
+      color: var(--text-3);
+      line-height: 1.6;
+      max-width: 540px;
+      margin: 0 auto;
+      letter-spacing: -.005em;
+    }
+
+    /* ═══════════════ Block layout (text + mock) ═══════════════ */
+    .block {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 120px;
+    }
+
+    .block:last-child {
+      margin-bottom: 0
+    }
+
+    .block.reverse {
+      grid-template-columns: 1.4fr 1fr
+    }
+
+    .block.reverse .block-text {
+      order: 2
+    }
+
+    @media(max-width:980px) {
+
+      .block,
+      .block.reverse {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .block.reverse .block-text {
+        order: 0
+      }
+
+      .block {
+        margin-bottom: 80px
+      }
+    }
+
+    .block-text-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+
+    .block-text-eyebrow .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(113, 112, 255, .22), rgba(94, 106, 210, .10));
+      border: 1px solid rgba(113, 112, 255, .22);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #cdd1ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+
+    .block-text h3 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 520;
+      letter-spacing: -.028em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .block-text h3 .grad {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .block-text p {
+      font-size: 15px;
+      color: var(--text-3);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      letter-spacing: -.005em
+    }
+
+    .block-text-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    .block-text-list-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .block-text-list-item::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid rgba(94, 106, 210, .32);
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237170ff' stroke-width='3'><polyline points='5,12 10,17 19,8'/></svg>");
+      background-size: 11px;
+      background-repeat: no-repeat;
+      background-position: center;
+      margin-top: 2px;
+    }
+
+    .block-text-list-item b {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .block-text .meta {
+      display: flex;
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line-2);
+    }
+
+    .block-text .meta div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .block-text .meta .lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      font-weight: 600
+    }
+
+    .block-text .meta .val {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.4px;
+      color: var(--accent-2)
+    }
+
+    /* ═══════════════ Mockup 2 — chat thread → assignment ═══════════════ */
+    .mock-chat {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 480px;
+      text-align: left;
+    }
+
+    @media(max-width:680px) {
+      .mock-chat {
+        grid-template-columns: 1fr
+      }
+
+      .mock-chat-r {
+        display: none
+      }
+    }
+
+    .mock-chat-l {
+      border-right: 1px solid var(--line);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, .012);
+      position: relative;
+    }
+
+    .thread-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    .thread-h .ico {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--text-3)
+    }
+
+    .thread-h .ch {
+      color: var(--accent-2);
+      font-weight: 600
+    }
+
+    .thread-h .more {
+      margin-left: auto;
+      color: var(--text-4)
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .msg-av {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .msg-av.a {
+      background: linear-gradient(135deg, var(--pink), var(--rose))
+    }
+
+    .msg-av.b {
+      background: linear-gradient(135deg, var(--blue), var(--plum))
+    }
+
+    .msg-av.c {
+      background: linear-gradient(135deg, var(--gold), #d97706)
+    }
+
+    .msg-body {
+      flex: 1;
+      min-width: 0
+    }
+
+    .msg-h {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px
+    }
+
+    .msg-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .msg-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-5);
+      letter-spacing: .04em
+    }
+
+    .msg-text {
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.5
+    }
+
+    .msg-input {
+      margin-top: auto;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line-2);
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+    }
+
+    .msg-input .at {
+      color: var(--accent-bright);
+      font-weight: 600
+    }
+
+    .msg-input .typed {
+      color: var(--text-3);
+      flex: 1
+    }
+
+    .msg-input .actions {
+      display: flex;
+      gap: 4px;
+      color: var(--text-4)
+    }
+
+    .msg-input .actions span {
+      padding: 2px;
+      cursor: pointer
+    }
+
+    .msg-input .send {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--grad-button);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .10);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .4);
+    }
+
+    /* right side — kanban */
+    .mock-chat-r {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media(max-width:880px) {
+      .mock-chat-r {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .kb-col {
+      padding: 14px 12px;
+      background: var(--bg-1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .kb-col-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kb-col-h-l {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .kb-col-h-l .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%
+    }
+
+    .kb-col.todo .dot {
+      background: rgba(255, 255, 255, .4)
+    }
+
+    .kb-col.doing .dot {
+      background: var(--gold)
+    }
+
+    .kb-col.done .dot {
+      background: var(--mint)
+    }
+
+    .kb-col-h-l .name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .kb-col-h-l .count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-4);
+      font-weight: 500;
+      letter-spacing: .04em
+    }
+
+    .kb-col-h-r {
+      font-size: 14px;
+      color: var(--text-4);
+      cursor: pointer
+    }
+
+    .kb-card {
+      padding: 11px 12px;
+      border-radius: 6px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color .15s var(--ease), background .15s var(--ease), transform .15s var(--ease);
+    }
+
+    .kb-card:hover {
+      border-color: var(--line-3);
+      background: var(--bg-3);
+      transform: translateY(-1px)
+    }
+
+    .kb-card-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+      font-weight: 500;
+    }
+
+    .kb-card-av {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--rose))
+    }
+
+    .kb-card-av.b {
+      background: linear-gradient(135deg, var(--blue), var(--plum))
+    }
+
+    .kb-card-av.c {
+      background: linear-gradient(135deg, var(--gold), #d97706)
+    }
+
+    .kb-card-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -.1px;
+      line-height: 1.3;
+      color: var(--text)
+    }
+
+    .kb-card-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap
+    }
+
+    .kb-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 50px;
+      letter-spacing: .04em;
+    }
+
+    .kb-tag.math {
+      background: rgba(74, 144, 226, .16);
+      color: var(--blue-2)
+    }
+
+    .kb-tag.hist {
+      background: rgba(229, 122, 168, .16);
+      color: var(--pink-2)
+    }
+
+    .kb-tag.kz {
+      background: rgba(233, 179, 65, .16);
+      color: var(--gold-2)
+    }
+
+    .kb-tag.lit {
+      background: rgba(156, 136, 245, .16);
+      color: var(--plum)
+    }
+
+    .kb-tag.ai {
+      background: var(--accent-soft);
+      color: var(--accent-2)
+    }
+
+    /* ═══════════════ Mockup 3 — Curriculum Roadmap ═══════════════ */
+    .mock-roadmap {
+      padding: 24px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 0;
+      min-height: 480px;
+    }
+
+    @media(max-width:680px) {
+      .mock-roadmap {
+        grid-template-columns: 1fr;
+        padding: 16px
+      }
+
+      .rm-side {
+        margin-bottom: 18px
+      }
+    }
+
+    .rm-side {
+      border-right: 1px solid var(--line);
+      padding-right: 20px;
+      margin-right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media(max-width:680px) {
+      .rm-side {
+        border-right: 0;
+        padding-right: 0;
+        margin-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px
+      }
+    }
+
+    .rm-side-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+      margin-bottom: 4px
+    }
+
+    .rm-side-init {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .rm-side-init:hover {
+      background: rgba(255, 255, 255, .03)
+    }
+
+    .rm-side-init.is-open {
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .rm-side-init-ic {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, .05);
+      border: 1.5px solid var(--init-c, var(--text-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--init-c, var(--text-3));
+      font-weight: 700;
+    }
+
+    .rm-side-init.math {
+      --init-c: var(--blue-2)
+    }
+
+    .rm-side-init.geom {
+      --init-c: var(--pink-2)
+    }
+
+    .rm-side-init.hist {
+      --init-c: var(--gold-2)
+    }
+
+    .rm-side-init.lit {
+      --init-c: var(--plum)
+    }
+
+    .rm-side-init.ent {
+      --init-c: var(--mint-2)
+    }
+
+    .rm-side-init-name {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2)
+    }
+
+    .rm-side-init-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      font-weight: 500;
+      letter-spacing: .04em
+    }
+
+    .rm-side-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 11px 5px 32px;
+      font-size: 12px;
+      color: var(--text-3);
+      cursor: pointer;
+    }
+
+    .rm-side-sub::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-5)
+    }
+
+    .rm-side-sub:hover {
+      color: var(--text)
+    }
+
+    .rm-main {
+      position: relative;
+      overflow: hidden;
+      min-width: 0
+    }
+
+    .rm-axis {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-5);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .rm-axis span {
+      padding: 0 4px;
+      text-align: center
+    }
+
+    .rm-axis span:nth-child(odd) {
+      color: var(--text-4)
+    }
+
+    .rm-track {
+      position: relative;
+      height: 54px;
+      margin-bottom: 8px
+    }
+
+    .rm-track-name {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      background: rgba(8, 9, 11, .7);
+      padding: 0 6px;
+      border-radius: 5px;
+    }
+
+    .rm-track-name .stat {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--track-c);
+      box-shadow: 0 0 6px var(--track-c);
+    }
+
+    .rm-bar {
+      position: absolute;
+      top: 24px;
+      height: 18px;
+      background: linear-gradient(135deg, var(--track-c), rgba(255, 255, 255, .04));
+      border: 1px solid var(--track-c);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .04em;
+      opacity: .85;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+
+    .rm-bar:hover {
+      opacity: 1
+    }
+
+    .rm-bar.future {
+      opacity: .42;
+      background: repeating-linear-gradient(45deg, var(--track-c) 0, var(--track-c) 2px, transparent 2px, transparent 6px)
+    }
+
+    .rm-track.math {
+      --track-c: #7ab9f5
+    }
+
+    .rm-track.geom {
+      --track-c: #f5a3c5
+    }
+
+    .rm-track.hist {
+      --track-c: #f5c976
+    }
+
+    .rm-track.lit {
+      --track-c: #9c88f5
+    }
+
+    .rm-track.ent {
+      --track-c: #7dddbb
+    }
+
+    .rm-marker {
+      position: absolute;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--track-c);
+      z-index: 3;
+      box-shadow: 0 0 8px var(--track-c);
+    }
+
+    .rm-marker.diamond {
+      transform: rotate(45deg);
+      border-radius: 2px
+    }
+
+    /* ═══════════════ Mockup 4 — Weekly Pulse ═══════════════ */
+    .mock-pulse {
+      padding: 0;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      min-height: 440px;
+    }
+
+    @media(max-width:880px) {
+      .mock-pulse {
+        grid-template-columns: 1fr
+      }
+
+      .mp-r {
+        display: none
+      }
+    }
+
+    .mp-l {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: rgba(255, 255, 255, .008);
+    }
+
+    .mp-l-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mp-l-h h4 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.4px
+    }
+
+    .mp-l-h-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-4);
+      font-weight: 500;
+    }
+
+    .mp-l-h-actions .listen {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .05);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .mp-l-h-actions .listen .play {
+      font-size: 9px;
+      color: var(--accent-bright)
+    }
+
+    .mp-l-h-actions .speed {
+      padding: 3px 7px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 5px
+    }
+
+    .mp-section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      margin-bottom: 8px;
+    }
+
+    .mp-project {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+      margin-bottom: 6px
+    }
+
+    .mp-project:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0
+    }
+
+    .mp-project-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .mp-project-h h5 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+      color: var(--text)
+    }
+
+    .mp-project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 50px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: lowercase;
+    }
+
+    .mp-project-status::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    .mp-project-status.risk {
+      background: rgba(232, 90, 114, .14);
+      color: var(--rose)
+    }
+
+    .mp-project-status.ok {
+      background: rgba(86, 212, 168, .14);
+      color: var(--mint-2)
+    }
+
+    .mp-project-status.warn {
+      background: rgba(233, 179, 65, .14);
+      color: var(--gold-2)
+    }
+
+    .mp-project-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-4);
+      letter-spacing: .04em
+    }
+
+    .mp-project-meta b {
+      color: var(--text-2);
+      font-weight: 500
+    }
+
+    .mp-project ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .mp-project li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .mp-project li::before {
+      content: '·';
+      color: var(--text-4);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.1
+    }
+
+    /* right — chart */
+    .mp-r {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .mp-r-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .mp-r-h h4 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -.3px
+    }
+
+    .mp-r-h .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-4);
+      letter-spacing: .04em
+    }
+
+    .mp-chart {
+      flex: 1;
+      position: relative;
+      min-height: 260px
+    }
+
+    .mp-chart svg {
+      width: 100%;
+      height: 100%
+    }
+
+    .mp-chart-axis {
+      stroke: rgba(255, 255, 255, .04);
+      stroke-dasharray: 3 4
+    }
+
+    .mp-chart-text {
+      fill: var(--text-5);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .06em
+    }
+
+    .mp-r-foot {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+      letter-spacing: .04em;
+      padding-top: 12px;
+      border-top: 1px solid var(--line)
+    }
+
+    .mp-r-foot div {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .mp-r-foot div::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--lc)
+    }
+
+    .mp-r-foot .ai {
+      --lc: var(--mint-2)
+    }
+
+    .mp-r-foot .opus {
+      --lc: var(--plum)
+    }
+
+    .mp-r-foot .h {
+      --lc: var(--blue-2)
+    }
+
+    .mp-r-foot .none {
+      --lc: var(--text-5)
+    }
+
+    /* ═══════════════ Mockup 5 — Essay Diff ═══════════════ */
+    .mock-diff {
+      text-align: left;
+      padding: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .mock-diff-h {
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, .012);
+    }
+
+    .mock-diff-file {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .mock-diff-file .ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .06);
+      color: var(--text-3);
+      font-size: 10px;
+    }
+
+    .mock-diff-file b {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .mock-diff-h-r {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3)
+    }
+
+    .mock-diff-h-r .by {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .mock-diff-h-r .by-av {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--grad);
+      font-size: 9px;
+      color: var(--bg);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .mock-diff-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+
+    @media(max-width:680px) {
+      .mock-diff-body {
+        grid-template-columns: 1fr
+      }
+
+      .mock-diff-side.r {
+        display: none
+      }
+    }
+
+    .mock-diff-side {
+      padding: 14px 0;
+      background: var(--bg-1);
+      overflow-x: auto;
+    }
+
+    .mock-diff-side.l {
+      border-right: 1px solid var(--line)
+    }
+
+    .df-line {
+      display: grid;
+      grid-template-columns: 42px 14px 1fr;
+      align-items: flex-start;
+      padding: 0 16px 0 0;
+      min-height: 22px;
+    }
+
+    .df-line:hover {
+      background: rgba(255, 255, 255, .018)
+    }
+
+    .df-line .ln {
+      text-align: right;
+      color: var(--text-5);
+      user-select: none;
+      font-size: 10.5px;
+      padding-right: 14px;
+    }
+
+    .df-line .sg {
+      user-select: none;
+      font-weight: 700
+    }
+
+    .df-line .tx {
+      color: var(--text-3);
+      white-space: pre-wrap
+    }
+
+    .df-line.add {
+      background: rgba(94, 106, 210, .06)
+    }
+
+    .df-line.add .ln {
+      color: var(--accent-3);
+      background: rgba(94, 106, 210, .04)
+    }
+
+    .df-line.add .sg {
+      color: var(--accent)
+    }
+
+    .df-line.add .tx {
+      color: var(--accent-2)
+    }
+
+    .df-line.rem {
+      background: rgba(232, 90, 114, .06)
+    }
+
+    .df-line.rem .ln {
+      color: #a04050;
+      background: rgba(232, 90, 114, .04)
+    }
+
+    .df-line.rem .sg {
+      color: var(--rose)
+    }
+
+    .df-line.rem .tx {
+      color: #e88090
+    }
+
+    .df-line .tx em {
+      color: var(--gold-2);
+      font-style: normal;
+      background: rgba(233, 179, 65, .1);
+      padding: 0 3px;
+      border-radius: 3px
+    }
+
+    .df-line .tx b {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    /* ═══════════════ CTA ═══════════════ */
+    .cta {
+      padding: 80px 40px;
+      border-radius: var(--r-xl);
+      background:
+        radial-gradient(50% 70% at 50% 0%, rgba(113, 112, 255, .22), transparent 65%),
+        radial-gradient(40% 50% at 30% 100%, rgba(252, 126, 182, .08), transparent 70%),
+        radial-gradient(40% 50% at 70% 100%, rgba(78, 167, 252, .06), transparent 70%),
+        linear-gradient(180deg, #101116, #0a0b0e);
+      border: 1px solid var(--line-2);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .04),
+        0 24px 60px -16px rgba(0, 0, 0, .5);
+    }
+
+    @media(max-width:680px) {
+      .cta {
+        padding: 56px 24px
+      }
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grad-ribbon);
+    }
+
+    .cta h2 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 520;
+      letter-spacing: -.032em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--text);
+    }
+
+    .cta h2 .grad {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: .06em
+    }
+
+    .cta p {
+      font-size: 15.5px;
+      color: var(--text-3);
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+      letter-spacing: -.005em
+    }
+
+    /* ═══════════════ FOOTER ═══════════════ */
+    .foot {
+      padding: 64px 0 28px;
+      border-top: 1px solid var(--line);
+      margin-top: 96px;
+    }
+
+    .foot-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--pad)
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 48px
+    }
+
+    @media(max-width:880px) {
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px
+      }
+    }
+
+    @media(max-width:480px) {
+      .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+    }
+
+    .foot-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 300px
+    }
+
+    .foot-brand p {
+      font-size: 13.5px;
+      color: var(--text-3);
+      line-height: 1.55
+    }
+
+    .foot-col h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text-4);
+      margin-bottom: 16px;
+    }
+
+    .foot-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .foot-col a {
+      font-size: 13px;
+      color: var(--text-3);
+      transition: color .15s var(--ease);
+      letter-spacing: -.005em
+    }
+
+    .foot-col a:hover {
+      color: var(--accent-2)
+    }
+
+    .foot-bot {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-4);
+      letter-spacing: .04em;
+    }
+
+    /* reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all .8s var(--ease)
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ═══ DEMOS GRID ═══ */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    @media(max-width:1100px) {
+      .demos-grid { grid-template-columns: repeat(2, 1fr) }
+    }
+
+    @media(max-width:680px) {
+      .demos-grid { grid-template-columns: 1fr }
+    }
+
+    .demo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 22px 20px;
+      border-radius: var(--r-xl);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, .012));
+      border: 1px solid var(--line);
+      transition: border-color .25s var(--ease), transform .25s var(--ease), background .25s var(--ease);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .demo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 40%, var(--accent-glow) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity .25s var(--ease);
+      pointer-events: none;
+    }
+
+    .demo-card:hover {
+      border-color: var(--line-3);
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+    }
+
+    .demo-card:hover::before { opacity: 1 }
+
+    .demo-card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      letter-spacing: .01em;
+      text-transform: uppercase;
+    }
+
+    .demo-card-tag .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .dot-mint { background: var(--mint); color: var(--mint) }
+    .dot-accent { background: var(--accent-bright); color: var(--accent-bright) }
+    .dot-pink { background: var(--pink); color: var(--pink) }
+    .dot-gold { background: var(--gold); color: var(--gold) }
+    .dot-plum { background: var(--plum); color: var(--plum) }
+
+    .demo-card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .demo-card-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-3);
+      flex: 1;
+    }
+
+    .demo-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-bright);
+      margin-top: 4px;
+      letter-spacing: -.005em;
+    }
+
+    .demo-card-cta span {
+      transition: transform .2s var(--ease);
+      display: inline-block;
+    }
+
+    .demo-card:hover .demo-card-cta span { transform: translateX(4px) }
+
+    .demos-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: var(--r-lg);
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .demos-foot-l {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+
+    .demos-foot-l a {
+      color: var(--accent-2);
+      border-bottom: 1px dashed var(--accent-3);
+    }
+
+    .demos-foot-l a:hover { color: var(--accent-bright) }
+
+    .demos-foot-r {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demos-foot-ic { font-size: 16px }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-fx"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-l">
+        <a href="#" class="brand">
+          <div class="brand-mark">SM</div>
+          <span class="brand-name">SchoolMind</span>
+        </a>
+        <div class="nav-links">
+          <a href="#agent">AI-агент</a>
+          <a href="#chat">Класс-чат</a>
+          <a href="#roadmap">Куррикулум</a>
+          <a href="#pulse">Pulse</a>
+          <a href="#review">Разбор</a>
+          <a href="#demos">Демо</a>
+        </div>
+      </div>
+      <div class="nav-r">
+        <a href="student/index.html" class="btn btn-ghost">Войти</a>
+        <a href="#cta" class="btn btn-light">Подключить школу →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <a href="#agent" class="hero-eyebrow reveal">
+        <span class="pill">v9</span>
+        <span>SchoolMind работает в паре с AI</span>
+        <span class="arrow">→</span>
+      </a>
+
+      <h1 class="reveal">
+        Образование, спроектированное<br>
+        для <span class="grad">AI-эпохи</span>
+      </h1>
+
+      <p class="hero-sub reveal">
+        Платформа для школ, где учитель, ученик и AI-агент работают над одной задачей. Сделано для скорости, ясности и
+        привычек, которые остаются с учеником на годы.
+      </p>
+
+      <div class="hero-cta reveal">
+        <a href="student/index.html" class="btn btn-accent btn-lg">Открыть демо <span>→</span></a>
+        <a href="teacher/index.html" class="btn btn-ghost btn-lg">Я учитель</a>
+      </div>
+
+      <!-- ═══ HERO MOCK ═══ -->
+      <div class="mock reveal">
+        <div class="mock-bar">
+          <div class="mock-dots"><i></i><i></i><i></i></div>
+          <div class="mock-url">schoolmind.kz<b>/teacher/tasks/MAT-2703</b></div>
+          <div style="width:60px"></div>
+        </div>
+        <div class="mock-hero">
+
+          <!-- LEFT NAV -->
+          <div class="mh-side-l">
+            <div class="mh-org">
+              <div style="display:flex;align-items:center;gap:7px"><span class="mh-org-mark">SM</span><span>Школа №48
+                  ▾</span></div>
+              <div class="mh-org-actions"><span>⌕</span><span>+</span></div>
+            </div>
+            <div class="mh-nav">
+              <div class="mh-nav-section">Дневник</div>
+              <button class="mh-nav-item"><span class="ic">▤</span><span>Сегодня</span><span
+                  class="badge">9</span></button>
+              <button class="mh-nav-item"><span class="ic">◇</span><span>Журнал</span></button>
+              <button class="mh-nav-item"><span class="ic">⏱</span><span>Расписание</span></button>
+
+              <div class="mh-nav-section">Анализ</div>
+              <button class="mh-nav-item"><span class="ic">▦</span><span>Классы</span></button>
+              <button class="mh-nav-item is-active"><span class="ic">◊</span><span>Задачи 11Б</span></button>
+              <button class="mh-nav-item"><span class="ic">⌬</span><span>Co-Pilot задачи</span></button>
+
+              <div class="mh-nav-section">Закладки</div>
+              <button class="mh-nav-item"><span class="ic">★</span><span>Производная · 11Б</span></button>
+              <button class="mh-nav-item"><span class="ic">·</span><span>Эссе · история</span></button>
+              <button class="mh-nav-item"><span class="ic">·</span><span>UI обновление</span></button>
+            </div>
+          </div>
+
+          <!-- MAIN -->
+          <div class="mh-main">
+            <div class="mh-main-h">
+              <div class="mh-main-h-title">
+                <span>Производная — закрыть пробел в 11Б</span>
+                <span class="star">★</span>
+                <span class="ic">⋯</span>
+              </div>
+              <div class="mh-main-h-actions">
+                <span class="num">02 / 145</span>
+                <span class="ic">↑</span><span class="ic">↓</span>
+              </div>
+              <div
+                style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);letter-spacing:.04em;display:flex;align-items:center;gap:10px;margin-left:auto">
+                <span>MAT-2703</span><span class="ic">⎘</span><span class="ic">⎋</span>
+              </div>
+            </div>
+
+            <div class="mh-content">
+              <div class="mh-task-h">
+                <div>
+                  <h3>Производная — закрыть пробел в 11Б</h3>
+                </div>
+              </div>
+              <div class="mh-task-desc">
+                Подготовить разбор по <code>применению второй производной</code> — 7 учеников из 24 систематически
+                путают знак. Цель: <b>закрыть тему</b> до контрольной 5 мая. AI-агент готовит план + 8 задач из
+                ЕНТ-2024.
+              </div>
+
+              <div style="margin-top:8px">
+                <div class="mh-section-h">Активность</div>
+                <div class="mh-activity" style="margin-top:8px">
+                  <div class="mh-act">
+                    <div class="mh-act-ic ai">⌬</div>
+                    <span><b>Co-Pilot</b> создал задачу через <span class="acc">Brain Diary</span> по поручению <span
+                        class="pink">Айгерим Абайқызы</span></span>
+                    <time>2 мин назад</time>
+                  </div>
+                  <div class="mh-act">
+                    <div class="mh-act-ic">▤</div>
+                    <span><b>Triage AI</b> добавил метки <span class="blue">Алгебра</span> и <span
+                        class="acc">ЕНТ-prep</span></span>
+                    <time>2 мин назад</time>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mh-comment">
+                <div class="mh-comment-h">
+                  <div class="mh-comment-av">А</div>
+                  <div class="mh-comment-name">Айгерим А.</div>
+                  <span class="mh-comment-time">4 мин назад</span>
+                </div>
+                <div class="mh-comment-body">
+                  <span class="mention">@Co-Pilot</span> можешь подготовить план занятия + 8 задач из ЕНТ-2024 по
+                  экстремумам?
+                </div>
+              </div>
+
+              <div class="mh-act-link">↳ Айгерим подключила <b>Co-Pilot</b> · 1 мин назад</div>
+            </div>
+          </div>
+
+          <!-- RIGHT — AI agent panel -->
+          <div class="mh-side-r" id="mhAgent">
+            <div class="mh-agent-h">
+              <div class="mh-agent-av">⌬</div>
+              <div class="mh-agent-name">Co-Pilot</div>
+              <span class="mh-agent-close">×</span>
+            </div>
+            <div class="mh-agent-body">
+              <div class="mh-agent-cmd">
+                <span class="pr">$</span> <b>schoolmind/curriculum/11b$</b> open <span class="arg">--lesson-plan</span>
+                <span class="str">'Производная: экстремумы'</span>
+              </div>
+              <div class="mh-agent-section">Сбор контекста для урока «<code>экстремумы</code>»</div>
+              <div class="mh-agent-text">Работаю <b>1 мин</b>…</div>
+
+              <div class="mh-agent-section">Краткое резюме</div>
+              <div class="mh-agent-text">
+                Заменил <b>устаревший пример</b> на задачу №21 ЕНТ-2024. Включил мнемонику <b>«☕ vs ☂»</b> в этап
+                объяснения. Добавил <b>парную работу</b> на 12 минут с <code>выводом знака f''(x)</code>. План
+                соответствует подходу <b>БЖБ/ТЖБ</b>.
+              </div>
+
+              <div class="mh-agent-diff">
+                <div class="mh-agent-diff-h">
+                  <span>план изменён · 1 файл</span>
+                  <span><span class="add">+18</span> <span class="rem">−4</span></span>
+                </div>
+                <div class="mh-agent-diff-body">
+                  <div class="mh-agent-diff-line ctx">этап 2: объяснение (12 мин)</div>
+                  <div class="mh-agent-diff-line rem">пример: f(x) = x² + 1</div>
+                  <div class="mh-agent-diff-line add">пример: f(x) = x³ − 6x²</div>
+                  <div class="mh-agent-diff-line add">мнемоника «☕ vs ☂»</div>
+                  <div class="mh-agent-diff-line ctx">этап 3: парная работа</div>
+                  <div class="mh-agent-diff-line add">задача №21 ЕНТ-2024</div>
+                  <div class="mh-agent-diff-line add">задача №22 ЕНТ-2024</div>
+                </div>
+              </div>
+
+              <div class="mh-agent-merged">
+                ✓ Сохранено в <b>план занятия 11Б</b><br>
+                <code>main ← copilot/MAT-2703-extrema-fix</code>
+              </div>
+            </div>
+
+            <div class="mh-agent-input">
+              <div class="mh-agent-input-wrap">
+                <input type="text" placeholder="Сообщение Co-Pilot...">
+                <span class="ic">↑</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ LOGOS ═══ -->
+  <div class="logos reveal">
+    <div class="logos-tag">Доверяют школы по всему Казахстану</div>
+    <div class="logos-row">
+      <span class="logo-pl"><i>А</i><span>Школа №48 · Алматы</span></span>
+      <span class="logo-pl"><i>Н</i><span>НИШ · Астана</span></span>
+      <span class="logo-pl"><i>Б</i><span>BIL · Шымкент</span></span>
+      <span class="logo-pl"><i>Қ</i><span>КТЛ · Алматы</span></span>
+      <span class="logo-pl"><i>М</i><span>МОН РК</span></span>
+      <span class="logo-pl"><i>А</i><span>АИС · Астана</span></span>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION: CHAT → ASSIGNMENT ═══ -->
+  <section class="section" id="chat">
+    <div class="section-inner">
+
+      <div class="section-h reveal">
+        <div class="section-h-eyebrow">от обсуждения к делу</div>
+        <h2>Превращайте обсуждение в классе<br>в <span class="grad">конкретные задания</span></h2>
+        <p class="section-h-sub">Учителя, ученики и AI говорят в одном чате. Любое сообщение можно одной командой
+          превратить в задачу — с автоматической классификацией и распределением.</p>
+      </div>
+
+      <div class="block reverse reveal">
+        <div class="block-text">
+          <div class="block-text-eyebrow"><span class="num">1</span><span>классный поток</span></div>
+          <h3>Замечания учеников <span class="grad">сразу попадают</span> в работу</h3>
+          <p>Когда Айгерим, Дамир и Ансар обсуждают тему в классном чате — учитель упоминает <code
+              style="background:var(--accent-soft);color:var(--accent-2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px">@SchoolMind</code>
+            и просит создать задание. AI разбирает контекст, выбирает класс, тему, срок — и кладёт в нужную колонку.</p>
+          <div class="block-text-list">
+            <div class="block-text-list-item"><span><b>Triage AI</b> сам ставит метки и срочность</span></div>
+            <div class="block-text-list-item"><span>Поддержка <b>Telegram, Web и приложения</b> — везде один чат</span>
+            </div>
+            <div class="block-text-list-item"><span><b>Билингвально</b> — поддержка русского и қазақша</span></div>
+          </div>
+        </div>
+
+        <div class="mock reveal">
+          <div class="mock-bar">
+            <div class="mock-dots"><i></i><i></i><i></i></div>
+            <div class="mock-url">schoolmind.kz<b>/board/11Б</b></div>
+          </div>
+          <div class="mock-chat">
+            <!-- left: chat thread -->
+            <div class="mock-chat-l">
+              <div class="thread-h">
+                <span class="ico">#</span>
+                <span>Поток в <span class="ch">#11Б-обсуждение</span></span>
+                <span class="more">⋯</span>
+              </div>
+
+              <div class="msg-row">
+                <div class="msg-av a">А</div>
+                <div class="msg-body">
+                  <div class="msg-h"><span class="msg-name">Айгерим Н.</span><span class="msg-time">11:42</span></div>
+                  <div class="msg-text">Кто-то ещё путает знак второй производной? Я думала, что у меня получается, а на
+                    mock'e потеряла 6 баллов 😣</div>
+                </div>
+              </div>
+
+              <div class="msg-row">
+                <div class="msg-av b">Д</div>
+                <div class="msg-body">
+                  <div class="msg-h"><span class="msg-name">Дамир К.</span><span class="msg-time">11:43</span></div>
+                  <div class="msg-text">Та же фигня. Когда минимум, а когда максимум — путаюсь под пресс-таймером.</div>
+                </div>
+              </div>
+
+              <div class="msg-row">
+                <div class="msg-av c">У</div>
+                <div class="msg-body">
+                  <div class="msg-h"><span class="msg-name">Айгерим Абайқызы</span><span class="msg-time">11:43</span>
+                  </div>
+                  <div class="msg-text">Хорошо, что подняли. Думаю, разберём дополнительно завтра.</div>
+                </div>
+              </div>
+
+              <div class="msg-input">
+                <span class="at">@SchoolMind</span>
+                <span class="typed">создать срочное задание и назначить мне</span>
+                <span class="actions"><span>+</span><span>Aa</span><span>☺</span><span>@</span></span>
+                <span class="send">↑</span>
+              </div>
+            </div>
+
+            <!-- right: kanban -->
+            <div class="mock-chat-r">
+              <div class="kb-col todo">
+                <div class="kb-col-h">
+                  <div class="kb-col-h-l"><span class="dot"></span><span class="name">Сделать</span><span
+                      class="count">71</span></div>
+                  <div class="kb-col-h-r">+ ⋯</div>
+                </div>
+                <div class="kb-card">
+                  <div class="kb-card-h"><span>MAT-926</span><span class="kb-card-av"></span></div>
+                  <div class="kb-card-title">Закрыть тему «Производная»</div>
+                  <div class="kb-card-tags"><span class="kb-tag math">алгебра</span><span class="kb-tag ai">ЕНТ</span>
+                  </div>
+                </div>
+                <div class="kb-card">
+                  <div class="kb-card-h"><span>HIS-2088</span><span class="kb-card-av c"></span></div>
+                  <div class="kb-card-title">TypeError: путаница в датах ЕНТ-1731</div>
+                  <div class="kb-card-tags"><span class="kb-tag hist">история</span></div>
+                </div>
+                <div class="kb-card">
+                  <div class="kb-card-h"><span>KZ-924</span><span class="kb-card-av b"></span></div>
+                  <div class="kb-card-title">Перейти на учебник Claude 4.5</div>
+                  <div class="kb-card-tags"><span class="kb-tag ai">AI</span></div>
+                </div>
+              </div>
+
+              <div class="kb-col doing">
+                <div class="kb-col-h">
+                  <div class="kb-col-h-l"><span class="dot"></span><span class="name">В работе</span><span
+                      class="count">3</span></div>
+                  <div class="kb-col-h-r">+ ⋯</div>
+                </div>
+                <div class="kb-card">
+                  <div class="kb-card-h"><span>MAT-1487</span><span class="kb-card-av"></span></div>
+                  <div class="kb-card-title">Убрать <code
+                      style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px">contentData</code>
+                    из карточек</div>
+                  <div class="kb-card-tags"><span class="kb-tag math">алгебра</span><span class="kb-tag ai">AI</span>
+                  </div>
+                </div>
+                <div class="kb-card">
+                  <div class="kb-card-h"><span>UX-1028</span><span class="kb-card-av"></span></div>
+                  <div class="kb-card-title">Подготовить материалы к уроку</div>
+                  <div class="kb-card-tags"><span class="kb-tag lit">UX</span></div>
+                </div>
+                <div class="kb-card">
+                  <div class="kb-card-h"><span>MAT-2187</span><span class="kb-card-av c"></span></div>
+                  <div class="kb-card-title">Решить дубликаты задач при низком…</div>
+                  <div class="kb-card-tags"><span class="kb-tag math">алгебра</span><span class="kb-tag ai">AI</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kb-col done">
+                <div class="kb-col-h">
+                  <div class="kb-col-h-l"><span class="dot"></span><span class="name">Готово</span><span
+                      class="count">12</span></div>
+                  <div class="kb-col-h-r">+ ⋯</div>
+                </div>
+                <div class="kb-card" style="opacity:.65">
+                  <div class="kb-card-h"><span>HIS-1882</span><span class="kb-card-av c"></span></div>
+                  <div class="kb-card-title">Оптимизировать загрузку</div>
+                  <div class="kb-card-tags"><span class="kb-tag hist">история</span></div>
+                </div>
+                <div class="kb-card" style="opacity:.65">
+                  <div class="kb-card-h"><span>KZ-2401</span><span class="kb-card-av b"></span></div>
+                  <div class="kb-card-title">Перевод спецтерминов</div>
+                  <div class="kb-card-tags"><span class="kb-tag kz">қазақ</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SECTION: ROADMAP ═══ -->
+  <section class="section" id="roadmap" style="padding-top:0">
+    <div class="section-inner">
+      <div class="section-h reveal">
+        <div class="section-h-eyebrow">curriculum / roadmap</div>
+        <h2>Видеть весь <span class="grad">учебный год</span> на одном экране</h2>
+        <p class="section-h-sub">Cурс, повторение, mock-ЕНТ, аттестация — расположено на единой временной шкале с
+          зависимостями между темами.</p>
+      </div>
+
+      <div class="block reveal">
+        <div class="block-text">
+          <div class="block-text-eyebrow"><span class="num">2</span><span>учебный год</span></div>
+          <h3>Тематический план,<br><span class="grad">а не таблица в Excel</span></h3>
+          <p>Каждая инициатива (Алгебра, Геометрия, Қазақ тілі, ЕНТ-prep) — отдельный трек со своими этапами. Ромбики
+            обозначают <b>точки контроля</b>: внутренние мини-аттестации, mock-ЕНТ, открытые уроки.</p>
+          <div class="block-text-list">
+            <div class="block-text-list-item"><span>Зависимости: Производная → Графики → ЕНТ-блок 4</span></div>
+            <div class="block-text-list-item"><span>AI <b>передвигает</b> темы при отставании класса</span></div>
+            <div class="block-text-list-item"><span>Видна загрузка на квартал и пробелы между темами</span></div>
+          </div>
+          <div class="meta">
+            <div><span class="lbl">тем</span><span class="val">38</span></div>
+            <div><span class="lbl">контр. точек</span><span class="val">12</span></div>
+            <div><span class="lbl">прогноз ЕНТ</span><span class="val">128/140</span></div>
+          </div>
+        </div>
+
+        <div class="mock reveal">
+          <div class="mock-bar">
+            <div class="mock-dots"><i></i><i></i><i></i></div>
+            <div class="mock-url">schoolmind.kz<b>/curriculum/11Б/2026</b></div>
+          </div>
+
+          <div class="mock-roadmap">
+            <div class="rm-side">
+              <div class="rm-side-title">Инициативы</div>
+
+              <div class="rm-side-init math">
+                <div class="rm-side-init-ic">●</div>
+                <div class="rm-side-init-name">Алгебра</div>
+                <div class="rm-side-init-count">14</div>
+              </div>
+              <div class="rm-side-sub">Производная: основы</div>
+              <div class="rm-side-sub">Экстремумы и графики</div>
+              <div class="rm-side-sub">Логарифмы</div>
+
+              <div class="rm-side-init geom">
+                <div class="rm-side-init-ic">●</div>
+                <div class="rm-side-init-name">Геометрия</div>
+                <div class="rm-side-init-count">8</div>
+              </div>
+
+              <div class="rm-side-init hist">
+                <div class="rm-side-init-ic">●</div>
+                <div class="rm-side-init-name">История КЗ</div>
+                <div class="rm-side-init-count">9</div>
+              </div>
+
+              <div class="rm-side-init lit">
+                <div class="rm-side-init-ic">●</div>
+                <div class="rm-side-init-name">Қазақ тілі</div>
+                <div class="rm-side-init-count">7</div>
+              </div>
+
+              <div class="rm-side-init ent">
+                <div class="rm-side-init-ic">●</div>
+                <div class="rm-side-init-name">ЕНТ-prep</div>
+                <div class="rm-side-init-count">12</div>
+              </div>
+            </div>
+
+            <div class="rm-main">
+              <div class="rm-axis">
+                <span>СЕН</span><span>ОКТ</span><span>НОЯ</span><span>ДЕК</span><span>ЯНВ</span><span>ФЕВ</span><span>МАР</span><span>АПР</span><span>МАЙ</span><span>ИЮН</span>
+              </div>
+
+              <div class="rm-track math">
+                <div class="rm-bar" style="left:0;width:18%">основы производной</div>
+                <div class="rm-bar" style="left:18%;width:14%">экстремумы</div>
+                <div class="rm-marker diamond" style="left:31%"></div>
+                <div class="rm-bar" style="left:32%;width:18%">графики функций</div>
+                <div class="rm-bar future" style="left:50%;width:22%">логарифмы</div>
+              </div>
+
+              <div class="rm-track geom">
+                <div class="rm-bar" style="left:5%;width:24%">стереометрия</div>
+                <div class="rm-marker" style="left:28%"></div>
+                <div class="rm-bar" style="left:30%;width:20%">тела вращения</div>
+                <div class="rm-bar future" style="left:55%;width:18%">аксонометрия</div>
+              </div>
+
+              <div class="rm-track hist">
+                <div class="rm-bar" style="left:0;width:14%">древний КЗ</div>
+                <div class="rm-bar" style="left:14%;width:20%">казахские ханства</div>
+                <div class="rm-marker diamond" style="left:34%"></div>
+                <div class="rm-bar" style="left:36%;width:18%">XX век</div>
+                <div class="rm-bar future" style="left:55%;width:18%">современный КЗ</div>
+              </div>
+
+              <div class="rm-track lit">
+                <div class="rm-bar" style="left:8%;width:30%">морфология</div>
+                <div class="rm-bar" style="left:42%;width:24%">синтаксис</div>
+              </div>
+
+              <div class="rm-track ent">
+                <div class="rm-bar" style="left:24%;width:16%">block 1 · mock</div>
+                <div class="rm-marker" style="left:39%"></div>
+                <div class="rm-bar" style="left:42%;width:22%">block 2,3 · mock</div>
+                <div class="rm-marker" style="left:63%"></div>
+                <div class="rm-bar future" style="left:65%;width:24%">finals · ЕНТ</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SECTION: WEEKLY PULSE ═══ -->
+  <section class="section" id="pulse" style="padding-top:0">
+    <div class="section-inner">
+      <div class="section-h reveal">
+        <div class="section-h-eyebrow">weekly pulse</div>
+        <h2>Каждый понедельник — <span class="grad">сводка по школе</span></h2>
+        <p class="section-h-sub">AI собирает дайджест за неделю: что в фокусе, где риск, какие ученики идут впереди и
+          кому нужна помощь. С озвучкой — для прослушивания за рулём.</p>
+      </div>
+
+      <div class="block reverse reveal">
+        <div class="block-text">
+          <div class="block-text-eyebrow"><span class="num">3</span><span>еженедельная сводка</span></div>
+          <h3>Где школа сейчас<br>и куда <span class="grad">смотреть на этой неделе</span></h3>
+          <p>Pulse автоматически выделяет проекты в риске (синхронизация Android, перенос аттестации) и проекты, где всё
+            стабильно (Tokyo Launch, локализация). Время чтения — 4 минуты, прослушать можно за 6.</p>
+          <div class="block-text-list">
+            <div class="block-text-list-item"><span><b>Графики времени цикла</b> по AI-агенту: Cursor, Codex, без
+                агента</span></div>
+            <div class="block-text-list-item"><span>Авто-озвучка с <b>5 скоростями</b> воспроизведения</span></div>
+            <div class="block-text-list-item"><span>Можно <b>добавить вопрос</b> прямо к проекту</span></div>
+          </div>
+        </div>
+
+        <div class="mock reveal">
+          <div class="mock-bar">
+            <div class="mock-dots"><i></i><i></i><i></i></div>
+            <div class="mock-url">schoolmind.kz<b>/pulse/2026-w17</b></div>
+          </div>
+
+          <div class="mock-pulse">
+            <!-- LEFT — pulse summary -->
+            <div class="mp-l">
+              <div class="mp-l-h">
+                <h4>Pulse · неделя 17</h4>
+                <div class="mp-l-h-actions">
+                  <span class="listen"><span class="play">▶</span> Слушать</span>
+                  <span class="speed">1.0×</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="mp-section-tag">Проекты</div>
+
+                <div class="mp-project">
+                  <div class="mp-project-h">
+                    <h5>UI-обновление кабинетов</h5>
+                    <span class="mp-project-status risk">в риске</span>
+                  </div>
+                  <div class="mp-project-meta">от <b>романа</b> · <b>1 день назад</b></div>
+                  <ul>
+                    <li>iOS-имплементация почти готова, но <b>Android</b>-обновления ещё в работе</li>
+                    <li>Риск переноса дедлайна, если оставшиеся <b>дизайн-решения</b> не закроем на этой неделе</li>
+                  </ul>
+                </div>
+
+                <div class="mp-project">
+                  <div class="mp-project-h">
+                    <h5>Запуск Astana пилота</h5>
+                    <span class="mp-project-status ok">по плану</span>
+                  </div>
+                  <div class="mp-project-meta">от <b>джулиана</b> · <b>3 часа назад</b></div>
+                  <ul>
+                    <li>Локализация на казахский — завершена</li>
+                    <li>Всё остальное по плану до старта в начале сентября</li>
+                  </ul>
+                </div>
+
+                <div class="mp-project">
+                  <div class="mp-project-h">
+                    <h5>Migration · Кунделик API v3</h5>
+                    <span class="mp-project-status warn">внимание</span>
+                  </div>
+                  <div class="mp-project-meta">от <b>aigerim</b> · <b>2 дня назад</b></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT — chart -->
+            <div class="mp-r">
+              <div class="mp-r-h">
+                <h4>Время цикла — по нейросети</h4>
+                <span class="meta">за 14 дней</span>
+              </div>
+              <div class="mp-chart">
+                <svg viewBox="0 0 400 240" preserveAspectRatio="none">
+                  <line class="mp-chart-axis" x1="0" y1="40" x2="400" y2="40" />
+                  <line class="mp-chart-axis" x1="0" y1="100" x2="400" y2="100" />
+                  <line class="mp-chart-axis" x1="0" y1="160" x2="400" y2="160" />
+                  <line class="mp-chart-axis" x1="0" y1="220" x2="400" y2="220" />
+
+                  <text class="mp-chart-text" x="6" y="36">18</text>
+                  <text class="mp-chart-text" x="6" y="96">12</text>
+                  <text class="mp-chart-text" x="6" y="156">6</text>
+                  <text class="mp-chart-text" x="6" y="234">0</text>
+
+                  <!-- swarm dots — Sonnet 3.5 (green, fastest = lowest cycle time) -->
+                  <g fill="#7dddbb" opacity=".8">
+                    <circle cx="80" cy="120" r="2" />
+                    <circle cx="85" cy="160" r="2" />
+                    <circle cx="90" cy="140" r="2" />
+                    <circle cx="95" cy="180" r="2" />
+                    <circle cx="100" cy="130" r="2" />
+                    <circle cx="105" cy="200" r="2" />
+                    <circle cx="110" cy="150" r="2" />
+                    <circle cx="115" cy="190" r="2" />
+                    <circle cx="80" cy="170" r="2" />
+                    <circle cx="92" cy="155" r="2" />
+                    <circle cx="100" cy="210" r="2" />
+                    <circle cx="108" cy="175" r="2" />
+                    <circle cx="78" cy="195" r="2" />
+                    <circle cx="118" cy="185" r="2" />
+                    <circle cx="112" cy="220" r="2" />
+                    <circle cx="86" cy="205" r="2" />
+                  </g>
+                  <!-- Opus 4.6 (purple, smartest = high quality, mid cycle) -->
+                  <g fill="#9c88f5" opacity=".8">
+                    <circle cx="200" cy="60" r="2" />
+                    <circle cx="205" cy="110" r="2" />
+                    <circle cx="210" cy="80" r="2" />
+                    <circle cx="215" cy="70" r="2" />
+                    <circle cx="220" cy="120" r="2" />
+                    <circle cx="225" cy="100" r="2" />
+                    <circle cx="230" cy="50" r="2" />
+                    <circle cx="235" cy="130" r="2" />
+                    <circle cx="200" cy="150" r="2" />
+                    <circle cx="208" cy="160" r="2" />
+                    <circle cx="218" cy="170" r="2" />
+                    <circle cx="228" cy="140" r="2" />
+                    <circle cx="240" cy="90" r="2" />
+                    <circle cx="195" cy="180" r="2" />
+                  </g>
+                  <!-- GPT 5.3 (cyan/blue) -->
+                  <g fill="#7ab9f5" opacity=".8">
+                    <circle cx="320" cy="100" r="2" />
+                    <circle cx="325" cy="140" r="2" />
+                    <circle cx="330" cy="80" r="2" />
+                    <circle cx="335" cy="160" r="2" />
+                    <circle cx="340" cy="120" r="2" />
+                    <circle cx="345" cy="90" r="2" />
+                    <circle cx="350" cy="180" r="2" />
+                    <circle cx="355" cy="110" r="2" />
+                    <circle cx="360" cy="150" r="2" />
+                    <circle cx="320" cy="170" r="2" />
+                    <circle cx="345" cy="200" r="2" />
+                    <circle cx="335" cy="60" r="2" />
+                  </g>
+                  <!-- median lines connecting the 3 medians -->
+                  <line x1="60" y1="170" x2="135" y2="170" stroke="#7dddbb" stroke-width="1.8" />
+                  <line x1="135" y1="170" x2="180" y2="110" stroke="#7dddbb" stroke-width="1.8" stroke-dasharray="3 3"
+                    opacity=".6" />
+                  <line x1="180" y1="110" x2="240" y2="110" stroke="#9c88f5" stroke-width="1.8" />
+                  <line x1="240" y1="110" x2="300" y2="130" stroke="#9c88f5" stroke-width="1.8" stroke-dasharray="3 3"
+                    opacity=".6" />
+                  <line x1="300" y1="130" x2="380" y2="130" stroke="#7ab9f5" stroke-width="1.8" />
+
+                  <text class="mp-chart-text" x="80" y="234" text-anchor="middle">Sonnet 3.5</text>
+                  <text class="mp-chart-text" x="220" y="234" text-anchor="middle">Opus 4.6</text>
+                  <text class="mp-chart-text" x="340" y="234" text-anchor="middle">GPT 5.3</text>
+                </svg>
+              </div>
+              <div class="mp-r-foot">
+                <div class="ai">Sonnet 3.5</div>
+                <div class="opus">Opus 4.6</div>
+                <div class="h">GPT 5.3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SECTION: ESSAY DIFF ═══ -->
+  <section class="section" id="review" style="padding-top:0">
+    <div class="section-inner">
+      <div class="section-h reveal">
+        <div class="section-h-eyebrow">письменные работы</div>
+        <h2>AI пишет <span class="grad">конкретные комментарии</span><br>прямо к строкам эссе</h2>
+        <p class="section-h-sub">Учитель открывает работу — слева оригинал, справа версия с правками AI. Каждое
+          предложение размечено: что заменить, что добавить, что объяснить.</p>
+      </div>
+
+      <div class="block reverse reveal">
+        <div class="block-text">
+          <div class="block-text-eyebrow"><span class="num">4</span><span>построчный разбор</span></div>
+          <h3>Видеть, <span class="grad">что и почему</span> исправил AI</h3>
+          <p>Удобный side-by-side, как в обычном code-review, только для эссе. AI заменяет лишние слова, исправляет
+            грамматику, переписывает стиль — и оставляет короткие пояснения, чтобы ученик понял <b>почему</b>.</p>
+          <div class="block-text-list">
+            <div class="block-text-list-item"><span>Поддержка русского, <b>қазақша</b> и английского</span></div>
+            <div class="block-text-list-item"><span>Учитель может <b>принять или отклонить</b> каждую правку</span>
+            </div>
+            <div class="block-text-list-item"><span>Выгрузка финальной версии в <b>.docx</b> или <b>PDF</b></span></div>
+          </div>
+        </div>
+
+        <div class="mock reveal">
+          <div class="mock-bar">
+            <div class="mock-dots"><i></i><i></i><i></i></div>
+            <div class="mock-url">schoolmind.kz<b>/review/literature/menin-mektebim.docx</b></div>
+          </div>
+
+          <div class="mock-diff">
+            <div class="mock-diff-h">
+              <div class="mock-diff-file">
+                <span class="ic">▤</span>
+                <span>literature/<b>menin-mektebim.docx</b></span>
+              </div>
+              <div class="mock-diff-h-r">
+                <span class="by"><span class="by-av">SM</span> SchoolMind ◊</span>
+              </div>
+            </div>
+
+            <div class="mock-diff-body">
+              <!-- LEFT: original -->
+              <div class="mock-diff-side l">
+                <div class="df-line"><span class="ln">01</span><span class="sg"></span><span class="tx"><b>import</b>
+                    React <b>from</b> 'react'</span></div>
+                <div class="df-line"><span class="ln">02</span><span class="sg"></span><span class="tx"><b>import</b> {
+                    Aбзац, Жұрнақ } <b>from</b> '<em>menin-mektebim</em>'</span></div>
+                <div class="df-line rem"><span class="ln">03</span><span class="sg">−</span><span
+                    class="tx"><b>const</b> Эссе = () =&gt; {</span></div>
+                <div class="df-line"><span class="ln">04</span><span class="sg"></span><span class="tx"> Менің мектебім
+                    — өте әдемі мектеп.</span></div>
+                <div class="df-line rem"><span class="ln">05</span><span class="sg">−</span><span class="tx"> Онда көп
+                    оқушылар бар <em>және</em> мұғалімдер бар.</span></div>
+                <div class="df-line rem"><span class="ln">06</span><span class="sg">−</span><span class="tx"> Мектебімде
+                    кітапхана бар.</span></div>
+                <div class="df-line"><span class="ln">07</span><span class="sg"></span><span class="tx"> Мен мектебімде
+                    жақсы дос таптым.</span></div>
+                <div class="df-line rem"><span class="ln">08</span><span class="sg">−</span><span class="tx"> Біз бірге
+                    <em>сабақ оқимыз</em> және ойнаймыз.</span></div>
+                <div class="df-line"><span class="ln">09</span><span class="sg"></span><span class="tx"> Мұғалімдер
+                    бізге көп білім береді.</span></div>
+                <div class="df-line"><span class="ln">10</span><span class="sg"></span><span class="tx"> Мен өз
+                    мектебімді жақсы көремін.</span></div>
+                <div class="df-line"><span class="ln">11</span><span class="sg"></span><span class="tx"> return
+                    ({this.essay})</span></div>
+                <div class="df-line"><span class="ln">12</span><span class="sg"></span><span class="tx">}</span></div>
+              </div>
+
+              <!-- RIGHT: with AI suggestions -->
+              <div class="mock-diff-side r">
+                <div class="df-line"><span class="ln">01</span><span class="sg"></span><span class="tx"><b>import</b>
+                    React <b>from</b> 'react'</span></div>
+                <div class="df-line"><span class="ln">02</span><span class="sg"></span><span class="tx"><b>import</b> {
+                    Aбзац, Жұрнақ, <em>Стиль</em> } <b>from</b> '<em>menin-mektebim</em>'</span></div>
+                <div class="df-line add"><span class="ln">03</span><span class="sg">+</span><span
+                    class="tx"><b>const</b> Эссе = ({ <em>стиль</em>, <em>оқырман</em> }) =&gt; {</span></div>
+                <div class="df-line"><span class="ln">04</span><span class="sg"></span><span class="tx"> Менің мектебім
+                    — өте әдемі мектеп.</span></div>
+                <div class="df-line add"><span class="ln">05</span><span class="sg">+</span><span class="tx"> Мектепте
+                    <b>1240 оқушы</b> және <b>78 мұғалім</b> жұмыс істейді.</span></div>
+                <div class="df-line add"><span class="ln">06</span><span class="sg">+</span><span class="tx"> Кітапхана
+                    <em>3000 кітапқа</em> ие — <b>тыныш орын</b> тапсырмаларға.</span></div>
+                <div class="df-line"><span class="ln">07</span><span class="sg"></span><span class="tx"> Мен мектебімде
+                    жақсы дос таптым.</span></div>
+                <div class="df-line add"><span class="ln">08</span><span class="sg">+</span><span class="tx"> Біз бірге
+                    <em>қызықты тапсырмаларды</em> орындаймыз.</span></div>
+                <div class="df-line"><span class="ln">09</span><span class="sg"></span><span class="tx"> Мұғалімдер
+                    бізге көп білім береді.</span></div>
+                <div class="df-line"><span class="ln">10</span><span class="sg"></span><span class="tx"> Мен өз
+                    мектебімді жақсы көремін.</span></div>
+                <div class="df-line"><span class="ln">11</span><span class="sg"></span><span class="tx"> return
+                    ({this.essay})</span></div>
+                <div class="df-line"><span class="ln">12</span><span class="sg"></span><span class="tx">}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ DEMOS ═══ -->
+  <section class="section" id="demos">
+    <div class="section-inner">
+      <div class="section-h reveal">
+        <div class="section-h-eyebrow">platform os · v3 engineering</div>
+        <h2>Откройте <span class="grad">любой контур</span></h2>
+        <p class="section-h-sub">Каждая роль — компактный хаб + Workspace (Linear) + Mobile. Единый чёрный инженерный дизайн,
+          pipeline AI и навигация между ролями.</p>
+      </div>
+
+      <div class="demos-grid reveal">
+        <a href="student/index.html" class="demo-card demo-card--student">
+          <div class="demo-card-tag"><span class="dot dot-mint"></span>Student OS</div>
+          <div class="demo-card-title">Хаб ученика</div>
+          <div class="demo-card-desc">learn.engine v3 — pipeline, Co-Pilot, ссылки на Workspace, кабинет и mobile.</div>
+          <div class="demo-card-cta">Открыть <span>→</span></div>
+        </a>
+        <a href="student/linear.html" class="demo-card demo-card--linear">
+          <div class="demo-card-tag"><span class="dot dot-accent"></span>Workspace</div>
+          <div class="demo-card-title">Student Workspace</div>
+          <div class="demo-card-desc">Linear-среда: задачи, ЕНТ, Brain Diary, ⌘K, AI Co-Pilot.</div>
+          <div class="demo-card-cta">Запустить <span>→</span></div>
+        </a>
+        <a href="teacher/index.html" class="demo-card demo-card--teacher">
+          <div class="demo-card-tag"><span class="dot dot-pink"></span>Teacher OS</div>
+          <div class="demo-card-title">Хаб учителя</div>
+          <div class="demo-card-desc">teach.engine v3 — журнал, разбор эссе, аналитика класса, Admin Control.</div>
+          <div class="demo-card-cta">Открыть <span>→</span></div>
+        </a>
+        <a href="teacher/linear.html" class="demo-card demo-card--linear">
+          <div class="demo-card-tag"><span class="dot dot-accent"></span>Workspace</div>
+          <div class="demo-card-title">Teacher Workspace</div>
+          <div class="demo-card-desc">Inbox, Co-Pilot, триаж работ, отчёты МОН, классы 11Б.</div>
+          <div class="demo-card-cta">Запустить <span>→</span></div>
+        </a>
+        <a href="admin/roles.html" class="demo-card demo-card--admin">
+          <div class="demo-card-tag"><span class="dot dot-gold"></span>Control</div>
+          <div class="demo-card-title">Admin Control</div>
+          <div class="demo-card-desc">Матрица ролей, команда, CyberShield, финансовая стратегия.</div>
+          <div class="demo-card-cta">Открыть <span>→</span></div>
+        </a>
+        <a href="admin/strategy.html" class="demo-card demo-card--director">
+          <div class="demo-card-tag"><span class="dot dot-plum"></span>Стратегия + 3D путь</div>
+          <div class="demo-card-title">Финансовая модель и инвестиции</div>
+          <div class="demo-card-desc">9 вкладок: 3D-путь до $100M, cash flow, SaaS-метрики, сценарии, инвестиции, риски.
+            Three.js-визуализация.</div>
+          <div class="demo-card-cta">Открыть <span>→</span></div>
+        </a>
+        <a href="admin/cybershield.html" class="demo-card demo-card--cyber">
+          <div class="demo-card-tag"><span class="dot dot-mint"></span>CyberShield · AI Defense</div>
+          <div class="demo-card-title">Симулятор кибербезопасности</div>
+          <div class="demo-card-desc">Симулятор атак (DDoS · XSS · SQLi · JWT) → AI Guard → Router. Микросервисы, карта
+            защиты, лаборатория.</div>
+          <div class="demo-card-cta">Открыть <span>→</span></div>
+        </a>
+      </div>
+
+      <div class="demos-foot reveal">
+        <div class="demos-foot-l">
+          <span class="demos-foot-ic">📱</span>
+          <span>Мобильные версии: <a href="student/mobile.html">ученик</a> · <a href="teacher/mobile.html">учитель</a></span>
+        </div>
+        <div class="demos-foot-r">
+          <a href="pages/pitch.html" class="btn btn-ghost">Pitch deck</a>
+          <a href="pages/experience.html" class="btn btn-ghost">Опыт ученика</a>
+          <a href="pages/3d.html" class="btn btn-ghost">3D-демо</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section" id="cta" style="padding-bottom:0">
+    <div class="section-inner">
+      <div class="cta reveal">
+        <h2>Готовы <span class="grad">попробовать?</span></h2>
+        <p>Откройте любой кабинет — все экраны работают независимо. Чат, дашборды, отчёты — попробуйте всё, без
+          регистрации.</p>
+        <div class="hero-cta">
+          <a href="student/index.html" class="btn btn-accent btn-lg">Student OS →</a>
+          <a href="teacher/index.html" class="btn btn-ghost btn-lg">Teacher OS</a>
+          <a href="admin/roles.html" class="btn btn-ghost btn-lg">Control</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#" class="brand">
+            <div class="brand-mark">SM</div>
+            <span class="brand-name">SchoolMind</span>
+          </a>
+          <p>AI-операционная система для школ Казахстана. Сделано в Алматы, 2026.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Платформа</h4>
+          <ul>
+            <li><a href="#agent">AI-агент</a></li>
+            <li><a href="#chat">Класс-чат</a></li>
+            <li><a href="#roadmap">Куррикулум</a></li>
+            <li><a href="#pulse">Pulse</a></li>
+            <li><a href="#review">Разбор эссе</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Демо</h4>
+          <ul>
+            <li><a href="student/index.html">Student OS</a></li>
+            <li><a href="student/linear.html">Student Workspace</a></li>
+            <li><a href="teacher/index.html">Teacher OS</a></li>
+            <li><a href="teacher/linear.html">Teacher Workspace</a></li>
+            <li><a href="admin/roles.html">Админ / Control</a></li>
+            <li><a href="pages/pitch.html">Pitch deck</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Документы</h4>
+          <ul>
+            <li><a href="docs/AI_INTEGRATION.md">AI-архитектура</a></li>
+            <li><a href="docs/ARCHITECTURE.md">Системный дизайн</a></li>
+            <li><a href="docs/DEPLOY.md">Деплой</a></li>
+            <li><a href="docs/ROLES.md">Роли и доступ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© 2026 SchoolMind · Made in Алматы 🇰🇿</span>
+        <span>v9 · linear redesign</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+    const $$ = (s, r = document) => r.querySelectorAll(s);
+    const $ = (s, r = document) => r.querySelector(s);
+
+    // nav scroll state
+    addEventListener('scroll', () => { $('#nav').classList.toggle('is-scrolled', scrollY > 20) });
+
+    // reveal
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+      });
+    }, { threshold: .06, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el) });
+
+    // smooth anchor scroll
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href.length > 1) { const t = $(href); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }) } }
+      });
+    });
+
+    console.log('%c SchoolMind v9 ', 'background:linear-gradient(90deg,#7170ff,#fc7eb6);color:#fff;padding:6px 14px;border-radius:50px;font-weight:600;font-size:12.5px;letter-spacing:-.005em');
+    console.log('%c linear redesign · indigo→pink ribbon · refined polish ', 'color:#8a93e6;font-family:JetBrains Mono;font-size:11px');
+  </script>
+
+  <!-- Visual-enhancement layer (animated aurora, reveal, tilt) -->
+  <script src="assets/js/sm-fx.js" defer></script>
+
+</body>
+
+</html>

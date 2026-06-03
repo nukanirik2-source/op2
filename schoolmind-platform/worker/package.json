@@ -1,0 +1,15 @@
+{
+  "name": "schoolmind-ai-proxy",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker proxy for SchoolMind → OpenRouter (Claude 3.5 Sonnet)",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "secret": "wrangler secret put OPENROUTER_KEY",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.95.0"
+  }
+}

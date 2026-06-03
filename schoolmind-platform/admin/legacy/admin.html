@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolMind — Панель управления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+<div class="login-box">
+<div class="login-brand"><div class="mark">SM</div><span>SchoolMind</span></div>
+<div class="login-title">Вход в панель управления</div>
+<div class="login-sub">Выберите роль и введите учётные данные</div>
+<div class="role-grid">
+<button class="role-btn" data-role="junior"><div class="r-icon">🛡️</div><div class="r-name">Junior Support</div><div class="r-lvl">Уровень 1</div></button>
+<button class="role-btn" data-role="middle"><div class="r-icon">⚙️</div><div class="r-name">Middle Support</div><div class="r-lvl">Уровень 2A</div></button>
+<button class="role-btn" data-role="helper"><div class="r-icon">💬</div><div class="r-name">Helper</div><div class="r-lvl">Уровень 2B</div></button>
+<button class="role-btn" data-role="full"><div class="r-icon">👑</div><div class="r-name">Full Moderator</div><div class="r-lvl">Уровень 3</div></button>
+</div>
+<form class="login-form" id="loginForm">
+<div class="input-group"><span class="ic">👤</span><input id="loginUser" placeholder="Логин" required></div>
+<div class="input-group"><span class="ic">🔒</span><input id="loginPass" type="password" placeholder="Пароль" required></div>
+<button class="login-btn" type="submit">Войти в систему</button>
+<div class="login-error" id="loginError"></div>
+</form>
+<div class="login-hint">Junior: <b>junior/junior2024</b> · Middle: <b>middle/middle2024</b><br>Helper: <b>helper/helper2024</b> · Full: <b>admin/admin2024</b></div>
+</div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+<div class="topbar-brand"><div class="mark">SM</div><span>SchoolMind</span></div>
+<div class="topbar-search"><span class="ic">🔍</span><input placeholder="Поиск... (⌘K)"></div>
+<div class="topbar-right">
+<div class="topbar-notif" onclick="toast('3 новых уведомления','info')">🔔<div class="dot"></div></div>
+<div class="topbar-user"><div class="av">FM</div><div><div class="name">—</div><div class="role-tag">—</div></div></div>
+</div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+<div class="side-section">Основное</div>
+<div class="side-item active" data-page="dashboard"><span class="ic">📊</span>Дашборд</div>
+<div class="side-item" data-page="chatmon"><span class="ic">💬</span>Чаты<span class="badge">5</span></div>
+<div class="side-item" data-page="violations"><span class="ic">⚠️</span>Нарушения<span class="badge">3</span></div>
+<div class="side-item" data-page="escalation"><span class="ic">🔺</span>Эскалация<span class="badge blue">1</span></div>
+<div class="side-section">Управление</div>
+<div class="side-item" data-page="team"><span class="ic">👥</span>Команда</div>
+<div class="side-item" data-page="audit"><span class="ic">📋</span>Аудит-логи</div>
+<div class="side-item" data-page="aiguard"><span class="ic">🤖</span>AI Guard</div>
+<div class="side-section">Безопасность</div>
+<div class="side-item" data-page="cybershield"><span class="ic">🛡️</span>CyberShield<span class="badge" style="background:rgba(139,92,246,.15);color:#a78bfa">Live</span></div>
+<div class="side-section">Финансы</div>
+<div class="side-item" data-page="finance"><span class="ic">💰</span>Финансы</div>
+<div class="side-section">Поддержка</div>
+<div class="side-item" data-page="tickets"><span class="ic">🎫</span>Тикеты<span class="badge blue">2</span></div>
+<div class="side-item" data-page="faq"><span class="ic">📖</span>FAQ</div>
+<div class="side-item" data-page="feedback"><span class="ic">💡</span>Обратная связь</div>
+<div class="side-item" data-page="settings"><span class="ic">⚙️</span>Настройки</div>
+<div class="side-logout" id="sideLogout"><span class="ic">🚪</span>Выйти</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+<div class="page-h"><h1>📊 Дашборд</h1></div>
+<div class="stats-grid" id="dash-stats"></div>
+<div class="card"><h3>Последние действия</h3><div class="timeline" id="dash-recent"></div></div>
+</div>
+
+<!-- CHAT MONITOR -->
+<div class="page" id="page-chatmon">
+<div class="page-h"><h1>💬 Мониторинг чатов</h1></div>
+<div id="chatList"></div>
+</div>
+
+<!-- VIOLATIONS -->
+<div class="page" id="page-violations">
+<div class="page-h"><h1>⚠️ Нарушения и санкции</h1>
+<div class="page-h-actions">
+<button class="btn-sm btn-primary" onclick="addViolation('warn')">+ Варн</button>
+<button class="btn-sm btn-ghost" id="btnMute" onclick="addViolation('mute')">+ Мут</button>
+<button class="btn-sm btn-danger" id="btnBan" onclick="addViolation('ban')">+ Бан</button>
+</div></div>
+<div class="table-wrap"><div class="table-header"><h3>Журнал нарушений</h3></div>
+<table><thead><tr><th>Пользователь</th><th>Уровень</th><th>Причина</th><th>Санкция</th><th>Кем</th><th>Дата</th><th>Статус</th></tr></thead>
+<tbody id="violBody"></tbody></table></div>
+<div style="margin-top:1.5rem"><h3 style="margin-bottom:1rem">📋 История пользователей</h3><div id="userHistory"></div></div>
+</div>
+
+<!-- TEAM -->
+<div class="page" id="page-team">
+<div class="page-h"><h1>👥 Команда модерации</h1></div>
+<div class="table-wrap"><table><thead><tr><th>Имя</th><th>Роль</th><th>Статус</th><th>Всего действий</th><th>Сегодня</th></tr></thead>
+<tbody id="teamList"></tbody></table></div>
+</div>
+
+<!-- ESCALATION -->
+<div class="page" id="page-escalation">
+<div class="page-h"><h1>🔺 Эскалация</h1>
+<div class="page-h-actions"><button class="btn-sm btn-primary" onclick="createEscalation()">+ Создать эскалацию</button></div></div>
+<div id="escList"></div>
+</div>
+
+<!-- AUDIT -->
+<div class="page" id="page-audit">
+<div class="page-h"><h1>📋 Аудит-логи</h1></div>
+<div class="table-wrap"><table><thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Цель</th><th>Детали</th></tr></thead>
+<tbody id="auditBody"></tbody></table></div>
+</div>
+
+<!-- AI GUARD -->
+<div class="page" id="page-aiguard">
+<div class="page-h"><h1>🤖 AI Guard</h1></div>
+<div id="aiContent"></div>
+</div>
+
+<!-- CYBERSHIELD -->
+<div class="page" id="page-cybershield">
+<div class="page-h"><h1>🛡️ CyberShield</h1>
+<div class="page-h-actions">
+<button class="btn-sm btn-primary" onclick="runSecurityScan()">🔍 Сканирование</button>
+<button class="btn-sm btn-ghost" onclick="exportSecurityReport()">📄 Отчёт</button>
+</div></div>
+<div id="cyberContent"></div>
+</div>
+
+<!-- FINANCE -->
+<div class="page" id="page-finance">
+<div class="page-h"><h1>💰 Финансы</h1>
+<div class="page-h-actions">
+<button class="btn-sm btn-primary" onclick="addTransaction()">+ Транзакция</button>
+<button class="btn-sm btn-ghost" onclick="exportFinanceReport()">📊 Экспорт</button>
+</div></div>
+<div id="financeContent"></div>
+</div>
+
+<!-- TICKETS -->
+<div class="page" id="page-tickets">
+<div class="page-h"><h1>🎫 Тикеты</h1>
+<div class="page-h-actions"><button class="btn-sm btn-primary" onclick="createTicket()">+ Новый тикет</button></div></div>
+<div id="ticketList"></div>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq">
+<div class="page-h"><h1>📖 База знаний (FAQ)</h1></div>
+<div id="faqList"></div>
+</div>
+
+<!-- FEEDBACK -->
+<div class="page" id="page-feedback">
+<div class="page-h"><h1>💡 Обратная связь</h1></div>
+<div id="fbContent"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+<div class="page-h"><h1>⚙️ Настройки</h1></div>
+<div class="card"><h3>Общие настройки</h3><p style="color:var(--txt3)">Настройки платформы доступны только для Full Moderator.</p></div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- VIOLATION MODAL -->
+<div class="modal-overlay" id="violModalOverlay">
+<div class="modal" id="violModal">
+<div class="modal-h"><h3>Новая санкция</h3><div class="modal-close" onclick="closeModal()">✕</div></div>
+<div class="modal-body">
+<input type="hidden" id="violAction" value="warn">
+<div class="form-group"><label>Пользователь</label><input id="violUser" placeholder="Имя пользователя"></div>
+<div class="form-group"><label>Уровень нарушения</label><select id="violLevel"><option value="L1">L1 — Спам, флуд</option><option value="L2">L2 — Оскорбления</option><option value="L3">L3 — Буллинг</option><option value="L4">L4 — Угрозы</option></select></div>
+<div class="form-group"><label>Причина (обязательно!)</label><textarea id="violReason" placeholder="Опишите причину наказания..."></textarea></div>
+<div class="form-group"><label>Длительность мута</label><select id="violDuration"><option value="30m">30 минут</option><option value="1h">1 час</option><option value="2h">2 часа</option><option value="6h">6 часов</option><option value="24h">24 часа</option></select></div>
+</div>
+<div class="modal-footer">
+<button class="btn-sm btn-ghost" onclick="closeModal()">Отмена</button>
+<button class="btn-sm btn-primary" onclick="submitViolation()">Применить</button>
+</div>
+</div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+<script src="../../assets/js/admin.js"></script>
+</body>
+</html>
